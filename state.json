@@ -751,7 +751,7 @@
       "seeded_at": "2026-10-09T18:42:24+00:00"
     },
     "ASML": {
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "jobs": {
         "J-00277833": {
           "first_seen": "2026-10-09T18:53:43+00:00",
@@ -2262,7 +2262,7 @@
       "seeded_at": "2026-10-09T18:53:43+00:00"
     },
     "Adobe": {
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "jobs": {
         "R144410": {
           "first_seen": "2026-10-08T18:59:49+00:00",
@@ -7447,7 +7447,7 @@
       "seeded_at": "2026-10-08T19:02:43+00:00"
     },
     "Airbus": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "JR10069407": {
           "first_seen": "2026-10-09T19:38:02+00:00",
@@ -21539,7 +21539,7 @@
       "seeded_at": "2026-10-09T18:42:17+00:00"
     },
     "Analog Devices": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "R236047": {
           "first_seen": "2026-10-09T18:38:14+00:00",
@@ -48357,10 +48357,12 @@
         },
         "200696452-0865": {
           "first_seen": "2026-11-22T18:37:49+00:00",
+          "removed_at": "2026-12-06T13:32:32+00:00",
           "title": "Sourcing student"
         },
         "200696452-1451": {
           "first_seen": "2026-11-22T18:37:49+00:00",
+          "removed_at": "2026-12-06T13:32:32+00:00",
           "title": "Sourcing student"
         },
         "200696483-3715": {
@@ -50959,7 +50961,7 @@
       "seeded_at": "2026-10-09T18:40:41+00:00"
     },
     "ArianeGroup": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "JR-0012870": {
           "first_seen": "2026-10-09T18:51:15+00:00",
@@ -54845,6 +54847,10 @@
         "104194669920": {
           "first_seen": "2026-12-05T04:31:57+00:00",
           "title": "Senior Design Engineer"
+        },
+        "104249342384": {
+          "first_seen": "2026-12-06T13:37:41+00:00",
+          "title": "Graduate Gpu Hardware Verification Engineer"
         },
         "69872372960": {
           "first_seen": "2026-10-09T18:42:26+00:00",
@@ -60542,7 +60548,7 @@
       "seeded_at": "2026-10-09T18:53:38+00:00"
     },
     "Autodesk": {
-      "consecutive_failures": 2,
+      "consecutive_failures": 0,
       "jobs": {
         "21WD52563": {
           "first_seen": "2026-10-09T18:36:07+00:00",
@@ -62353,7 +62359,7 @@
           "title": "Senior Technical Account Manager- Civil (English and Spanish speaking)"
         }
       },
-      "last_error": "[workday] Autodesk : POST https://autodesk.wd1.myworkdayjobs.com/wday/cxs/autodesk/Ext/jobs : HTTP 429 — <!DOCTYPE html> <html>  <head>     <style>         body {             text-align: center;             margin: 0;             height: 100%;             width: 100%;             font-family: 'Roboto', sans-serif;             color: #333333;         }          .graphicsContainer {             backgroun",
+      "last_error": null,
       "seeded_at": "2026-10-09T18:36:07+00:00"
     },
     "Back Market": {
@@ -62644,7 +62650,7 @@
       "seeded_at": "2026-10-09T18:52:46+00:00"
     },
     "Barclays": {
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "jobs": {
         "JR-0000111501": {
           "first_seen": "2026-11-04T06:19:21+00:00",
@@ -63220,7 +63226,7 @@
       "seeded_at": "2026-10-09T18:53:20+00:00"
     },
     "BlackRock": {
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "jobs": {
         "R257240": {
           "first_seen": "2026-10-08T22:58:20+00:00",
@@ -66359,7 +66365,7 @@
       "seeded_at": "2026-10-08T23:01:47+00:00"
     },
     "Blue Origin": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "R52967": {
           "first_seen": "2026-10-09T18:49:05+00:00",
@@ -69752,7 +69758,7 @@
       "seeded_at": "2026-10-09T18:49:05+00:00"
     },
     "Boeing": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "00000267573": {
           "first_seen": "2026-10-09T18:56:23+00:00",
@@ -81704,7 +81710,7 @@
       "seeded_at": "2026-10-08T23:01:56+00:00"
     },
     "Broadcom": {
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "jobs": {
         "R024439": {
           "first_seen": "2026-10-08T22:56:36+00:00",
@@ -92420,7 +92426,7 @@
       "seeded_at": "2026-10-08T23:01:50+00:00"
     },
     "Cisco": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "1439415": {
           "first_seen": "2026-10-12T19:02:30+00:00",
@@ -98176,7 +98182,7 @@
       "seeded_at": "2026-10-08T21:28:53+00:00"
     },
     "Citi": {
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "jobs": {
         "24807863": {
           "first_seen": "2026-10-08T22:58:28+00:00",
@@ -101940,6 +101946,7 @@
         },
         "8398613": {
           "first_seen": "2026-11-19T13:05:30+00:00",
+          "removed_at": "2026-12-06T13:31:30+00:00",
           "title": "Principal Customer Experience Manager"
         },
         "8398623": {
@@ -105461,7 +105468,7 @@
       "seeded_at": "2026-10-09T18:53:30+00:00"
     },
     "Criteo": {
-      "consecutive_failures": 35,
+      "consecutive_failures": 36,
       "jobs": {
         "r13375": {
           "first_seen": "2026-10-09T18:53:25+00:00",
@@ -106028,7 +106035,7 @@
       "seeded_at": "2026-10-09T18:53:25+00:00"
     },
     "CrowdStrike": {
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "jobs": {
         "R14438": {
           "first_seen": "2026-10-21T07:37:51+00:00",
@@ -131707,6 +131714,7 @@
         },
         "744000160486158": {
           "first_seen": "2026-11-08T17:06:36+00:00",
+          "removed_at": "2026-12-06T13:45:38+00:00",
           "title": "Head of Real Estate"
         },
         "744000160539759": {
@@ -132673,6 +132681,7 @@
         },
         "744000162068345": {
           "first_seen": "2026-11-17T13:41:14+00:00",
+          "removed_at": "2026-12-06T13:45:38+00:00",
           "title": "Manager People Solutions"
         },
         "744000162071772": {
@@ -134468,6 +134477,10 @@
         "744000165391099": {
           "first_seen": "2026-12-05T22:38:37+00:00",
           "title": "Sr Planning Analyst Partner Revenue Global"
+        },
+        "744000165538918": {
+          "first_seen": "2026-12-06T13:45:38+00:00",
+          "title": "tMart - محضر طلبات"
         }
       },
       "last_error": null,
@@ -134920,6 +134933,7 @@
         },
         "297237": {
           "first_seen": "2026-10-12T01:34:13+00:00",
+          "removed_at": "2026-12-06T13:36:58+00:00",
           "title": "Import and Export Senior Analyst"
         },
         "297264": {
@@ -136504,7 +136518,7 @@
       "seeded_at": "2026-10-09T18:41:42+00:00"
     },
     "Deutsche Bank": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "R0063559": {
           "first_seen": "2026-10-08T22:59:16+00:00",
@@ -143865,7 +143879,6 @@
         },
         "4441676": {
           "first_seen": "2026-10-09T18:42:34+00:00",
-          "removed_at": "2026-11-03T23:34:19+00:00",
           "title": "Shift Lead - Cherry Hill"
         },
         "4441678": {
@@ -154010,6 +154023,14 @@
           "removed_at": "2026-12-03T05:22:46+00:00",
           "title": "Pune Financial Analyst 411014"
         },
+        "1342738955": {
+          "first_seen": "2026-12-06T13:49:26+00:00",
+          "title": "Pune Financial Analyst 411014"
+        },
+        "1342740255": {
+          "first_seen": "2026-12-06T13:49:26+00:00",
+          "title": "Pune Financial Analyst 411014"
+        },
         "1342782155": {
           "first_seen": "2026-10-09T18:58:51+00:00",
           "removed_at": "2026-10-22T19:06:30+00:00",
@@ -156356,6 +156377,10 @@
           "first_seen": "2026-10-09T18:58:51+00:00",
           "removed_at": "2026-10-10T10:17:48+00:00",
           "title": "Moquegua Ingenieroa De Proyectos 18101"
+        },
+        "1360701055": {
+          "first_seen": "2026-12-06T13:49:26+00:00",
+          "title": "Pune Head Qaqc & Operational Excellence 411014"
         },
         "1360728655": {
           "first_seen": "2026-10-09T18:58:51+00:00",
@@ -160978,6 +161003,7 @@
         },
         "1370977255": {
           "first_seen": "2026-10-22T08:03:54+00:00",
+          "removed_at": "2026-12-06T13:49:26+00:00",
           "title": "Tamaulipas Ingeniero (a) De Confiabilidad Eolico Cat Ii 83714"
         },
         "1370981055": {
@@ -161240,6 +161266,7 @@
         },
         "1371224755": {
           "first_seen": "2026-10-11T22:26:28+00:00",
+          "removed_at": "2026-12-06T13:49:26+00:00",
           "title": "Noumea Technicien Electrotechnicien 98800"
         },
         "1371224955": {
@@ -169378,7 +169405,7 @@
       "seeded_at": "2026-10-09T18:58:43+00:00"
     },
     "Etsy": {
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "jobs": {
         "JR5400": {
           "first_seen": "2026-10-09T18:43:55+00:00",
@@ -169667,6 +169694,7 @@
         },
         "R-105582": {
           "first_seen": "2026-10-12T19:05:30+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Machine Learning Scientist III - VRBO Pricing"
         },
         "R-105596": {
@@ -169846,6 +169874,7 @@
         },
         "R-108452": {
           "first_seen": "2026-10-29T17:00:13+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Principal Machine Learning Scientist - Agentic Experiences"
         },
         "R-108485": {
@@ -170050,6 +170079,7 @@
         },
         "R-109446": {
           "first_seen": "2026-10-08T22:56:47+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Machine Learning Scientist II - Agentic Experiences"
         },
         "R-109466": {
@@ -170092,6 +170122,7 @@
         },
         "R-109542": {
           "first_seen": "2026-10-08T22:56:47+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Machine Learning Scientist III - Customer Lifetime Value"
         },
         "R-109548": {
@@ -170360,6 +170391,7 @@
         },
         "R-110016": {
           "first_seen": "2026-10-08T22:56:47+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Senior Manager, Machine Learning Science - Vrbo Pricing"
         },
         "R-110027": {
@@ -171187,6 +171219,7 @@
         },
         "R-111292": {
           "first_seen": "2026-11-12T01:36:11+00:00",
+          "removed_at": "2026-12-06T13:27:59+00:00",
           "title": "Applied Scientist III"
         },
         "R-111296": {
@@ -182353,7 +182386,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129774": {
           "first_seen": "2026-10-09T18:42:21+00:00",
-          "removed_at": "2026-12-06T04:09:25+00:00",
           "title": "2027 Technical Sales Engineer Co-Op - Entry Level Sales Program"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129778": {
@@ -183289,7 +183321,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=134130": {
           "first_seen": "2026-10-09T18:42:21+00:00",
-          "removed_at": "2026-12-06T04:09:25+00:00",
           "title": "Quantum Hardware Test Engineering Intern 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=134134": {
@@ -189450,7 +189481,7 @@
       "seeded_at": "2026-10-08T23:01:38+00:00"
     },
     "Intel": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "JR0278355": {
           "first_seen": "2026-10-08T22:57:19+00:00",
@@ -200300,7 +200331,7 @@
       "seeded_at": "2026-10-08T23:02:03+00:00"
     },
     "KLA": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "2110116": {
           "first_seen": "2026-10-09T18:37:34+00:00",
@@ -208428,6 +208459,7 @@
         },
         "29214": {
           "first_seen": "2026-12-04T06:16:28+00:00",
+          "removed_at": "2026-12-06T13:48:53+00:00",
           "title": "Systems Engineering Intern",
           "tri": {
             "s": -3.3149,
@@ -212287,6 +212319,22 @@
         "5299617007": {
           "first_seen": "2026-12-04T06:16:08+00:00",
           "title": "Sr. Launch Engineer"
+        },
+        "5299651007": {
+          "first_seen": "2026-12-06T13:48:38+00:00",
+          "title": "Joining Quality Technician"
+        },
+        "5299759007": {
+          "first_seen": "2026-12-06T13:48:38+00:00",
+          "title": "Process Engineer"
+        },
+        "5299781007": {
+          "first_seen": "2026-12-06T13:48:38+00:00",
+          "title": "Sr. Maintenance Technician"
+        },
+        "5299942007": {
+          "first_seen": "2026-12-06T13:48:38+00:00",
+          "title": "Production Supervisor"
         },
         "5300585007": {
           "first_seen": "2026-11-18T21:52:18+00:00",
@@ -218061,7 +218109,7 @@
       "seeded_at": "2026-10-09T18:52:08+00:00"
     },
     "MBDA UK": {
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "jobs": {
         "R02826": {
           "first_seen": "2026-10-09T18:52:26+00:00",
@@ -219673,7 +219721,7 @@
       "seeded_at": "2026-10-09T18:52:26+00:00"
     },
     "Marvell": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "2502346": {
           "first_seen": "2026-10-09T18:38:55+00:00",
@@ -221245,7 +221293,7 @@
       "seeded_at": "2026-10-09T18:38:55+00:00"
     },
     "Mastercard": {
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "jobs": {
         "R-282264": {
           "first_seen": "2026-10-30T02:03:33+00:00",
@@ -221410,7 +221458,7 @@
       "seeded_at": "2026-10-08T22:57:43+00:00"
     },
     "Micron": {
-      "consecutive_failures": 42,
+      "consecutive_failures": 43,
       "jobs": {
         "JR100035": {
           "first_seen": "2026-10-09T18:36:21+00:00",
@@ -223532,7 +223580,6 @@
         "200061710": {
           "first_seen": "2026-10-13T23:13:41+00:00",
           "notified_at": "2026-10-13T23:13:41+00:00",
-          "removed_at": "2026-12-06T04:06:54+00:00",
           "title": "Research Intern - Machine Learning for Biology and Healthcare"
         },
         "200061716": {
@@ -223769,7 +223816,6 @@
         },
         "200064379": {
           "first_seen": "2026-10-28T19:04:20+00:00",
-          "removed_at": "2026-12-06T04:06:54+00:00",
           "title": "Research Intern - MSR Systems Research Group - Redmond"
         },
         "200064403": {
@@ -224064,7 +224110,6 @@
         "200068146": {
           "first_seen": "2026-11-19T21:54:55+00:00",
           "notified_at": "2026-11-19T21:54:55+00:00",
-          "removed_at": "2026-12-06T04:06:54+00:00",
           "title": "Research Intern - Deep Learning Group",
           "tri": {
             "s": -0.312,
@@ -224147,7 +224192,6 @@
         "200068726": {
           "first_seen": "2026-11-25T01:07:26+00:00",
           "notified_at": "2026-11-25T01:07:26+00:00",
-          "removed_at": "2026-12-06T04:06:54+00:00",
           "title": "Research Intern - AI Systems Architecture and Efficient LLM Inference",
           "tri": {
             "s": 0.111,
@@ -229992,7 +230036,7 @@
       "seeded_at": "2026-10-09T18:52:54+00:00"
     },
     "Morgan Stanley": {
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "jobs": {
         "/job/New-York-New-York-United-States-of-America/Capital---Data-Risk---IM-Risk--Risk-Management----Job-Level---Analyst_PT-JR045551": {
           "first_seen": "2026-10-15T20:28:00+00:00",
@@ -230651,7 +230695,7 @@
       "seeded_at": "2026-10-09T18:52:55+00:00"
     },
     "NVIDIA": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "JR1973150": {
           "first_seen": "2026-10-08T19:01:59+00:00",
@@ -237310,7 +237354,7 @@
       "seeded_at": "2026-10-08T19:01:59+00:00"
     },
     "NXP": {
-      "consecutive_failures": 85,
+      "consecutive_failures": 86,
       "jobs": {
         "R-10005472": {
           "first_seen": "2026-10-09T18:39:35+00:00",
@@ -244480,6 +244524,7 @@
         },
         "R10262593": {
           "first_seen": "2026-12-02T04:53:06+00:00",
+          "removed_at": "2026-12-06T13:49:09+00:00",
           "title": "2027 International Strategy and Business Development Intern - McLean VA"
         },
         "R10262600": {
@@ -244493,6 +244538,7 @@
         },
         "R10262630": {
           "first_seen": "2026-12-02T04:53:09+00:00",
+          "removed_at": "2026-12-06T13:49:09+00:00",
           "title": "2027 Information Systems Analyst Intern - Huntsville AL",
           "tri": {
             "s": -2.718,
@@ -244501,6 +244547,7 @@
         },
         "R10262633": {
           "first_seen": "2026-12-02T04:53:10+00:00",
+          "removed_at": "2026-12-06T13:49:09+00:00",
           "title": "2027 Network Engineer Intern - Melbourne FL",
           "tri": {
             "s": -3.7941,
@@ -244518,6 +244565,7 @@
         },
         "R10262639": {
           "first_seen": "2026-12-02T04:53:13+00:00",
+          "removed_at": "2026-12-06T13:49:09+00:00",
           "title": "2027 Identity and Access Management Intern",
           "tri": {
             "s": -4.2759,
@@ -248560,6 +248608,7 @@
         },
         "8289604": {
           "first_seen": "2026-10-16T18:56:18+00:00",
+          "removed_at": "2026-12-06T13:31:12+00:00",
           "title": "Strategic Account Executive"
         },
         "8289693": {
@@ -256784,6 +256833,10 @@
           "first_seen": "2026-12-04T14:57:30+00:00",
           "title": "Research Assistant - PFE 2027"
         },
+        "352615": {
+          "first_seen": "2026-12-06T13:36:45+00:00",
+          "title": "Site Reliability Engineer 1"
+        },
         "352642": {
           "first_seen": "2026-12-04T06:17:17+00:00",
           "notified_at": "2026-12-04T06:17:17+00:00",
@@ -257227,6 +257280,7 @@
         },
         "CTS-2026-53413": {
           "first_seen": "2026-10-09T18:55:14+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Préventeur À La Direction De L Intervention Et Direction De L Infrastructure Normandie Centre F H"
         },
         "CTS-2026-53509": {
@@ -257348,6 +257402,7 @@
         },
         "CTS-2026-54233": {
           "first_seen": "2026-12-02T04:51:36+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Ai Engineer Agentic"
         },
         "CTS-2026-54237": {
@@ -257429,6 +257484,7 @@
         },
         "CTS-2026-54316": {
           "first_seen": "2026-11-09T19:15:21+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Ow Stage Product Owner Telcocloud F H",
           "tri": {
             "s": -3.2852,
@@ -257819,6 +257875,7 @@
         },
         "CTS-2026-54649": {
           "first_seen": "2026-10-27T14:59:30+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Designer Graphique Supports Visuels Divertissement F H"
         },
         "CTS-2026-54650": {
@@ -258322,6 +258379,7 @@
         },
         "CTS-2026-54946": {
           "first_seen": "2026-11-02T18:48:45+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Analyste En Social Listening Et Stratégie Marketing Digital F H"
         },
         "CTS-2026-54953": {
@@ -258428,6 +258486,7 @@
         },
         "CTS-2026-54993": {
           "first_seen": "2026-10-16T18:25:13+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Automatisation Des Processus De Détection Et D Action D Optimisation Du Réseau Mobile 4G 5G F H"
         },
         "CTS-2026-55003": {
@@ -258859,6 +258918,7 @@
         },
         "CTS-2026-55191": {
           "first_seen": "2026-11-03T18:20:26+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage De Chargé E De Projet Dans Le Domaine De La Sécurité Sûreté",
           "tri": {
             "s": -3.6264,
@@ -259327,6 +259387,7 @@
         },
         "CTS-2026-55397": {
           "first_seen": "2026-12-03T05:20:47+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Industrialisation Et Intégration Si D Un Outil De Gestion De Cartes Sim De Tests F H",
           "tri": {
             "s": -2.4102,
@@ -259344,6 +259405,7 @@
         },
         "CTS-2026-55399": {
           "first_seen": "2026-10-26T13:28:34+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Consultant Conception Infrastructure Et Pilotage De Projets De Déploiement Sites Mobiles F H"
         },
         "CTS-2026-55401": {
@@ -259412,6 +259474,7 @@
         },
         "CTS-2026-55415": {
           "first_seen": "2026-10-26T13:28:34+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Cdd Consultant E Conception Infrastructure Et Pilotage De Projets De Déploiement Sites Mobiles"
         },
         "CTS-2026-55416": {
@@ -259483,6 +259546,7 @@
         },
         "CTS-2026-55429": {
           "first_seen": "2026-11-09T19:15:23+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage En Conception Et Développement De Services Internes Pour L Univers Pro Pme F H",
           "tri": {
             "s": -2.4958,
@@ -259689,6 +259753,7 @@
         },
         "CTS-2026-55494": {
           "first_seen": "2026-11-24T16:24:26+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Chargé De Projet Événementiel Diversité Inclusion F H",
           "tri": {
             "s": -3.7727,
@@ -259706,6 +259771,7 @@
         },
         "CTS-2026-55498": {
           "first_seen": "2026-11-10T02:33:30+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Business Développement Et Études Stratégiques F H",
           "tri": {
             "s": -3.3953,
@@ -259774,6 +259840,7 @@
         },
         "CTS-2026-55519": {
           "first_seen": "2026-11-12T18:47:28+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Stage Owi Chargé E De Projet Pour La Direction Des Ventes F H",
           "tri": {
             "s": -3.55,
@@ -259846,6 +259913,7 @@
         },
         "CTS-2026-55540": {
           "first_seen": "2026-11-24T16:24:23+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Chargé D Automatisation Dev Ops Pour L Intelligence Artificielle Et En Science Des Données F H"
         },
         "CTS-2026-55543": {
@@ -260562,6 +260630,7 @@
         },
         "CTS-2026-56102": {
           "first_seen": "2026-12-02T04:51:36+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Lead Expert Sécurité Cloud Data Ia"
         },
         "CTS-2026-56103": {
@@ -261463,6 +261532,7 @@
         },
         "ERC-597225-20136094": {
           "first_seen": "2026-10-30T16:23:55+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Technical Domain Leader Tx"
         },
         "ERC-597495-20136094": {
@@ -261538,6 +261608,7 @@
         },
         "ERC-598417-20136094": {
           "first_seen": "2026-11-04T21:47:33+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Business Development Executive In Baia Mare"
         },
         "ERC-598479-20136094": {
@@ -261567,6 +261638,7 @@
         },
         "ERC-599054-20136094": {
           "first_seen": "2026-11-06T15:31:28+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Software Developer Voice Portal​"
         },
         "ERC-599231-20136094": {
@@ -261717,6 +261789,7 @@
         },
         "ERC-603208-20136094": {
           "first_seen": "2026-11-23T20:34:49+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Service Infrastructure Engineer"
         },
         "ERC-603275-20136094": {
@@ -261793,6 +261866,7 @@
         },
         "ERC-604599-20136094": {
           "first_seen": "2026-11-27T15:24:49+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Reprezentant Vanzari Orange Shop Oradea Lotus"
         },
         "ERC-604608-20136094": {
@@ -261801,6 +261875,7 @@
         },
         "ERC-604636-20136094": {
           "first_seen": "2026-11-27T23:50:58+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Reprezentant Vanzari Orange Shop Tulcea"
         },
         "ERC-604801-20136094": {
@@ -261837,6 +261912,7 @@
         },
         "ERC-606001-20136094": {
           "first_seen": "2026-12-04T22:54:08+00:00",
+          "removed_at": "2026-12-06T13:48:03+00:00",
           "title": "Solution Architect"
         },
         "ERC-606410-20136094": {
@@ -261885,7 +261961,6 @@
         },
         "ICM-584954": {
           "first_seen": "2026-11-04T21:47:31+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Sr Account Manager"
         },
         "ICM-585196": {
@@ -261904,7 +261979,6 @@
         },
         "ICM-585751": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-11-30T15:47:28+00:00",
           "title": "Consolidation And Reporting Manager"
         },
         "ICM-585793": {
@@ -262028,7 +262102,6 @@
         },
         "ICM-587451": {
           "first_seen": "2026-11-25T20:19:55+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Account Manager"
         },
         "ICM-587529": {
@@ -262570,7 +262643,6 @@
         },
         "ICM-588889": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Servicenow Senior Software Engineer"
         },
         "ICM-588904": {
@@ -262749,7 +262821,6 @@
         },
         "ICM-589023": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Consultant Cloud Operations"
         },
         "ICM-589027": {
@@ -263128,7 +263199,6 @@
         },
         "ICM-589212": {
           "first_seen": "2026-10-13T23:10:23+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Consultant Cloud Operations"
         },
         "ICM-589220": {
@@ -263138,7 +263208,6 @@
         },
         "ICM-589221": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Cloud Avenue L3 Engineering Sr"
         },
         "ICM-589222": {
@@ -263207,7 +263276,6 @@
         },
         "ICM-589251": {
           "first_seen": "2026-10-14T08:03:57+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Account Manager"
         },
         "ICM-589252": {
@@ -263479,7 +263547,6 @@
         },
         "ICM-589359": {
           "first_seen": "2026-10-21T14:16:37+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Senior Software Developer Elk Expert"
         },
         "ICM-589361": {
@@ -263627,7 +263694,6 @@
         },
         "ICM-589409": {
           "first_seen": "2026-11-19T13:27:43+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Senior Consultant Automation Ai"
         },
         "ICM-589410": {
@@ -263683,7 +263749,6 @@
         },
         "ICM-589427": {
           "first_seen": "2026-10-21T08:04:32+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Senior Software Engineer"
         },
         "ICM-589428": {
@@ -263709,7 +263774,6 @@
         },
         "ICM-589433": {
           "first_seen": "2026-10-29T17:25:12+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Ocd Soc L2 Network Security Engineer"
         },
         "ICM-589434": {
@@ -263756,7 +263820,6 @@
         },
         "ICM-589447": {
           "first_seen": "2026-10-29T10:23:31+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Lead Product Owner Product Manager"
         },
         "ICM-589450": {
@@ -263908,7 +263971,6 @@
         },
         "ICM-589557": {
           "first_seen": "2026-11-17T13:43:54+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Senior Account Manager"
         },
         "ICM-589563": {
@@ -263967,7 +264029,6 @@
         },
         "ICM-589615": {
           "first_seen": "2026-11-25T20:19:55+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "L1 Network And Security Engineer"
         },
         "ICM-589626": {
@@ -264001,7 +264062,6 @@
         },
         "ICM-589659": {
           "first_seen": "2026-12-04T06:15:30+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Senior Data Manager"
         },
         "ICM-589662": {
@@ -264087,7 +264147,6 @@
         },
         "ICM-589739": {
           "first_seen": "2026-12-02T04:51:36+00:00",
-          "removed_at": "2026-12-06T04:19:34+00:00",
           "title": "Cloud Admin"
         },
         "ICM-589748": {
@@ -267938,7 +267997,7 @@
       "seeded_at": "2026-10-08T23:02:26+00:00"
     },
     "Palo Alto Networks": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "JR-006167": {
           "first_seen": "2026-10-09T18:43:44+00:00",
@@ -272740,7 +272799,7 @@
       "seeded_at": "2026-10-09T18:53:38+00:00"
     },
     "PayPal": {
-      "consecutive_failures": 25,
+      "consecutive_failures": 26,
       "jobs": {
         "R0132679": {
           "first_seen": "2026-10-08T22:57:58+00:00",
@@ -275332,7 +275391,7 @@
       "seeded_at": "2026-10-08T19:03:11+00:00"
     },
     "Philips": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "551316": {
           "first_seen": "2026-10-09T18:54:03+00:00",
@@ -282338,7 +282397,6 @@
         "3098823": {
           "first_seen": "2026-10-30T02:29:15+00:00",
           "notified_at": "2026-10-30T02:29:15+00:00",
-          "removed_at": "2026-12-06T04:07:13+00:00",
           "title": "FY27 Intern - AI Software Engineering Co-op - Canada (4 months)"
         },
         "3098824": {
@@ -282699,7 +282757,6 @@
         },
         "3099911": {
           "first_seen": "2026-11-25T00:51:43+00:00",
-          "removed_at": "2026-12-06T04:07:13+00:00",
           "title": "FY27 Intern – Automated Driving Functions - 6 months, Munich, Germany",
           "tri": {
             "s": -0.6341,
@@ -283954,7 +284011,7 @@
       "seeded_at": "2026-10-08T23:02:08+00:00"
     },
     "RTX": {
-      "consecutive_failures": 17,
+      "consecutive_failures": 18,
       "jobs": {
         "01462154": {
           "first_seen": "2026-10-09T18:54:58+00:00",
@@ -337122,7 +337179,6 @@
         },
         "JR340412": {
           "first_seen": "2026-10-08T19:02:39+00:00",
-          "removed_at": "2026-11-11T10:56:47+00:00",
           "title": "Director, Growth Multiplier (Salesforce Practice)"
         },
         "JR340414": {
@@ -345996,7 +346052,6 @@
         },
         "8358712": {
           "first_seen": "2026-11-06T15:09:37+00:00",
-          "removed_at": "2026-12-05T14:26:36+00:00",
           "title": "Customer Success Manager - French Speaker"
         },
         "8358786": {
@@ -349668,6 +349723,7 @@
         },
         "138330": {
           "first_seen": "2026-11-06T21:25:34+00:00",
+          "removed_at": "2026-12-06T13:49:23+00:00",
           "title": "IT Developer Intern"
         },
         "138370": {
@@ -355714,6 +355770,7 @@
         },
         "8038687003": {
           "first_seen": "2026-10-26T13:14:14+00:00",
+          "removed_at": "2026-12-06T13:37:46+00:00",
           "title": "Senior Software Engineer in Test, Prompt"
         },
         "8038775003": {
@@ -368417,7 +368474,7 @@
       "seeded_at": "2026-10-08T19:02:40+00:00"
     },
     "Snap": {
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "jobs": {
         "H126SWEE3": {
           "first_seen": "2026-10-08T22:57:40+00:00",
@@ -371135,6 +371192,10 @@
           "first_seen": "2026-10-08T19:03:12+00:00",
           "removed_at": "2026-11-19T21:35:58+00:00",
           "title": "Director, Product Marketing — Platform"
+        },
+        "9b20c768-ca5a-48b0-886a-1dbd8a283c68": {
+          "first_seen": "2026-12-06T13:32:11+00:00",
+          "title": "Enterprise Account Executive, Acquisition"
         },
         "9b5d1c6c-1fcd-4de9-89e2-1d95c7ded130": {
           "first_seen": "2026-10-08T19:03:12+00:00",
@@ -413621,7 +413682,7 @@
       "seeded_at": "2026-10-08T23:02:09+00:00"
     },
     "Stellantis": {
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "jobs": {
         "/job/Casablanca-Morocco/PFE-Internship---Embedded-Systems_": {
           "first_seen": "2026-10-09T18:54:09+00:00",
@@ -420389,6 +420450,7 @@
         },
         "25011266": {
           "first_seen": "2026-10-09T18:42:10+00:00",
+          "removed_at": "2026-12-06T13:37:29+00:00",
           "title": "Applications Engineer | Audio"
         },
         "25011298": {
@@ -452492,6 +452554,10 @@
             "s": -4.9832,
             "v": "tfidf-texte-v1"
           }
+        },
+        "87172": {
+          "first_seen": "2026-12-06T13:42:53+00:00",
+          "title": "IT Engineer (Workplace)"
         }
       },
       "last_error": null,
@@ -458759,6 +458825,7 @@
         },
         "305723": {
           "first_seen": "2026-12-02T04:42:31+00:00",
+          "removed_at": "2026-12-06T13:40:06+00:00",
           "title": "Regional Operations Manager"
         },
         "305728": {
@@ -460431,7 +460498,7 @@
       "seeded_at": "2026-10-09T18:43:57+00:00"
     },
     "Unity": {
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "jobs": {
         "JOBREQ-2514972": {
           "first_seen": "2026-10-09T18:42:44+00:00",
@@ -460805,7 +460872,7 @@
       "seeded_at": "2026-10-09T18:42:44+00:00"
     },
     "Valeo": {
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "jobs": {
         "REQ2023001026": {
           "first_seen": "2026-10-09T18:57:53+00:00",
@@ -467795,7 +467862,7 @@
       "seeded_at": "2026-10-08T23:01:42+00:00"
     },
     "Visa": {
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "jobs": {
         "REF076662W": {
           "first_seen": "2026-10-08T22:57:59+00:00",
@@ -479352,7 +479419,7 @@
       "seeded_at": "2026-10-09T18:42:32+00:00"
     },
     "Workday": {
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "jobs": {
         "/job/DCDublin3/Sr-Data-Center-Operations-Engineer---Dublin-Site-Lead_JR-IC-000053-1": {
           "first_seen": "2026-11-12T18:28:02+00:00",
@@ -481301,7 +481368,7 @@
       "seeded_at": "2026-10-08T23:02:12+00:00"
     },
     "Zalando": {
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "jobs": {
         "2724797": {
           "first_seen": "2026-10-28T13:18:39+00:00",
@@ -481364,7 +481431,7 @@
       "seeded_at": "2026-10-09T18:53:47+00:00"
     },
     "Zendesk": {
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "jobs": {
         "R24107": {
           "first_seen": "2026-10-09T18:42:40+00:00",
@@ -482007,7 +482074,7 @@
       "seeded_at": "2026-10-09T18:42:40+00:00"
     },
     "Zoom": {
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "jobs": {
         "R18735": {
           "first_seen": "2026-10-08T19:02:43+00:00",
@@ -487419,7 +487486,7 @@
       "seeded_at": "2026-10-08T23:01:44+00:00"
     },
     "eBay": {
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "jobs": {
         "R0060042": {
           "first_seen": "2026-10-09T18:43:53+00:00",
@@ -488337,7 +488404,7 @@
       "seeded_at": "2026-10-09T18:43:53+00:00"
     },
     "xAI": {
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "jobs": {
         "4533894007": {
           "first_seen": "2026-10-08T23:01:45+00:00",
