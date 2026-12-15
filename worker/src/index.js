@@ -255,12 +255,12 @@ async function fetchApplied(env) {
   if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
   const base = String(env.SUPABASE_URL).trim().replace(/\/+$/, "");
   const res = await fetch(
-    `${base}/rest/v1/candidatures?select=offres(entreprise,identifiant,titre)`,
+    `${base}/rest/v1/suivi_candidatures?select=offre:silver_offres_filtre1(entreprise,identifiant,titre)`,
     { headers },
   );
   if (!res.ok) throw new Error(`Supabase ${res.status} en lisant les candidatures`);
   const rows = await res.json();
-  return rows.map((row) => row.offres).filter(Boolean);
+  return rows.map((row) => row.offre).filter(Boolean);
 }
 
 // Identifiants inventés par le suivi (pas ceux des sites carrières) : on compare alors l'intitulé.

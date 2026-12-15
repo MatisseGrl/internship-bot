@@ -111,14 +111,14 @@ const SUPA_ENV = { ...ENV, SUPABASE_URL: "https://proj.supabase.co/", SUPABASE_K
 test("/offres masque les offres déjà postulées (base Supabase)", async () => {
   routes.push(["current.json", () => Response.json(SNAPSHOT)]);
   routes.push([
-    "supabase.co/rest/v1/candidatures",
-    () => Response.json([{ offres: { entreprise: "Datadog", identifiant: "1", titre: "x" } }]),
+    "supabase.co/rest/v1/suivi_candidatures",
+    () => Response.json([{ offre: { entreprise: "Datadog", identifiant: "1", titre: "x" } }]),
   ]);
   const pending = [];
   await worker.fetch(update("/offres"), SUPA_ENV, { waitUntil: (p) => pending.push(p) });
   await Promise.all(pending);
   const supa = calls.find((c) => c.url.includes("supabase.co"));
-  assert.equal(supa.url, "https://proj.supabase.co/rest/v1/candidatures?select=offres(entreprise,identifiant,titre)");
+  assert.equal(supa.url, "https://proj.supabase.co/rest/v1/suivi_candidatures?select=offre:silver_offres_filtre1(entreprise,identifiant,titre)");
   assert.equal(supa.init.headers.apikey, "sb_secret_test");
   assert.equal(supa.init.headers.Authorization, undefined); // clé sb_secret_ : apikey seul
   const [text] = telegramTexts();

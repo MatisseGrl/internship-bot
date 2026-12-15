@@ -158,14 +158,18 @@ class SyncTest(unittest.TestCase):
             self.assertEqual(client.count("mails"), 2)
             client.upsert("candidatures", [{"cle_offre": "Acme\x1f1", "statut": "envoyee"}])
         self.assertEqual(requests[0].get_method(), "POST")
-        self.assertIn("on_conflict=boite,identifiant_message", requests[0].full_url)
+        self.assertIn(
+            "/rest/v1/suivi_mails?on_conflict=boite,identifiant_message", requests[0].full_url
+        )
+        self.assertIn("/rest/v1/suivi_mails?", requests[1].full_url)
+        self.assertIn("/rest/v1/suivi_candidatures?on_conflict=cle_offre", requests[2].full_url)
         self.assertEqual(requests[0].get_header("Apikey"), "sb_secret_test")
         self.assertIsNone(requests[0].get_header("Authorization"))
         self.assertEqual(requests[1].get_method(), "HEAD")
         self.assertEqual(requests[2].get_method(), "POST")
         self.assertIn("resolution=ignore-duplicates", requests[2].get_header("Prefer"))
         self.assertEqual(requests[3].get_method(), "PATCH")
-        self.assertIn("cle_offre=eq.Acme%1F1", requests[3].full_url)
+        self.assertIn("/rest/v1/suivi_candidatures?cle_offre=eq.Acme%1F1", requests[3].full_url)
 
     def test_publishable_key_is_rejected_before_network(self):
         with self.assertRaisesRegex(ValueError, "sb_secret_"):

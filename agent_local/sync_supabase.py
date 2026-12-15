@@ -73,6 +73,13 @@ CONFLICT = {
     "candidatures": "cle_offre",
     "mails": "boite,identifiant_message",
 }
+# Noms côté Supabase (médaillon, 15 déc. 2026) ; les tables SQLite locales gardent leur nom.
+REMOTE = {
+    "offres": "silver_offres_filtre1",
+    "swelist_annonces": "bronze_swelist_annonces",
+    "candidatures": "suivi_candidatures",
+    "mails": "suivi_mails",
+}
 RETRYABLE = {408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
 
 
@@ -221,10 +228,14 @@ class RestClient:
             # PATCH keeps a remotely stored cv untouched. A bulk POST upsert
             # would set the omitted cv column to NULL on an existing row.
             for row in rows:
-                path = "candidatures?cle_offre=eq." + urllib.parse.quote(row["cle_offre"], safe="")
+                path = (
+                    REMOTE["candidatures"]
+                    + "?cle_offre=eq."
+                    + urllib.parse.quote(row["cle_offre"], safe="")
+                )
                 self.request(
                     "POST",
-                    "candidatures?on_conflict=cle_offre",
+                    REMOTE["candidatures"] + "?on_conflict=cle_offre",
                     payload=encode(row),
                     prefer="resolution=ignore-duplicates,return=minimal",
                 )
@@ -233,7 +244,7 @@ class RestClient:
         conflict = urllib.parse.quote(CONFLICT[table], safe=",")
         self.request(
             "POST",
-            f"{table}?on_conflict={conflict}",
+            f"{REMOTE[table]}?on_conflict={conflict}",
             payload=encode(rows),
             prefer="resolution=merge-duplicates,return=minimal",
         )
@@ -247,7 +258,7 @@ class RestClient:
             raise SyncError(f"Compte Supabase indisponible pour {table}") from error
 
     def count(self, table: str, where: str = "") -> int:
-        path = f"{table}?select={urllib.parse.quote(CONFLICT[table].split(',')[0])}{where}"
+        path = f"{REMOTE[table]}?select={urllib.parse.quote(CONFLICT[table].split(',')[0])}{where}"
         headers = self.request("HEAD", path, prefer="count=exact")
         return self._count_header(headers, table)
 
