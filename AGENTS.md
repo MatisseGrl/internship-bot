@@ -9,6 +9,12 @@ Objectif : trouver un stage d'été 2027 (ingénieur logiciel / data / IA). Le d
 - Début : lire `docs/STATUS.md` pour savoir où on en est.
 - Fin : **toujours** mettre à jour `docs/STATUS.md` dès que l'action de la session est terminée (fait, à faire, décisions, questions ouvertes, état de la prod). Une action n'est pas finie tant que STATUS n'est pas à jour.
 
+## Préparation des candidatures
+
+- Partir des offres de `gold_a_postuler`. Lire l'annonce avant d'adapter le CV et mettre en avant les compétences et projets vérifiables qui répondent aux exigences du poste.
+- Le CV de référence est dans `docs/prive/cv-base.pdf` et le profil de référence dans `notation/profil.local.md`. Depuis un worktree, lire ces fichiers dans le checkout principal indiqué par `git worktree list`. Garder les CV adaptés dans `docs/prive/` et les données personnelles hors de Git.
+- Dans Chrome, utiliser Simplify lorsqu'il est disponible, vérifier le préremplissage et compléter les champs manquants à partir d'informations confirmées. Faire valider la candidature avant l'envoi.
+
 ## Une seule action par session
 
 Une session = une action (ex : ajouter un filtre, ajouter une entreprise, corriger un bug, une nouvelle commande Telegram). On la termine proprement (tests verts, STATUS à jour), puis on s'arrête. Ne pas enchaîner sur autre chose ni proposer de passer à la suite. Si Matisse demande autre chose en cours de route, le noter dans « À faire » de STATUS et le traiter dans une prochaine session, sauf s'il insiste.

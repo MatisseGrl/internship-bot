@@ -120,7 +120,23 @@ plateforme non supportée). Pour en ajouter une, trouvez l'URL « Apply » d'une
 | Electronic Arts | jobs.ea.com / ea.gr8people.com (Avature / gr8people, non supporté) |
 | Rippling | ATS maison (Rippling ATS) |
 | JPMorgan Chase | Oracle HCM, tenant non trouvé |
-| American Express, Citadel, Citadel Securities, Two Sigma, D. E. Shaw, Susquehanna (SIG), Goldman Sachs, BNP Paribas, Société Générale, UBS | site carrières maison |
+| American Express, Citadel, Citadel Securities, Two Sigma, D. E. Shaw, Susquehanna (SIG), Goldman Sachs, UBS | site carrières maison |
+
+## Employeurs franciliens suivis à la main (16 décembre 2026)
+
+Ces portails figurent dans `config.yaml` et dans `--status`. Une source automatique a été activée pour les 44 autres employeurs du lot francilien.
+
+| Entreprise | Résultat de la vérification |
+|---|---|
+| [Parrot](https://www.jobteaser.com/fr/companies/parrot/job-offers) | La page publique des stages sur JobTeaser renvoie un HTTP 403 au bot. |
+| [SNCF Connect & Tech](https://www.sncf-connect-tech.fr/fr/offres-emploi/) | Le portail carrières renvoie un HTTP 403 avec protection anti-bot. |
+| [BNP Paribas](https://group.bnpparibas/emploi-carriere/toutes-offres-emploi/informatique) | Le portail carrières renvoie un HTTP 403 au bot. |
+| [Viveris](https://www.viveris.fr/nous-rejoindre/) | Le sitemap ne fournit que des identifiants, sans les titres ni les lieux. |
+| [Enchanted Tools](https://enchanted.tools/jobs/) | Le portail d'offres est rendu en JavaScript et son sitemap ne contient pas les annonces. |
+| [Leboncoin](https://leboncoincorporate.com/rejoignez-nous/) | Le portail HiBob est rendu en JavaScript. Le site institutionnel affiche une sélection d'offres. |
+| [Groupe BPCE](https://recrutement.bpce.fr/) | Le portail Groupe repose sur une application JavaScript. Pas de flux vérifié. |
+| [RTE](https://www.rte-france.com/carrieres/recrutement) | Le portail qui liste les offres est inaccessible au client du bot. |
+| [SUEZ](https://www.suez.com/fr/carrieres/etudiants-et-jeunes-diplomes) | Le sitemap institutionnel ne liste pas les offres. Pas de flux vérifié. |
 
 ## Mettre ce document à jour
 
