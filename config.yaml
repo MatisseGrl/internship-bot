@@ -1021,3 +1021,255 @@ companies:
     alert: "Créer une alerte (mot-clé stage) depuis l'espace candidat EDF Recrute"
 
   # ---- Non trouvées : voir docs/SITES_BLOQUES.md, section 8.
+
+  # ==== Employeurs franciliens (16 décembre 2026) =============================================
+  - name: Shift Technology
+    provider: greenhouse
+    board: shifttechnology
+  - name: Alstom
+    provider: liste_html
+    url: https://jobsearch.alstom.com/search/?q=stage&locationsearch=France
+    motif: |-
+      <a\s+href="(?P<url>/job/[^"]+?/(?P<id>\d+)/)"\s+class="jobTitle-link">(?P<title>[^<]+)</a>
+              (?:(?!</tr>).)*?<span\s+class="jobLocation">(?P<location>[^<]+)</span>
+    motif_suivant: <a\b[^>]*\bhref="([^"]*)"[^>]*\btitle="Page \d+"
+    marqueur_vide: There are currently no open positions matching this category
+  - name: AXA
+    provider: sitemap
+    url: https://recrutement.axa.fr/sitemap.xml
+    job_pattern: /emploi/(?P<location>[^/]+)/(?P<slug>[^/]+)/3441/(?P<id>\d+)/?$
+  - name: Carrefour
+    provider: sitemap
+    url: https://recrute.carrefour.fr/wp-content/themes/crf-2.01-menuV1/offers-sitemap.xml
+    job_pattern: /offres/(?P<id>\d+)-(?P<slug>[^/]+?-stage)(?:-(?P<location>[^/]+))?/$
+  - name: Société Générale
+    provider: liste_html
+    url: https://careers.societegenerale.com/fr/Technical/toutes-les-offres
+    motif: |-
+      <div\s+data-offer-id="(?P<id>[^"]+)"[^>]*>\s*
+              <a\s+href="(?P<url>https://careers\.societegenerale\.com/offres-d-emploi/[^"]+)"[^>]*>
+              (?P<title>[^<]+)</a>\s*<div[^>]*>\s*
+              <span\b[^>]*>\s*<i[^>]*></i>(?P<location>[^<]+)</span>\s*
+              <span\b[^>]*>\s*<i[^>]*></i>(?P<contrat>Stage)</span>
+  - name: Pernod Ricard
+    provider: workday
+    tenant: pernodricard
+    wd: wd3
+    site: pernod-ricard
+    search_texts:
+      - stage
+      - internship
+    max_pages: 10
+  - name: Ardian
+    provider: workday
+    tenant: ardian
+    wd: wd103
+    site: ArdianCareers
+    search_texts:
+      - stage
+      - internship
+    max_pages: 10
+  - name: Capital Fund Management
+    provider: sitemap
+    url: https://jobs.cfm.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris)-(?P<slug>[^/]+?)(?:-75)?/(?P<id>\d+)/?$
+  - name: Murex
+    provider: workday
+    tenant: murex
+    wd: wd3
+    site: murexcareerpage1
+    search_texts:
+      - stage
+      - internship
+    max_pages: 10
+  - name: Nabla
+    provider: ashby
+    board: nabla
+  - name: Pennylane
+    provider: ashby
+    board: pennylane
+  - name: Front
+    provider: ashby
+    board: frontcareers
+  - name: Alassio
+    provider: ashby
+    board: alassio
+  - name: Sonio
+    provider: ashby
+    board: sonio
+  - name: Inbolt
+    provider: ashby
+    board: inbolt.com
+  - name: Exail
+    provider: sitemap
+    url: https://jobs.exail.com/sitemap.xml
+    job_pattern: /fr/annonce/(?P<id>\d+)-(?P<slug>[^/]+?)-\d{5}-(?P<location>[^/]+)/?$
+  - name: Sagemcom
+    provider: rss
+    url: https://careers.sagemcom.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=3663
+    talentsoft: true
+  - name: SiPearl
+    provider: rss
+    url: https://careers.sipearl.com/jobs.rss
+  - name: Wandercraft
+    provider: liste_html
+    url: https://wandercraft.welcomekit.co/
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/jobs/(?P<id>[^"?]+))"[^>]*>
+              (?:(?!</a>).)*?<h[234]\b[^>]*>(?P<title>[^<]+)</h[234]>
+              (?:(?!</a>).)*?<li\b[^>]*>\s*(?:<[^>]+>\s*)*(?P<location>Paris)\s*(?:</[^>]+>\s*)*</li>
+  - name: Sequans Communications
+    provider: sitemap
+    url: https://sequans.com/job-sitemap.xml
+    job_pattern: /job/(?P<id>(?P<slug>[^/]+?)-(?P<location>paris|colombes|reading-uk(?:-or-zurich-switzerland)?|zurich))/?$
+  - name: Cocoparks
+    provider: liste_html
+    url: https://cocoparks.welcomekit.co/
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/jobs/(?P<id>[^"?]+))"[^>]*>
+              (?:(?!</a>).)*?<h[234]\b[^>]*>(?P<title>[^<]+)</h[234]>
+              (?:(?!</a>).)*?<li\b[^>]*>\s*(?:<[^>]+>\s*)*(?P<location>Paris)\s*(?:</[^>]+>\s*)*</li>
+  - name: Expleo
+    provider: oracle_hcm
+    host: iacfgs.fa.ocs.oraclecloud.com
+    site: Expleo
+    keyword: stage
+    max_pages: 5
+  - name: Forvia
+    provider: eightfold
+    host: jobs.faurecia.com
+    domain: faurecia.com
+    api: v2
+  - name: Veepee
+    provider: lever
+    company: veepee
+  - name: Photoroom
+    provider: ashby
+    board: photoroom
+  - name: Owkin
+    provider: ashby
+    board: owkin
+  - name: Dataiku
+    provider: greenhouse
+    board: dataiku
+  - name: Malt
+    provider: lever
+    company: malt
+  - name: Spendesk
+    provider: rss
+    url: https://career.spendesk.com/jobs.rss
+  - name: Younited
+    provider: lever
+    company: younited
+  - name: Artefact
+    provider: greenhouse
+    board: artefact
+  - name: Wavestone
+    provider: smartrecruiters
+    company_id: Wavestone1
+    query: stage
+    max_pages: 5
+  - name: Sia
+    provider: smartrecruiters
+    company_id: Sia
+    query: stage
+    max_pages: 5
+  - name: Theodo
+    provider: lever
+    company: theodo
+  - name: Devoteam
+    provider: smartrecruiters
+    company_id: Devoteam
+    query: stage
+    max_pages: 5
+  - name: CEA
+    provider: rss
+    url: https://www.emploi.cea.fr/handlers/offerRss.ashx?LCID=1036&Rss_Contract=579&Rss_JobRegion=208
+    talentsoft: true
+  - name: Amundi
+    provider: rss
+    url: https://jobs.amundi.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=579&Rss_JobRegion=208
+    talentsoft: true
+  - name: Crédit Agricole CIB
+    provider: rss
+    url: https://jobs.ca-cib.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=579&Rss_Profile=170477
+    talentsoft: true
+  - name: RATP
+    provider: workday
+    tenant: ratp
+    wd: wd3
+    site: RATP_Externe
+    search_texts:
+      - stage
+      - internship
+    max_pages: 10
+  - name: Veolia
+    provider: smartrecruiters
+    company_id: Veolia
+    query: stage
+    max_pages: 5
+  - name: L’Oréal
+    provider: sitemap
+    url: https://careers.loreal.com/sitemap.xml
+  - name: Groupe ADP
+    provider: rss
+    url: https://groupeadp-recrute.talent-soft.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=10418
+    talentsoft: true
+  - name: Sanofi
+    provider: workday
+    tenant: sanofi
+    wd: wd3
+    site: SanofiCareers
+    search_texts:
+      - stage
+      - internship
+    max_pages: 10
+  - name: Dassault Aviation
+    provider: rss
+    url: https://dassault-aviation-cand.talent-soft.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=4161&Rss_JobRegion=208
+    talentsoft: true
+  - name: Parrot
+    provider: manual
+    careers_url: https://www.jobteaser.com/fr/companies/parrot/job-offers
+    reason: La page publique des stages sur JobTeaser renvoie un HTTP 403 au bot.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: SNCF Connect & Tech
+    provider: manual
+    careers_url: https://www.sncf-connect-tech.fr/fr/offres-emploi/
+    reason: Le portail carrières renvoie un HTTP 403 avec protection anti-bot.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: BNP Paribas
+    provider: manual
+    careers_url: https://group.bnpparibas/emploi-carriere/toutes-offres-emploi/informatique
+    reason: Le portail carrières renvoie un HTTP 403 au bot.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: Viveris
+    provider: manual
+    careers_url: https://www.viveris.fr/nous-rejoindre/
+    reason: Le sitemap ne fournit que des identifiants, sans les titres ni les lieux.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: Enchanted Tools
+    provider: manual
+    careers_url: https://enchanted.tools/jobs/
+    reason: Le portail d'offres est rendu en JavaScript et son sitemap ne contient pas les annonces.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: Leboncoin
+    provider: manual
+    careers_url: https://leboncoincorporate.com/rejoignez-nous/
+    reason: Le portail HiBob est rendu en JavaScript. Le site institutionnel affiche une sélection d'offres.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: Groupe BPCE
+    provider: manual
+    careers_url: https://recrutement.bpce.fr/
+    reason: Le portail Groupe repose sur une application JavaScript. Pas de flux vérifié.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: RTE
+    provider: manual
+    careers_url: https://www.rte-france.com/carrieres/recrutement
+    reason: Le portail qui liste les offres est inaccessible au client du bot.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+  - name: SUEZ
+    provider: manual
+    careers_url: https://www.suez.com/fr/carrieres/etudiants-et-jeunes-diplomes
+    reason: Le sitemap institutionnel ne liste pas les offres. Pas de flux vérifié.
+    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.

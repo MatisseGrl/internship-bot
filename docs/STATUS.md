@@ -2,7 +2,26 @@
 
 Source de vérité sur l'avancement. À lire au début de chaque session, à mettre à jour à la fin de chaque action.
 
-Dernière mise à jour : 15 décembre 2026 (440 offres fermées supprimées ; avant, même jour : réorganisation médaillon de Supabase ; avant, même jour : notation v2 des 64 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 115 lignes). Avant : 8 décembre 2026 (notation v2 des 166 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 051 lignes). Avant : 16 novembre 2026 (point mails ; classement des nouvelles offres annulé). Avant : 3 novembre 2026 (tri automatique TF-IDF branché dans le bot + notation des 1 966 offres non notées + Supabase `offres` à jour ; commité et poussé le 3 novembre). Avant : 2 novembre 2026 (recherche sur les faux positifs de `/offres`, rapport `docs/RECHERCHE_FAUX_POSITIFS.md`). Avant : 11 octobre 2026 (fin de la session 6 : notation des offres avec la grille de Matisse, EN PROD, commits `9d11959` et `c0e77de`).
+Dernière mise à jour : 21 décembre 2026 (notation v2 des 95 nouvelles offres du bot + correctif Les Mureaux ; Supabase rechargé). Avant : 16 décembre 2026 (23 offres franciliennes ajoutées à Gold depuis les nouveaux employeurs). Avant : 15 décembre 2026 (440 offres fermées supprimées ; avant, même jour : réorganisation médaillon de Supabase ; avant, même jour : notation v2 des 64 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 115 lignes). Avant : 8 décembre 2026 (notation v2 des 166 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 051 lignes). Avant : 16 novembre 2026 (point mails ; classement des nouvelles offres annulé). Avant : 3 novembre 2026 (tri automatique TF-IDF branché dans le bot + notation des 1 966 offres non notées + Supabase `offres` à jour ; commité et poussé le 3 novembre). Avant : 2 novembre 2026 (recherche sur les faux positifs de `/offres`, rapport `docs/RECHERCHE_FAUX_POSITIFS.md`). Avant : 11 octobre 2026 (fin de la session 6 : notation des offres avec la grille de Matisse, EN PROD, commits `9d11959` et `c0e77de`).
+
+### Session du 21 décembre 2026 : mise à jour des offres du bot (15-20 déc.)
+
+- [x] 95 offres de `current.json` (branche `state`, 20 déc.) sans note, hors `poubelle.json`. 74 textes lus par l'export, 19 IBM relus avec Playwright. AMD `106818` (timeout réseau) et Schneider `149665` (403 anti-bot, non contourné) restent illisibles. Notes dans `travail/v2/notes073.jsonl`, textes fusionnés dans `textes.jsonl` (1 689).
+- [x] Validation : 1 179 notes, 0 problème. Filtre 2 : **6 nouvelles accessibles** et 11 tentables. Les accessibles :
+  - ASML Veldhoven, Data Science AI & automation ;
+  - ASML Veldhoven, agent RAG Robust Design ;
+  - Apple Cambridge, évaluation agentique Siri ;
+  - Amazon Berlin, SDE Redshift ;
+  - Microsoft Barcelone, SWE ;
+  - ArianeGroup Les Mureaux, Data & IA.
+- [x] Correctif `v3.py` : « Les Mureaux » (et Poissy, Trappes, Saint-Germain-en-Laye, Châtillon) ajoutés aux marqueurs franciliens. Une ville francilienne dans le lieu donne la zone UE. Un lieu multi-sites avec un site francilien n'est plus « hors Île-de-France ». Effet : seule ArianeGroup `JR-2026705` change. 38 tests du filtre 2 verts.
+- [x] Supabase : `bronze_bot_offres` 118 246, `bronze_bot_textes` 1 689, `silver_notation` 1 179. `gold_a_postuler` **154**, dont **35** dans `gold_a_postuler_idf`.
+- [ ] Les 53 employeurs franciliens ajoutés par Codex le 16 déc. sont toujours en modification locale de `config.yaml`, non commitée. Le bot en prod ne les surveille donc pas : leurs offres n'arrivent que par une collecte manuelle.
+
+### Session du 16 décembre 2026 : CV de référence pour les candidatures
+
+- [x] CV de référence conservé dans `docs/prive/cv-base.pdf` dans le checkout principal. `AGENTS.md` indique aux prochaines sessions où trouver le CV et le profil local, y compris depuis un worktree, et comment préparer les candidatures avec Simplify.
+- [x] Vingt CV individuels préparés à partir des annonces archivées pour les positions 1 à 20 de `gold_a_postuler`. Le texte a été adapté dans le modèle PDF de référence. Les PDF sont conservés dans le dossier privé de candidatures et le récapitulatif signale les contraintes repérées dans les annonces. Aucune candidature envoyée.
 
 ## État actuel (prod)
 
@@ -156,6 +175,41 @@ Session longue, faite avant la règle « une action par session ».
   - 8 déc. : la recruteuse a répondu (7 déc. au soir) : retard OK, elle lance la planification. Mail « Intern Interview Prep » : l'équipe de coordination va envoyer les invitations agenda (dates/heures) d'ici quelques jours sur la boîte secondaire ; sans nouvelles sous une semaine (~15 déc.), la relancer. Guide de prépa PDF fourni. Résultat 2–3 semaines après les entretiens. Plus besoin de relancer le 9 déc. Portail candidat Google : statut « In scheduling queue » (8 déc.). 8 déc. 10h : **entretiens fixés le mardi 15 déc. 2026, 10h30–11h15 et 11h30–12h15 (CET)**, Meet + documents de code (coordinatrice du cabinet). Itinéraire **confirmé** par Matisse le 8 déc. (transcription Gemini acceptée ; accès au Document 1 testé OK). Langage de code vide sur le portail : Python demandé par mail, à confirmer à la coordinatrice. À ajouter dans Supabase (événement entretien).
 - Aucun entretien reçu depuis le 2 nov. (sauf Google, vu le 6 déc.). Rien de commité (modif seulement de ce fichier).
 
+### Session du 16 décembre 2026 (suite) : collecte et notation des nouveaux employeurs
+
+- [x] Collecte des 44 sources automatiques, sans échec, sur le périmètre des 53 ajouts. Chargement ciblé de 3 914 annonces brutes et 686 offres du premier filtre dans Supabase. Vérification des retraits dans la branche `state` en lecture seule et dans la liste noire locale.
+- [x] Après vérification des échéances publiées, 22 fiches expirées chez Société Générale écartées du snapshot Silver, signalées fermées en Bronze et dans `travail/poubelle.json`. Le premier filtre contient 664 offres ouvertes sur ce lot.
+- [x] 560 fiches franciliennes ou dont le lieu était à confirmer examinées, dont 474 textes récupérés et conservés en Bronze et localement. Les flux RSS Talentsoft ont fourni 92 descriptions et les fiches publiques SmartRecruiters en ont fourni 120. 409 verdicts ou notes validés et chargés, incluant les 22 fermetures. 65 textes sont restés sans note complète (métier hors cible ou à clarifier, ou lieu sans confirmation).
+- [x] `gold_a_postuler_idf` vérifiée après chargement : **23 nouvelles offres**, 16 accessibles et 7 tentables, et **34 au total**. Les 23 clés concordent avec le filtre local. La mention générique de césure dans le barème de rémunération des deux stages Pernod Ricard a été traitée au cas par cas.
+- [ ] 86 textes restent inaccessibles (80 Carrefour, 4 Forvia, 1 Expleo et 1 Theodo). Les neuf employeurs classés en suivi manuel n'ont pas été collectés. Certaines offres retenues indiquent un calendrier incomplet.
+- [x] Validation des 1 084 notes sans problème, 37 tests locaux du filtre 2, 375 tests du dépôt, Ruff et mypy verts. La configuration des entreprises reste locale, aucun commit ni push.
+
+### Session du 16 décembre 2026 (suite) : ajout de 53 employeurs franciliens
+
+- [x] 53 entrées ajoutées à `config.yaml` sur `notation-v2-supabase`. 44 utilisent une source automatique ; 9 sont en suivi manuel avec leur portail et la raison dans `docs/SITES_BLOQUES.md`. La production attend un commit et un déploiement.
+- [x] Les flux Talentsoft donnent lieu et contrat quand ils sont présents dans le RSS. Les listes HTML d’Alstom, Société Générale, Wandercraft et Cocoparks sont lues séquentiellement. Les flux RSS Talentsoft testés plafonnent généralement à 20 résultats. Les recherches régionales réduisent le bruit lorsque le flux les accepte.
+- [x] Passage à blanc du lot automatique : 44 réussites, 71 requêtes, 1 min 49 s, 3 864 offres lues et 662 après le premier filtre (alertes et vérifications confondues), dont 501 avec un lieu identifié en Île-de-France. Le chiffre précède le filtre 2 et la notation. Passage ciblé Shift Technology : 1 stage Data Scientist à Paris. Aucune notification, aucun fichier d’état écrit. 375 tests Python, 22 tests du relais, Ruff et mypy verts.
+- Suivi manuel : Parrot, SNCF Connect & Tech, BNP Paribas, Viveris, Enchanted Tools, leboncoin, Groupe BPCE, RTE et SUEZ.
+
+### Session du 16 décembre 2026 (suite) : employeurs franciliens à ajouter
+
+- [x] Comparaison avec `config.yaml`. STMicroelectronics, Mistral AI, Alan, PayFit et Algolia sont déjà configurés. Parmi les nouvelles pistes : Shift Technology, Parrot, Alstom, AXA, Carrefour, SNCF Connect & Tech, BNP Paribas, Société Générale, Pernod Ricard, Ardian, Murex, Capital Fund Management, Nabla, Exail et Sagemcom.
+- [ ] Vérifier les campagnes Bac+4 et les portails avant intégration. Shift Technology a publié un stage data de six mois à Paris pour février ou mars 2027, ouvert aux étudiants en master. Plusieurs exemples publiés par Pennylane, Front, Sonio, Inbolt, Sagemcom et Société Générale exigent un stage de fin d'études. La configuration du bot n'a pas été modifiée.
+
+### Session du 16 décembre 2026 (suite) : deuxième échantillon du filtre 2
+
+- [x] Tirage stratifié de 40 autres offres, sans recouvrement avec les 14 précédentes : 10 accessibles, 10 tentables, 20 écartées. Contrôle sur les annonces archivées et sur Supabase : les 40 lignes ont le même classement local et en base.
+- [x] Trois offres retirées sur demande de Matisse : Visa Varsovie `REF089675W` dure exactement 11 semaines (arrondies à 3 mois) ; Siemens Altrincham `531076` est un contrat de 12 mois ; Siemens Braunschweig `524424` est un Werkstudent à temps partiel. IBM `130876` et Palo Alto Networks `JR-011570` ne parrainent pas de visa, condition à signaler.
+- [x] Exclusions enregistrées pour ces trois identifiants dans le filtre 2 local et dans `silver_notation`. La table de masquage exige une fiche dans `silver_offres_filtre1`, absente pour Siemens `531076`. Recalcul des 675 notes : trois lignes modifiées. `gold_a_postuler` : 117 à 114 offres (51 accessibles et 63 tentables). Validation des citations, 36 tests du filtre 2, 371 tests du dépôt, Ruff et mypy verts.
+- [ ] Trois motifs d'exclusion à préciser : Airbus `JR10442457` propose un stage de 6 mois avec début en janvier ajustable, la mention de césure est générale ; Intel `JR0287890` et `JR0288213` sont à temps partiel, ce qui ne prouve pas une résidence exigée. Les notes des deux Intel suffisent à les écarter. Lam Research `204768` reste écartée sur l'intérêt, le début en janvier est une préférence. Vérification en lecture seule sur Supabase et sans modification du filtre.
+
+### Session du 16 décembre 2026 : Belfort et contrôle du filtre 2
+
+- [x] Belfort ajouté à `VILLES_HORS_IDF` dans `travail/v3.py`. Le test reproduit le cas Orange avec Belfort dans les conditions et le cas avec un lieu explicite. Recalcul des 675 notes : seule Orange `CTS-2026-55254` change. Ligne mise à jour dans `silver_notation` et retrait vérifié des vues de sélection. `gold_a_postuler` : 117 offres (52 accessibles, 65 tentables), dont 11 dans la vue Île-de-France.
+- [x] Échantillon stratifié contrôlé sur les textes locaux : 3 accessibles, 3 tentables et 8 écartées, dont le cas Belfort. Présence ou absence conforme au calcul pour les 14 lignes dans Supabase. IBM `137106` exige une autorisation de travail sans parrainage de visa, à garder visible comme condition.
+- [ ] Écarts relevés dans l'échantillon : Airbus `JR10445844` écartée sur une mention générique de césure alors que le stage est annoncé à 6 mois à partir de février 2027 ; Squarepoint `7905463` écartée comme résidence requise à cause de « must be in penultimate year of study » ; Capital One `R1007271` interprète décembre 2027 comme début quand c'est la date de diplôme (reste écartée selon ses notes).
+- [x] Validation : 675 notes sans problème, 35 tests locaux du filtre 2, 371 tests du dépôt, 22 tests du relais, Ruff et mypy verts. Rapports locaux régénérés.
+
 ### Session du 15 décembre 2026 (fin) : offres fermées supprimées
 
 Matisse ne veut plus du tout des offres où on ne peut plus postuler (exemple : STMicro 14771 « Nous n'acceptons plus de candidatures », retirée du site depuis le 20 nov. d'après le bot, mais encore « accessible »).
@@ -163,7 +217,7 @@ Matisse ne veut plus du tout des offres où on ne peut plus postuler (exemple : 
 - [x] **440 offres supprimées définitivement** (413 retirées du site + 17 déjà notées « retirée » + 10 pages fermées) : lignes effacées de `silver_notation` et notes effacées de `travail/v2/notes*.jsonl`. Les candidatures envoyées ou refusées (13) sont gardées (historique de suivi). Bronze non touché (données brutes).
 - **Liste noire** `travail/poubelle.json` (clé, titre, raison) : à exclure à chaque mise à jour (sinon une offre fermée encore listée par le bot reviendrait comme « non notée »). Règle pour la suite : avant de noter, écarter les offres de `poubelle.json` et celles qui ont un `removed_at` dans `state.json`.
 - [x] **Vue `gold_a_postuler_idf`** (migration `20261215_000002_gold_a_postuler_idf.sql`) : `gold_a_postuler` limitée à Paris / Île-de-France (marqueurs franciliens de `v3.py` + Châtillon + numéros de départements, sur lieu ou conditions, zone UE). Vue sur la vue : suit automatiquement la liste principale. 11 offres au 15 déc.
-- [ ] Bug vu au passage : Orange Belfort est dans `gold_a_postuler` car « belfort » manque dans `VILLES_HORS_IDF` (`travail/v3.py`).
+- [x] Bug vu au passage : Orange Belfort passait faute de « belfort » dans `VILLES_HORS_IDF`. Corrigé le 16 décembre.
 - Après : `silver_notation` 1 115 -> 675 ; accessibles 110 -> 53, tentables 109 -> 65 ; `gold_a_postuler` = 118. `v2.py valider` 0 problème, `test_v3.py` 34 verts.
 
 ### Session du 15 décembre 2026 (suite) : Supabase réorganisé en médaillon
