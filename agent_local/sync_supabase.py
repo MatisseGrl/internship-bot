@@ -1,6 +1,7 @@
 """Copy the private SQLite register to Supabase without putting secrets in the repo.
 
-Only the local register is authoritative. This program never deletes remote rows.
+Le registre local est la référence pour ses propres lignes. Ce programme ne supprime
+aucune ligne distante, y compris les offres collectées par une autre source.
 It stores acknowledgements in a separate SQLite file so an interrupted run resumes
 at the first unacknowledged row. Replaying a batch is safe because writes are upserts.
 """
@@ -195,7 +196,13 @@ class RestClient:
         self.timeout = timeout
 
     def request(
-        self, method: str, path: str, *, payload: bytes | None = None, prefer: str = ""
+        self,
+        method: str,
+        path: str,
+        *,
+        payload: bytes | None = None,
+        prefer: str = "",
+        lire_json: bool = False,
     ) -> Any:
         headers = {"apikey": self.key, "Accept": "application/json"}
         if payload is not None:
@@ -208,7 +215,7 @@ class RestClient:
         for attempt in range(self.attempts):
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                    return response.headers
+                    return json.load(response) if lire_json else response.headers
             except urllib.error.HTTPError as error:
                 # Never print the response body: it can contain private row values.
                 if error.code not in RETRYABLE or attempt + 1 == self.attempts:
@@ -262,6 +269,18 @@ class RestClient:
         headers = self.request("HEAD", path, prefer="count=exact")
         return self._count_header(headers, table)
 
+    def cles_offres(self, where: str = "") -> set[str]:
+        """Vérifie les clés sans lire les textes ni les notes privées."""
+        cles: set[str] = set()
+        offset = 0
+        while True:
+            path = f"{REMOTE['offres']}?select=cle&order=cle&limit=1000&offset={offset}{where}"
+            lot = self.request("GET", path, lire_json=True)
+            cles.update(row["cle"] for row in lot)
+            if len(lot) < 1000:
+                return cles
+            offset += len(lot)
+
 
 def batches(items: list[tuple[str, str, dict[str, Any]]], max_bytes: int):
     batch: list[tuple[str, str, dict[str, Any]]] = []
@@ -277,12 +296,35 @@ def batches(items: list[tuple[str, str, dict[str, Any]]], max_bytes: int):
         yield batch
 
 
-def compare_counts(client: RestClient, expected: dict[str, int]) -> dict[str, int]:
-    actual = {table: client.count(table) for table in TABLES if table in expected}
-    actual["notes"] = client.count("offres", "&note_json=not.is.null")
-    actual["textes"] = client.count("offres", "&texte=not.is.null")
-    actual["dans_snapshot"] = client.count("offres", "&dans_snapshot=eq.true")
-    return {name: actual[name] for name in expected if actual[name] != expected[name]}
+def compare_counts(
+    client: RestClient, expected: dict[str, int], offres: list[dict[str, Any]]
+) -> dict[str, int]:
+    # Silver peut aussi recevoir les offres collectées hors du registre local.
+    # Les vérifier par clé évite qu'un surplus masque une offre locale manquante.
+    actual = {
+        table: client.count(table) for table in TABLES if table in expected and table != "offres"
+    }
+    mismatch = {name: value for name, value in actual.items() if value != expected[name]}
+    locales = {row["cle"] for row in offres}
+    groupes = (
+        ("offres", locales, ""),
+        (
+            "notes",
+            {r["cle"] for r in offres if r["note_json"] is not None},
+            "&note_json=not.is.null",
+        ),
+        ("textes", {r["cle"] for r in offres if r["texte"] is not None}, "&texte=not.is.null"),
+        (
+            "dans_snapshot",
+            {r["cle"] for r in offres if r["dans_snapshot"]},
+            "&dans_snapshot=eq.true",
+        ),
+    )
+    for nom, attendues, filtre in groupes:
+        presentes = client.cles_offres(filtre) & locales
+        if presentes != attendues:
+            mismatch[nom] = len(presentes)
+    return mismatch
 
 
 def sync(
@@ -326,16 +368,18 @@ def sync(
                     uploaded[table] += len(batch)
 
         upload(full)
-        mismatch = compare_counts(client, expected)
+        mismatch = compare_counts(client, expected, rows["offres"])
         if (
             mismatch
             and not full
-            and not any(client.count(table) > expected[table] for table in rows)
+            and not any(
+                client.count(table) > expected[table] for table in rows if table != "offres"
+            )
         ):
             # A remote table can be truncated while local acknowledgements survive.
             # Replay once before declaring the copy inconsistent.
             upload(True)
-            mismatch = compare_counts(client, expected)
+            mismatch = compare_counts(client, expected, rows["offres"])
         if mismatch:
             raise SyncError("Comptes Supabase divergents : " + ", ".join(sorted(mismatch)))
     return {"source": expected, "uploaded": uploaded, "counts_verified": True}

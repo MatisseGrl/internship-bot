@@ -9,6 +9,13 @@ Objectif : trouver un stage d'été 2027 (ingénieur logiciel / data / IA). Le d
 - Début : lire `docs/STATUS.md` pour savoir où on en est.
 - Fin : **toujours** mettre à jour `docs/STATUS.md` dès que l'action de la session est terminée (fait, à faire, décisions, questions ouvertes, état de la prod). Une action n'est pas finie tant que STATUS n'est pas à jour.
 
+## Dossier partagé pour la notation et les audits
+
+- Pour toute notation, révision de CV, collecte des textes ou audit Supabase, travailler depuis le checkout principal du dépôt (`C:\Users\mgarl\Documents\internship-bot`). Les données locales partagées sont dans `travail/`, le profil dans `notation/profil.local.md` et le suivi dans `docs/STATUS.md`.
+- Mettre les exports, scripts intermédiaires, journaux et rapports nécessaires à la reprise de ces travaux dans un sous-dossier de `travail/` identifié dans STATUS. Utiliser les mêmes fichiers de notes (`travail/v2/notes*.jsonl`), textes (`travail/textes.jsonl`) et filtre (`travail/v3.py`). Les dossiers propres aux sessions ne servent pas de source de vérité pour la notation.
+- `notation/GRILLE_V2.md` contient les règles officielles de notation et de filtrage. Toute décision qui en change une se reporte dans ce fichier et dans `travail/v3.py` au cours de la même session.
+- Lors d'un audit, préciser si les compteurs concernent le dernier relevé du bot ou tout le snapshot Silver actif, qui comprend également les collectes manuelles. Vérifier les fichiers partagés et les résultats effectifs dans Supabase.
+
 ## Préparation des candidatures
 
 - Partir des offres de `gold_a_postuler`. Lire l'annonce avant d'adapter le CV et mettre en avant les compétences et projets vérifiables qui répondent aux exigences du poste.

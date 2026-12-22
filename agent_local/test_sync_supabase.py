@@ -40,6 +40,16 @@ class FakeSupabase:
             rows = [row for row in rows if row["dans_snapshot"]]
         return len(rows)
 
+    def cles_offres(self, where=""):
+        rows = self.rows["offres"].values()
+        if where == "&note_json=not.is.null":
+            rows = [r for r in rows if r["note_json"] is not None]
+        elif where == "&texte=not.is.null":
+            rows = [r for r in rows if r["texte"] is not None]
+        elif where == "&dans_snapshot=eq.true":
+            rows = [r for r in rows if r["dans_snapshot"]]
+        return {r["cle"] for r in rows}
+
 
 class SyncTest(unittest.TestCase):
     def setUp(self):
@@ -119,12 +129,23 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(len(remote.rows["offres"]), 1)
         self.assertEqual(len(remote.rows["swelist_annonces"]), 1)
 
-    def test_extra_remote_row_is_reported(self):
+    def test_offres_distantes_supplementaires_conservees(self):
         remote = FakeSupabase()
         sync(self.db_path, self.state_path, remote)
-        remote.rows["offres"]["other"] = dict(remote.rows["offres"]["Acme\x1f1"])
-        with self.assertRaisesRegex(SyncError, "Comptes Supabase divergents"):
-            sync(self.db_path, self.state_path, remote)
+        remote.rows["offres"]["other"] = dict(remote.rows["offres"]["Acme\x1f1"], cle="other")
+        resultat = sync(self.db_path, self.state_path, remote)
+        self.assertTrue(resultat["counts_verified"])
+        self.assertEqual(len(remote.rows["offres"]), 2)
+
+    def test_surplus_distant_ne_masque_pas_une_offre_locale_perdue(self):
+        remote = FakeSupabase()
+        sync(self.db_path, self.state_path, remote)
+        remote.rows["offres"]["other"] = dict(remote.rows["offres"].pop("Acme\x1f1"), cle="other")
+        resultat = sync(self.db_path, self.state_path, remote)
+        self.assertTrue(resultat["counts_verified"])
+        self.assertEqual(resultat["uploaded"]["offres"], 1)
+        self.assertIn("Acme\x1f1", remote.rows["offres"])
+        self.assertIn("other", remote.rows["offres"])
 
     def test_second_process_cannot_start_while_first_holds_lock(self):
         with (

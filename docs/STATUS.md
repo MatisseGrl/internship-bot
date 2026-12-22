@@ -2,7 +2,85 @@
 
 Source de vérité sur l'avancement. À lire au début de chaque session, à mettre à jour à la fin de chaque action.
 
-Dernière mise à jour : 21 décembre 2026 (notation v2 des 95 nouvelles offres du bot + correctif Les Mureaux ; Supabase rechargé). Avant : 16 décembre 2026 (23 offres franciliennes ajoutées à Gold depuis les nouveaux employeurs). Avant : 15 décembre 2026 (440 offres fermées supprimées ; avant, même jour : réorganisation médaillon de Supabase ; avant, même jour : notation v2 des 64 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 115 lignes). Avant : 8 décembre 2026 (notation v2 des 166 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 051 lignes). Avant : 16 novembre 2026 (point mails ; classement des nouvelles offres annulé). Avant : 3 novembre 2026 (tri automatique TF-IDF branché dans le bot + notation des 1 966 offres non notées + Supabase `offres` à jour ; commité et poussé le 3 novembre). Avant : 2 novembre 2026 (recherche sur les faux positifs de `/offres`, rapport `docs/RECHERCHE_FAUX_POSITIFS.md`). Avant : 11 octobre 2026 (fin de la session 6 : notation des offres avec la grille de Matisse, EN PROD, commits `9d11959` et `c0e77de`).
+Dernière mise à jour : 22 décembre 2026 (réexamen des notes et exclusions restantes avec les CV du 22 décembre, Supabase rechargé). Avant : 21 décembre 2026 (incohérences de l'audit corrigées, Supabase rechargé). Avant : 21 décembre 2026 (dossier de travail partagé et compteurs réconciliés). Avant : 21 décembre 2026 (audit indépendant de la révision CV, lecture seule). Avant : 21 décembre 2026 (révision des notes selon le CV de référence ; snapshot Silver actualisé ; Gold contrôlé). Avant : 21 décembre 2026 (notation v2 des 95 nouvelles offres du bot + correctif Les Mureaux ; Supabase rechargé). Avant : 16 décembre 2026 (23 offres franciliennes ajoutées à Gold depuis les nouveaux employeurs). Avant : 15 décembre 2026 (440 offres fermées supprimées ; avant, même jour : réorganisation médaillon de Supabase ; avant, même jour : notation v2 des 64 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 115 lignes). Avant : 8 décembre 2026 (notation v2 des 166 nouvelles offres + filtre 2 + fusion ; Supabase `notation_v2` rechargé, 1 051 lignes). Avant : 16 novembre 2026 (point mails ; classement des nouvelles offres annulé). Avant : 3 novembre 2026 (tri automatique TF-IDF branché dans le bot + notation des 1 966 offres non notées + Supabase `offres` à jour ; commité et poussé le 3 novembre). Avant : 2 novembre 2026 (recherche sur les faux positifs de `/offres`, rapport `docs/RECHERCHE_FAUX_POSITIFS.md`). Avant : 11 octobre 2026 (fin de la session 6 : notation des offres avec la grille de Matisse, EN PROD, commits `9d11959` et `c0e77de`).
+
+### Session du 22 décembre 2026 : réexamen des notes et exclusions restantes (Claude)
+
+- [x] CV de référence du 22 décembre (`docs/prive/cv-base.pdf` et `cv-base-fr.pdf`) lus, profil local complété (clusters d'agents IA du laboratoire, contact J-1).
+- [x] Périmètre exact, hors candidatures suivies et offres déjà traitées dans `notes091` : 498 notes, 42 hausses de réalisme, 353 exclusions, plus 37 offres centrées sur les agents IA à revérifier.
+- [x] Notes jamais réexaminées : 498 relues, 209 changées (`notes092-reexamen-notes.jsonl`).
+- [x] Hausses de réalisme : 42 relues, 10 changées (`notes093-reexamen-hausses.jsonl`).
+- [x] Offres agents IA : 37 relues, 8 changées (`notes094-reexamen-agents.jsonl`).
+- [x] Exclusions : 353 relues (336 textes), 17 changées (`notes095-reexamen-exclusions.jsonl`). 16 redeviennent notées, 1 change seulement de motif ; 8 entrent en Gold.
+- [x] `travail/v3.py` : 2 stages Airbus d'Élancourt (JR10445844, JR10442457) ne sont plus bloqués par la règle césure, citée seulement dans une phrase d'accueil commune. Ancienne version dans `travail/revision-cv/reexamen/sauvegardes/`.
+- [x] Supabase rechargé, empreinte identique au local sur 1 355 notes (`3805e0bfbb53c6817cb2ce5aea0ce41c`). Gold : **243** (185 accessibles, 58 tentables), dont **48** en IDF. Départ : 217 (158 / 59), 39 en IDF. 0 citation invalide, 46 tests du filtre 2 verts.
+- Repères : « prépare un Bac+5 / Master 2 ou école d'ingénieur » sans dernière année ni fin d'études exigée = notée ; « Bac+5 / M2 et plus » en niveau minimum = `fin_etudes` ; offre « undergraduate » = réalisme 2 ; « à partir de janvier 2027 » sans période imposée = notée, date à confirmer.
+- Limite : lecture sur des textes nettoyés (phrases communes à l'entreprise retirées) ; pour les exclusions, passage du motif et extrait des missions, texte complet seulement pour les cas douteux. Les annonces n'ont pas été rouvertes sur les sites.
+- Scripts, décisions et journaux : `travail/revision-cv/reexamen/` (`appliquer.py`, `comparer_gold.py`, `decisions_*.txt`, `journal_*.json`).
+- [ ] Relancer 3 offres Seagate bloquées pour texte tronqué (Wuxi, Nakhon Ratchasima, Samut Prakan) et les 109 annonces sans description.
+- [x] Le CV anglais enregistré mentionne bien l'éligibilité J-1. Rien n'est commité.
+- Après cette session, Grok Bot (accès en écriture à Supabase) a renseigné `retiree_le` pour AXA 46960679360, page en 404 confirmée. Gold : **242**, dont **47** en IDF. Rien n'a été changé dans les fichiers locaux.
+- [x] `notation/GRILLE_V2.md` réécrite comme règles officielles : elle datait d'avant les décisions de novembre et décembre (visa, Big Tech, dates, filtre 2). Poussée sur `notation-v2-supabase` avec la synchro et les 3 migrations Gold. Les notes et `travail/v3.py` restent hors git (dépôt public, éléments du profil) ; les notes sont dans `silver_notation`.
+
+### Session du 21 décembre 2026 (suite) : correction des 6 incohérences de l'audit (Claude)
+
+- [x] 104 offres relues (extraits missions + exigences) : 65 hausses d'intérêt et 79 hausses de compétences de 2 points ou plus, avec recouvrement. 73 triplets baissés (I 42, C 36, R 4), les autres hausses sont justifiées par l'annonce. Notes dans `travail/v2/notes091-corrections-audit.jsonl`, script, raisons et sauvegardes dans `travail/revision-cv/corrections/`. Les notes 001-090 ne sont pas modifiées.
+- [x] Repères appliqués : data engineering et DevOps = intérêt 3 ; entreprise reconnue mais hésitation = note basse ; structures de données et algorithmes exigées = compétences 4 au plus ; cœur du poste non prouvé (vision, RL, C++) = 2 ou 3.
+- [x] AXA « dernière année » : les 4 offres sont exclues (`fin_etudes`). Riot Technical Game Design notée comme les autres Riot (hors métier, hors Gold). Visa US : simple étiquette, même sans sponsoring.
+- [x] Fin de stage après août 2027 : étiquette sans exclusion dans `travail/v3.py` (Doctolib et 2 PayPal en Gold). Ne se déclenche que si début et durée sont écrits.
+- [x] Vue `gold_a_postuler_idf` complétée (migration `20261221225032`), Thales Élancourt y figure.
+- [x] Supabase rechargé et contrôlé, empreinte identique au local sur 1 355 notes. Gold : **217** (158 accessibles, 59 tentables), dont **39** en IDF. 0 citation invalide, 46 tests du filtre 2 verts.
+- [x] 45 hausses de réalisme restantes, 500 notes et 354 exclusions : relues le 22 décembre, voir ci-dessus.
+
+### Session du 21 décembre 2026 (suite) : dossier de travail partagé
+
+- [x] Tous les fichiers intermédiaires de la révision CV ont été copiés et vérifiés dans `travail/revision-cv/` (ignoré par Git). Les notes, textes, profil, code du filtre et audits étaient déjà dans le checkout principal. `travail/revision-cv/LIRE.md` décrit les sources et les périmètres, et les scripts d'audit utilisent désormais ce dossier partagé.
+- [x] Réconciliation des compteurs : les 218 réexamens et 695 notes source maintenues concernent les 1 026 clés de `actuelles.json` (dernier relevé du bot). Les 695 incluent 387 notes, 277 exclusions, 28 candidatures déjà postulées et 3 refusées. Sur le snapshot Silver actif complet, les comptes de Claude sont confirmés : 500 notes et 354 exclusions restent à réexaminer, hors candidatures suivies. La renotation complète reste à effectuer après correction des incohérences de l'audit indépendant.
+- [x] AGENTS.md indique le checkout principal comme dossier commun pour la notation, les audits et les fichiers de reprise. Aucune modification des notes ni de Supabase pendant cette opération de partage.
+
+### Session du 21 décembre 2026 (suite) : audit indépendant de la révision CV (Claude)
+
+Lecture seule, rien modifié. Rapport complet : `travail/audit_claude_2026-12-21.md` (local).
+
+- [x] Prod = local : empreinte identique sur les 1 355 lignes `silver_notation`. Gold vérifié dans Supabase : 227 (163 accessibles, 64 tentables), 42 en IDF. Citations : 0 problème. Tous les tests sont verts.
+- [x] Comptes réels :
+  - 236 notes révisées : 227 actives, 205 changées. Parmi elles, 34 réintégrations d'anciennes exclusions.
+  - 111 nouvelles notes, dont 38 offres déjà fermées : 73 actives.
+  - « 218 » et « 695 » sont exacts sur le dernier relevé du bot (1 026 offres). Sur tout Silver actif, il reste 500 notes et 354 exclusions à réexaminer.
+  - Limite : contrôle automatique complet, mais une trentaine d'annonces lues seulement, pas les 218 une par une.
+- [x] Corrigé, voir la session ci-dessus :
+  1. AXA « dernière année » : 47085635200 exclue (`fin_etudes`), 4 en Gold avec la même phrase (rangs 92-94 et 210).
+  2. I relevé 65 fois, jamais baissé, alors que l'intérêt ne dépend pas du CV : Capital One Toronto ×6 (preuve = titre), IBM ×3 (preuve = slogan), Analog Devices SQA 1→3, ASML DevOps 3→4.
+  3. Dérive vers le haut : C 170 hausses pour 3 baisses, R 120 hausses pour 1 baisse. Gold passe de 154 à 227 offres.
+  4. Visa US : 8 offres exclues pour `nationalite` réintégrées en Gold, mais Riot Technical Game Design reste exclue avec la même phrase.
+  5. La vue `gold_a_postuler_idf` n'a pas les marqueurs franciliens de `v3.py` : il manque Thales R0347106 (Élancourt), donc 43 offres en IDF et non 42.
+  6. Règle « fin avant septembre » écrite dans `v3.py` mais jamais appliquée : PayPal Singapour, de mai à novembre, reste accessible.
+- [x] Décidé : fin après août = étiquette ; US sans sponsoring = reste en Gold avec étiquette.
+
+### Session du 21 décembre 2026 (suite) : révision du classement avec le CV actuel
+
+- [x] Profil local actualisé d'après le CV de référence. Contrôle systématique des citations et des compétences déclarées, révision individuelle de 236 notes existantes, 212 changements de triplets I/C/R et 111 nouvelles notes ou exclusions explicites. Le filtre 2 a été recalculé sur les 1 355 notes. L'audit local ignoré `travail/audit_revue_cv_2026-12-21.csv` recense les 6 602 clés distinctes de Silver, dont 3 864 offres fermées/retirées et 1 432 offres historiques sans note hors relevé ; les anciens scores conservés figurent dans cet audit.
+- [x] Corrections de filtre : prise en compte des preuves de compétence du CV de référence, dates de début février–juin 2027, durée 12 semaines à 6 mois, lieux franciliens, exigences de résidence distinctes des conditions de visa, exclusions explicites et fermeture des annonces. Aucun plafond de réalisme Big Tech lié au visa seul.
+- [x] Snapshot réparé : les 235 lignes retirées ont été désactivées, puis le dernier `current.json` vérifié du 21 décembre à 05:30 UTC a été chargé avec 1 026 offres du bot ouvertes hors liste noire. Les collectes manuelles encore actives sont conservées lorsque les sources du bot n'ont pas confirmé leur retrait. Les deux migrations Gold excluent les annonces retirées et limitent le classement aux offres du relevé actif. L'agent local de synchro et ses tests ont été actualisés dans le dépôt et dans son dossier d'exécution.
+- [x] Supabase contrôlé : 122 438 lignes Bronze offres, 1 914 entrées Bronze textes (y compris les erreurs), 6 562 lignes Silver filtre 1, 1 301 actives dont 1 192 notées. Gold à postuler : **227** (163 accessibles, 64 tentables), dont **42** en IDF. Zéro offre retirée ou hors relevé dans Gold. NVIDIA Relational Foundation Model Intern est au rang 27, avec I/C/R = 5/5/3.
+- [ ] 109 annonces actives demeurent sans note faute de description exploitable : Carrefour 80, Forvia 14, Wavestone 5, Sia 4, CEA 3, Groupe ADP 2, Dassault Aviation 1. Aucune n'a un texte exploitable archivé dans Bronze. Sept notes déjà présentes restent à relancer faute de texte. Les autres nouvelles fiches ont été traitées, avec respect des limitations d'accès des sites. Les relevés ultérieurs nécessitent de relancer la synchronisation depuis `current.json` (`travail/revision_snapshot.py`, utilitaire local).
+- [x] Validations : 1 355 notes, 0 problème de citation ; 45 tests du filtre 2, 375 tests du dépôt, 8 tests de l'agent local, Ruff (contrôle et format) et mypy verts. Pas de commit ni de push pendant cette révision.
+
+### Session du 21 décembre 2026 (suite) : audit Bronze → Silver → Gold
+
+Le compteur « 1 148 offres dans le snapshot, 487 sans note » vient de `silver_offres_filtre1.dans_snapshot`. Ce n'est pas l'état réel du bot.
+
+- Cause principale, la synchronisation : la partie « bot » de `silver_offres_filtre1` n'a pas été rafraîchie depuis le 2 nov. (`vu_le` max). Le drapeau `dans_snapshot` n'est jamais remis à faux.
+  - 210 des 487 sont des offres fermées : 196 de la liste noire `poubelle.json` (supprimées volontairement les 15-16 déc.) et 14 retirées du site d'après `bronze_bot_offres`.
+  - Les 5 NVIDIA en font partie : toutes fermées, rien à noter.
+  - À l'inverse, 466 notes de `silver_notation` n'ont pas de ligne dans `silver_offres_filtre1` : les offres du bot apparues depuis le 2 nov.
+- Pas de problème de jointure : aucune offre sans note n'a de note sous une autre clé, et toutes les notes ont leur clé dans `bronze_bot_offres`.
+- 277 offres des 53 employeurs franciliens, collectées par Codex le 16 déc. :
+  - [x] 65 avaient un texte en Bronze sans note (retard de notation). Notées le 21 déc. dans `travail/v2/notes074.jsonl` à partir des textes existants. 2 nouvelles accessibles : AXA Data & Actuariat Nat Cat et CA-CIB Data analyst Cash Management. Beaucoup de « fin d'études » (Sagemcom ×8) et de métiers hors cible.
+  - [ ] 86 offres franciliennes sans texte, pages inaccessibles au client du bot : Carrefour 80, Forvia 4, Expleo 1, Theodo 1.
+  - [ ] 126 offres hors Île-de-France jamais téléchargées (périmètre Codex = IDF) : Société Générale 71, Sanofi 13, Forvia 10, Ardian 9… En France hors IDF, elles sont exclues par le filtre 2. À l'étranger (Milan, Francfort, Luxembourg, Singapour…), ce sont surtout des métiers de finance.
+- `silver_notation` : 1 244 lignes. Filtre 2 : 75 accessibles, 81 tentables.
+- [x] Correctif appliqué lors de la révision ci-dessus : passer `dans_snapshot` à faux pour les 235 lignes retirées (`bronze_bot_offres.retiree_le` renseigné). À terme, alimenter `silver_offres_filtre1` depuis `current.json` à chaque mise à jour.
 
 ### Session du 21 décembre 2026 : mise à jour des offres du bot (15-20 déc.)
 
