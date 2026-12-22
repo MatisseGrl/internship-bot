@@ -115,7 +115,7 @@ class WorkdayProvider(Provider):
             except HttpError as exc:
                 hint = ""
                 if exc.status in (400, 404, 422):
-                    hint = " — vérifiez tenant/wd/site dans config.yaml (voir README)"
+                    hint = " — vérifiez tenant/wd/site dans config.yaml (voir docs/GUIDE.md)"
                 raise ProviderError(f"[workday] {company.name} : {exc}{hint}") from None
             items = require_key(data, "jobPostings", provider="workday")
             if total is None:  # seul le total de la 1re page est fiable

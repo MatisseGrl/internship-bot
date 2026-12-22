@@ -62,7 +62,9 @@ class OracleHcmProvider(Provider):
             try:
                 data = self.http.get_json(url)
             except HttpError as exc:
-                hint = " — vérifiez host/site (voir README)" if exc.status in (400, 404) else ""
+                hint = (
+                    " — vérifiez host/site (voir docs/GUIDE.md)" if exc.status in (400, 404) else ""
+                )
                 raise ProviderError(f"[oracle_hcm] {company.name} : {exc}{hint}") from None
             search = require_key(data, "items", provider=self.name)
             if not search or not isinstance(search[0], dict):

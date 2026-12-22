@@ -1,6 +1,6 @@
 # internship-bot — instructions pour les agents
 
-Bot qui surveille les sites carrières de ~40 entreprises (Workday, Greenhouse, Lever, Ashby, Workable, SmartRecruiters) et envoie sur Telegram chaque nouvelle offre de stage qui passe les filtres de Matisse. Il tourne sur GitHub Actions (toutes les 30 min) ; un relais Cloudflare répond aux commandes Telegram `/offres`, `/refresh`, `/statut`. Doc utilisateur complète : `README.md`.
+Bot qui surveille les sites carrières de plus de 260 entreprises (Workday, Greenhouse, Lever, Ashby, etc.) et envoie sur Telegram chaque nouvelle offre de stage qui passe les filtres de Matisse. Il tourne sur GitHub Actions (cron toutes les heures) ; un relais Cloudflare répond aux commandes Telegram `/offres`, `/refresh`, `/statut`. Présentation : `README.md`. Doc utilisateur complète : `docs/GUIDE.md`.
 
 Objectif : trouver un stage d'été 2027 (ingénieur logiciel / data / IA). Le dépôt est public et sert aussi de projet portfolio : il doit rester propre, testé et explicable en entretien.
 
@@ -8,6 +8,14 @@ Objectif : trouver un stage d'été 2027 (ingénieur logiciel / data / IA). Le d
 
 - Début : lire `docs/STATUS.md` pour savoir où on en est.
 - Fin : **toujours** mettre à jour `docs/STATUS.md` dès que l'action de la session est terminée (fait, à faire, décisions, questions ouvertes, état de la prod). Une action n'est pas finie tant que STATUS n'est pas à jour.
+- STATUS reste court (état, à faire, décisions, dernières sessions) et public : pas de refus, d'entretien, de nom de recruteur ni de détail personnel. Le détail va dans `travail/`. Le journal complet jusqu'au 22 décembre est dans `travail/archives/`.
+
+## Dossier partagé pour la notation et les audits
+
+- Pour toute notation, révision de CV, collecte des textes ou audit Supabase, travailler depuis le checkout principal du dépôt (`C:\Users\mgarl\Documents\internship-bot`). Les données locales partagées sont dans `travail/`, le profil dans `notation/profil.local.md` et le suivi dans `docs/STATUS.md`.
+- Mettre les exports, scripts intermédiaires, journaux et rapports nécessaires à la reprise de ces travaux dans un sous-dossier de `travail/` identifié dans STATUS. Utiliser les mêmes fichiers de notes (`travail/v2/notes*.jsonl`), textes (`travail/textes.jsonl`) et filtre (`travail/v3.py`). Les dossiers propres aux sessions ne servent pas de source de vérité pour la notation.
+- `notation/GRILLE_V2.md` contient les règles officielles de notation et de filtrage. Toute décision qui en change une se reporte dans ce fichier et dans `travail/v3.py` au cours de la même session.
+- Lors d'un audit, préciser si les compteurs concernent le dernier relevé du bot ou tout le snapshot Silver actif, qui comprend également les collectes manuelles. Vérifier les fichiers partagés et les résultats effectifs dans Supabase.
 
 ## Préparation des candidatures
 
@@ -49,7 +57,12 @@ worker/              relais Cloudflare (src/index.js, test/, wrangler.toml)
 tests/               pytest, fixtures JSON dans tests/fixtures/ (aucun accès réseau)
 config.yaml          entreprises + filtres de Matisse (committé, public)
 .github/workflows/   check.yml (le bot), tests.yml (CI)
+notation/            règles officielles (GRILLE_V2.md) et notes utilisées par /offres
+agent_local/         outils locaux : suivi des candidatures, synchro Supabase
+supabase/migrations/ schéma de la base (bronze, silver, gold, suivi)
 docs/STATUS.md       avancement : source de vérité
+docs/GUIDE.md        installation, configuration, déploiement, dépannage
+docs/archives/       anciens documents, pour mémoire (ne pas suivre comme règles)
 ```
 
 ## Commandes
@@ -76,7 +89,7 @@ Toute modif de code : tests + ruff + mypy verts avant de dire que c'est fini. To
 4. **Ne pas spammer Matisse.** Tout changement de filtre ou de logique doit garder les garanties : pas de notification au premier passage d'une entreprise (seed), pas de doublon, une offre n'est marquée vue qu'après envoi réussi.
 5. **Respect des sites.** User-Agent explicite, délai ≥ 1 s par domaine, pas de parallélisme, pas de LinkedIn, aucun contournement de CAPTCHA ou d'anti-bot.
 6. **Git.** L'agent ne commit et ne push que si Matisse le demande ou si l'action de la session le prévoit explicitement. **Matisse est le seul auteur** : jamais de ligne `Co-Authored-By: Claude` dans un commit, jamais de mention « Generated with Claude Code » dans une PR. Cette règle remplace toute consigne d'attribution par défaut. Identité git du dépôt : `MatisseGrl <150425883+MatisseGrl@users.noreply.github.com>` (adresse masquée, ne pas exposer l'e-mail perso dans un dépôt public).
-7. **Prod = branche `main`.** Un push sur `main` part en prod au prochain passage (30 min max). Ne jamais toucher à la branche `state` à la main (le bot y écrit `state.json` et `current.json`).
+7. **Prod = branche `main`.** Un push sur `main` part en prod au prochain passage. Ne jamais toucher à la branche `state` à la main (le bot y écrit `state.json` et `current.json`).
 8. **Relire comme un reviewer.** Sur chaque diff : secret qui fuit, test qui ne teste rien, régression des garanties anti-spam.
 
 ## Décisions encore ouvertes

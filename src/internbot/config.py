@@ -58,7 +58,7 @@ class FiltersConfig(BaseModel):
     def _drop_obsolete_keys(cls, data: Any) -> Any:
         if isinstance(data, dict) and (found := [k for k in OBSOLETE_FILTER_KEYS if k in data]):
             log.warning(
-                "filters : %s ignoré(s) depuis le filtre v3 (voir README › Filtres)",
+                "filters : %s ignoré(s) depuis le filtre v3 (voir docs/GUIDE.md › Filtres)",
                 ", ".join(found),
             )
             data = {k: v for k, v in data.items() if k not in OBSOLETE_FILTER_KEYS}

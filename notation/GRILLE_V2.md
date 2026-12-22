@@ -1,8 +1,13 @@
 # Notation v2 des offres de stage
 
-Remplace la notation `GRILLE.md` (jugée insuffisante par Matisse). **Rien n'est branché sur le bot** tant que Matisse n'a pas donné son avis : les notes vivent dans `notation/v2/`, la prod (`/offres`, `notes.json`) ne change pas.
+**Règles officielles en vigueur au 22 décembre 2026.** Ce fichier fait foi pour toute personne ou tout agent qui note une offre (Claude, Codex, Grok). Il remplace `GRILLE.md` et `CONSIGNES.md`, qui ne servent plus qu'à la notation de `/offres` sur Telegram (`notes.json`).
 
-Population : les offres de `current.json` (elles ont passé le premier filtre, celui de `config.yaml`).
+Où vivent les choses :
+- Notes brutes, textes des annonces et filtre 2 (`travail/v3.py`) : en local, hors git, car ils contiennent des éléments du profil.
+- Résultat : `silver_notation` dans Supabase, puis les vues `gold_*` calculées automatiquement. On ne modifie jamais une vue Gold à la main.
+- Toute décision qui change une règle se reporte ici et dans `travail/v3.py` en même temps.
+
+Population : les offres de `current.json` (elles ont passé le premier filtre, celui de `config.yaml`) et les collectes manuelles franciliennes.
 
 Le profil de Matisse est dans `notation/profil.local.md` (local, hors git). La notation v2 **compare l'offre à ce profil**, contrairement à l'ancienne grille.
 
@@ -16,9 +21,11 @@ Le profil de Matisse est dans `notation/profil.local.md` (local, hors git). La n
 
 ## Étape 0 : éligibilité
 
-Offre clairement fermée à Matisse : motif `fin_etudes` (stage de fin d'études / M2 / dernière année exigés), `niveau` (MBA seul, diplôme imposé hors juin 2028), `phd`, `fermee` (expirée, saison 2026), `nationalite` (citoyenneté US, habilitation, J-1 exclu), `dates` (période imposée sans aucun recouvrement avec avril-août 2027), `recherche` (poste de recherche : Research Intern, Researcher, Research Scientist, thèse. Les Research **Engineer** restent notés). Une éligibilité simplement floue n'exclut pas : on note et on l'écrit dans `conditions`.
+Offre clairement fermée à Matisse : motif `fin_etudes` (stage de fin d'études, dernière année ou « Bac+5 / M2 et plus » exigés), `niveau` (MBA seul, diplôme imposé hors juin 2028), `phd`, `fermee` (expirée, saison 2026), `nationalite` (citoyenneté ou habilitation exigée ; un visa sans sponsoring n'est pas un motif), `dates` (période imposée incompatible avec un début entre février et juin 2027), `recherche` (poste de recherche : Research Intern, Researcher, Research Scientist, thèse. Les Research **Engineer** restent notés). Une éligibilité simplement floue n'exclut pas : on note et on l'écrit dans `conditions`.
 
-Pas un stage (alternance, CDI, VIE, Werkstudent) : `stage: false`, noté quand même.
+Restent notées : « prépare un Bac+5 / Master 2 ou école d'ingénieur » sans dernière année ni fin d'études exigée ; « à partir de janvier 2027 » sans période imposée (date à confirmer).
+
+Pas un stage (alternance, CDI, VIE, Werkstudent) : `stage: false`. Le filtre 2 l'écarte.
 
 ## Les trois notes
 
@@ -30,6 +37,8 @@ Objectif : meilleurs postes d'ingénierie IA appliquée / logicielle, chemin ver
 - **2** : lien faible (analyste, BI, front/mobile pur, avant-vente).
 - **1** : hors métier (hardware, embedded, QA manuel, support, business, ESN générique).
 
+L'intérêt ne dépend pas du CV : un nouveau CV ne le fait pas monter. Un titre ou un slogan ne suffit pas comme preuve.
+
 ### Compétences (1-5) : est-ce que je sais faire ce qui est demandé ?
 Comparaison des exigences **requises** avec le profil (niveau >= 3 prouvé = acquis ; niveau 1-2 = à moitié ; inconnu = non). Le « nice to have » ne pèse presque pas.
 - **5** : tout le requis est acquis.
@@ -38,13 +47,15 @@ Comparaison des exigences **requises** avec le profil (niveau >= 3 prouvé = acq
 - **2** : manque important sur le cœur du poste (ex. React avancé, C++ système, cloud en prod).
 - **1** : le cœur du poste est hors de portée aujourd'hui.
 
+Structures de données et algorithmes exigées : 4 au plus. Cœur du poste non prouvé par le profil (vision, RL, C++...) : 2 ou 3. Une note de 4 ou 5 cite la preuve du profil qui la justifie. Offre Java seul : pas de reclassement automatique.
+
 ### Réalisme (1-5) : chances raisonnables d'être pris ?
-Regarde : expérience exigée (stage précédent, années), sélectivité de la boîte (Big Tech/labs/Palantir = bas), niveau d'études, lieu et autorisation de travail (US sans visa possible = bas, UE = neutre), exigences dures non remplies.
+Regarde : expérience exigée (stage précédent, années), sélectivité de la boîte, niveau d'études, exigences dures non remplies. **Aucun plafond automatique pour les Big Tech** (décision du 15 décembre). **Le visa ne baisse pas la note** : c'est une étiquette, même sans sponsoring. Offre réservée aux « undergraduate » : 2.
 - **5** : profil de départ attendu, boîte accessible, aucune exigence dure manquante.
 - **4** : bonnes chances, boîte moyennement sélective.
 - **3** : possible mais compétitif (scale-up connue, ou un manque notable).
 - **2** : ambitieux (boîte très sélective, ou expérience en entreprise tech attendue).
-- **1** : quasi impossible (exigence dure non remplie : expérience, diplôme, autorisation, très haute sélectivité).
+- **1** : quasi impossible (exigence dure non remplie : expérience, diplôme, très haute sélectivité).
 
 ## Sorties par offre
 
@@ -60,4 +71,23 @@ Regarde : expérience exigée (stage précédent, années), sélectivité de la 
 | **D : peu utile** | Intérêt <= 2 |
 | **X : inéligible** | Étape 0 |
 
-Tri : priorité, puis Intérêt, puis Compétences, puis Réalisme.
+Une offre A passe en B si la durée n'est pas précisée (étiquette `durée?`), si la résidence sur place semble exigée, si le texte est tronqué, si l'annonce date de 2025 ou avant, ou si la durée ou le début sort de la fenêtre. Une offre 4/4/4 classée B avec `durée?` est donc normale.
+
+## Filtre 2 : ce qui arrive en Gold
+
+- **Accessible** : Intérêt >= 3, Compétences >= 3, Réalisme >= 3.
+- **Tentable** : Intérêt >= 3, Compétences >= 3, Réalisme = 2.
+
+Une offre n'entre dans aucune des deux listes si :
+- la durée écrite sort de 12 semaines à 6 mois ;
+- le début imposé sort de février à juin 2027 ;
+- elle est en France hors Île-de-France, ou son lieu est inconnu ;
+- c'est un stage de césure, ou il faut déjà résider sur place ;
+- le texte est tronqué ou l'annonce périmée ;
+- elle est inéligible, fermée ou retirée.
+
+Simples étiquettes, sans exclusion : visa et pays, durée non précisée, fin après août 2027, Master demandé.
+
+Le même poste publié dans plusieurs villes prend partout le réalisme le plus bas.
+
+Tri en Gold : accessibles d'abord, puis Réalisme, Compétences, Intérêt. Les offres déjà dans `suivi_candidatures` ou `suivi_offres_masquees` sortent de `gold_a_postuler`.

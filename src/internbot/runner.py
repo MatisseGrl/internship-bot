@@ -543,7 +543,7 @@ class Runner:
                     f"⚠️ internbot : « {name} » échoue depuis {count} runs d'affilée.\n"
                     f"Dernière erreur : {error}\n"
                     "Le format du site a peut-être changé : vérifiez la config "
-                    "(README › Dépannage)."
+                    "(docs/GUIDE.md › Dépannage)."
                 )
 
     def _maybe_digest(self) -> None:
