@@ -88,7 +88,7 @@ class TelegramNotifier(Notifier):
         if missing:
             raise ConfigError(
                 f"Variable(s) d'environnement manquante(s) : {', '.join(missing)}. "
-                "Voir README (section Telegram) ou utilisez --dry-run."
+                "Voir docs/GUIDE.md (section 2) ou utilisez --dry-run."
             )
         return cls(
             token,

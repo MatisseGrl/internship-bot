@@ -54,7 +54,7 @@ L'utilisation de Chrome et la lecture quotidienne des deux boîtes sont assurée
 python agent_local/ingest_swelist.py --messages-json C:\chemin\prive\nouveaux_mails.json --inventory C:\chemin\prive\swelist_inventaire.csv
 ```
 
-Garder le JSON source et le CSV hors du dépôt public. Le tri du titre ne remplace pas la lecture de l'annonce officielle ni les règles d'éligibilité. Voir [la stratégie de tri](../docs/SOURCES_ET_TRI.md).
+Garder le JSON source et le CSV hors du dépôt public. Le tri du titre ne remplace pas la lecture de l'annonce officielle ni les règles d'éligibilité. Voir [la stratégie de tri](../docs/archives/SOURCES_ET_TRI.md).
 
 L'inventaire CSV peut être chargé dans la table **séparée** `swelist_annonces` du registre privé. Les lignes ne sont pas ajoutées à `offres` et ne deviennent pas des candidatures. Un lien identique peut confirmer un rapprochement ; une égalité entreprise/titre n'est qu'un candidat à vérifier. Les réimports conservent les étiquettes humaines et les scores ML.
 

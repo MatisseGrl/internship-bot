@@ -1,5 +1,5 @@
 # Relais Telegram d'internbot (Cloudflare Workers, offre gratuite).
-# Déploiement : cd worker && npx wrangler deploy   (voir README, section « Commandes Telegram »)
+# Déploiement : cd worker && npx wrangler deploy   (voir docs/GUIDE.md, section « Commandes Telegram »)
 name = "internbot-relay"
 main = "src/index.js"
 compatibility_date = "2025-09-01"
