@@ -72,6 +72,7 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - [x] README court pour présenter le projet, documentation complète déplacée dans `docs/GUIDE.md`.
 - [x] Anciens documents dans `docs/archives/`, racine nettoyée, STATUS raccourci.
 - [x] Aucun changement du comportement du bot : seuls des messages d'aide pointent vers `docs/GUIDE.md`.
+- [x] Fusion dans `main`. Branches `claude/` déjà intégrées supprimées sur GitHub ; `claude/reprise-tri-ml` gardée, car elle contient du travail non fusionné.
 
 ### 22 décembre 2026 : règles officielles
 
