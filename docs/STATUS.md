@@ -15,6 +15,7 @@ Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives
 | Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. Toutes en prod |
 | Relais Telegram | Cloudflare Worker `internbot-relay`, dernière version à redéployer (voir « À faire ») |
 | Supabase | bronze, silver, gold, suivi. 2 787 lignes notées ou écartées. `gold_a_postuler` : 301 offres, dont 59 en Île-de-France (24 décembre) |
+| Notation des nouvelles offres | tâche planifiée Claude « stages-notation-nouvelles-offres », 9 h 45 et 20 h 45. Scripts dans `travail/routine/` (local). Demande l'appli ouverte et le PC allumé |
 | Règles de notation | `notation/GRILLE_V2.md`, appliquées par `travail/v3.py` (local) |
 | Écriture dans Supabase | règles pour les agents (Grok, Claude, Codex) dans `docs/REGLES_SUPABASE.md` |
 | `/offres` | utilise encore l'ancienne notation (`notation/notes.json`) et le tri automatique, pas la v2 |
@@ -28,6 +29,11 @@ Secrets en place (noms seulement) :
 Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas été recontrôlées.
 
 - [ ] Workday : vérifier pendant quelques jours que la tâche Windows « InternshipBot-Workday » (8 h et 19 h) tourne bien. Journal : `state/releve_workday.log`.
+- [ ] Notation automatique : vérifier le premier passage de la tâche Claude (24 décembre, 20 h 45).
+- [ ] Tri au titre avant notation : 623 offres sans rapport (droit, vente, chantier, mode…) écartées sans lecture, liste dans `travail/routine/ecartees_titre.json`. Garder ce tri ou tout lire : à trancher par Matisse.
+- [ ] NXP : portail Workday en erreur (422, 429), même depuis le PC. À revoir ou à mettre en pause.
+- [ ] 29 annonces Danone et LVMH illisibles (page vide ou erreur).
+- [ ] Tri : « Stage 2 » dans un titre américain (« New Glenn Stage 2 ») passe à tort pour un stage français.
 - [ ] Fenêtre de début de stage : la grille dit février à juin 2027, des corrections du 22 décembre citent avril à juin. À trancher par Matisse.
 - [ ] Relire les annonces SWElist illisibles (`bronze_swelist_annonces`, `premier_filtre = a_revoir`, raison « annonce illisible, a relire »).
 - [ ] Redéployer le relais : `cd worker && npx wrangler@4 deploy` (Matisse). Sans cela, `/offres` ne masque pas les offres déjà postulées. (à vérifier)
@@ -70,6 +76,13 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - `state.json` est trop gros pour l'API `contents` en JSON : utiliser `Accept: application/vnd.github.raw`.
 
 ## Dernières sessions
+
+### 24 décembre 2026 : notation des nouvelles offres et routine
+
+- [x] Relevé Workday complet publié : 70 entreprises sur 71 (NXP en erreur). Tâche Windows testée en réel.
+- [x] 305 nouvelles offres traitées (Workday et bot en ligne) : 217 notées, 88 inéligibles, preuves contrôlées mot pour mot. Notes dans `travail/v2/notes110-routine.jsonl`.
+- [x] Tâche Claude créée pour refaire ce travail deux fois par jour. Elle n'ajoute que des lignes nouvelles dans Supabase, et seulement ses propres notes.
+- [x] À savoir : le premier envoi a aussi emporté les 69 notes de start-ups d'une autre session, avant l'accord prévu. Script corrigé depuis.
 
 ### 24 décembre 2026 : stages dans les start-ups françaises
 
