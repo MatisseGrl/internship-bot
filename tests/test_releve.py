@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from pathlib import Path
 
+import pytest
+
 from internbot.errors import ProviderError
 from internbot.releve import VALABLE, Releve, relever
 from internbot.tri import ModeleTri
@@ -86,8 +88,22 @@ def test_scores_repris_sans_relire_ni_publier_le_texte(tmp_path: Path) -> None:
         return "texte confidentiel python"
 
     path = ecrire(tmp_path, cfg, tri=tri, texte=texte)
-    ecrire(tmp_path, cfg, tri=tri, texte=texte)
+    ecrire(tmp_path, cfg, NOW + timedelta(days=1), tri=tri, texte=texte)
     assert lus == ["1"]
     assert "confidentiel" not in path.read_text(encoding="utf-8")
     assert Releve.load(path).score("Acme", "1", tri.version) is not None
     assert Releve.load(path).score("Acme", "1", "autre") is None
+
+
+def test_releve_interrompu_reprend_ou_il_s_est_arrete(tmp_path: Path) -> None:
+    cfg = config("A", "B")
+    FakeProvider.jobs = {"A": [job("1", company_name="A")], "B": [job("2", company_name="B")]}
+    FakeProvider.errors["B"] = KeyboardInterrupt()  # type: ignore[assignment]
+    with pytest.raises(KeyboardInterrupt):
+        ecrire(tmp_path, cfg)
+    assert list(Releve.load(tmp_path / "releve.json").companies) == ["A"]
+    FakeProvider.jobs["A"] = []
+    del FakeProvider.errors["B"]
+    releve = Releve.load(ecrire(tmp_path, cfg, NOW + timedelta(hours=1)))
+    assert releve.jobs("A", NOW) == [job("1", company_name="A")]  # pas relue
+    assert releve.jobs("B", NOW) == [job("2", company_name="B")]

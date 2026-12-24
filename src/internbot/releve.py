@@ -32,6 +32,8 @@ log = logging.getLogger(__name__)
 
 # Au-delà, mieux vaut signaler l'échec que montrer des offres sans doute fermées.
 VALABLE = timedelta(days=7)
+# Une lecture plus récente n'est pas refaite : un relevé interrompu reprend où il s'était arrêté.
+FRAIS = timedelta(hours=3)
 CHAMPS = ("job_id", "title", "url", "source", "location", "posted_at", "location_complete", "extra")
 
 
@@ -52,11 +54,18 @@ class Releve:
             return cls()
         return cls(data if isinstance(data, dict) else None)
 
+    def age(self, company: str, now: datetime) -> timedelta:
+        """Âge du relevé de l'entreprise, très grand s'il n'y en a pas de lisible."""
+        try:
+            return now - datetime.fromisoformat(self.companies[company]["updated_at"])
+        except (KeyError, TypeError, ValueError):
+            return timedelta.max
+
     def jobs(self, company: str, now: datetime) -> list[Job] | None:
         """Offres relevées pour l'entreprise, None si elles manquent ou sont trop anciennes."""
         entree = self.companies.get(company)
         try:
-            if entree is None or now - datetime.fromisoformat(entree["updated_at"]) > VALABLE:
+            if entree is None or self.age(company, now) > VALABLE:
                 return None
             return [Job(company=company, **{k: j[k] for k in CHAMPS}) for j in entree["jobs"]]
         except (KeyError, TypeError, ValueError) as exc:
@@ -92,6 +101,9 @@ def relever(
     sortie = {nom: e for nom, e in ancien.companies.items() if nom in noms}
     echecs = 0
     for company in companies:
+        if ancien.age(company.name, now) < FRAIS:
+            log.info("%s : déjà relevée il y a peu", company.name)
+            continue
         provider = get_provider_class(company.provider)(http)
         classifier = JobClassifier(cfg.filters_for(company))
         connus = {j.job_id: j for j in ancien.jobs(company.name, now) or []}
@@ -128,12 +140,14 @@ def relever(
             "jobs": [{k: getattr(j, k) for k in CHAMPS} for j in jobs],
             "scores": scores,
         }
+        _ecrire(path, sortie, now)
         log.info("%s : %d offre(s) relevée(s)", company.name, len(jobs))
-    tmp = path.with_name(f".{path.name}.tmp")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp.write_text(
-        json.dumps({"updated_at": now.isoformat(), "companies": sortie}, ensure_ascii=False),
-        encoding="utf-8",
-    )
-    os.replace(tmp, path)
     return len(companies) - echecs, echecs
+
+
+def _ecrire(path: Path, companies: Mapping[str, Any], now: datetime) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    data = {"updated_at": now.isoformat(), "companies": companies}
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
