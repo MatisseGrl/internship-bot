@@ -2,7 +2,7 @@
 
 Source de vérité sur l'avancement. À lire au début de chaque session, à mettre à jour à la fin de chaque action.
 
-Dernière mise à jour : 24 décembre 2026 (Supabase à jour ; code et config prêts, ni commités ni en prod).
+Dernière mise à jour : 24 décembre 2026 (tout en prod, relevé Workday fait par le PC deux fois par jour).
 
 Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives/STATUS_2026-10-08_au_2026-12-22.md` (local, hors git).
 
@@ -12,7 +12,7 @@ Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives
 |---|---|
 | Prod | branche `main`, workflow `check.yml`, cron toutes les heures. En pratique GitHub le lance toutes les 4 à 8 h et un passage dure 35 à 70 min |
 | Mémoire du bot | branche `state` : `state.json` et `current.json`, écrits par le bot seul |
-| Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. En prod : 269. Le reste attend un commit et un push sur `main` |
+| Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. Toutes en prod |
 | Relais Telegram | Cloudflare Worker `internbot-relay`, dernière version à redéployer (voir « À faire ») |
 | Supabase | bronze, silver, gold, suivi. 2 270 notes. `gold_a_postuler` : 300 offres, dont 66 en Île-de-France (24 décembre) |
 | Règles de notation | `notation/GRILLE_V2.md`, appliquées par `travail/v3.py` (local) |
@@ -27,9 +27,7 @@ Secrets en place (noms seulement) :
 
 Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas été recontrôlées.
 
-- [ ] **Commiter et pousser sur `main`** les corrections et les nouvelles entreprises (accord de Matisse). Tests, ruff et mypy verts le 24 décembre.
-- [ ] **En cours : relevé Workday fait par le PC** (`agent_local/releve_workday.py`), déposé sur la branche `releves` et lu par le bot quand le site le refuse. Étapes restantes dans `travail/corrections-dec23/OBJECTIF.md`.
-- [ ] Workday répond HTTP 429 aux machines GitHub, pas au PC : `python -m internbot run --provider workday --state travail/workday/state.json` en local. Relevé régulier à organiser.
+- [ ] Workday : vérifier pendant quelques jours que la tâche Windows « InternshipBot-Workday » (8 h et 19 h) tourne bien. Journal : `state/releve_workday.log`.
 - [ ] Fenêtre de début de stage : la grille dit février à juin 2027, des corrections du 22 décembre citent avril à juin. À trancher par Matisse.
 - [ ] Relire les annonces SWElist illisibles (`bronze_swelist_annonces`, `premier_filtre = a_revoir`, raison « annonce illisible, a relire »).
 - [ ] Redéployer le relais : `cd worker && npx wrangler@4 deploy` (Matisse). Sans cela, `/offres` ne masque pas les offres déjà postulées. (à vérifier)
@@ -79,6 +77,7 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - [x] Big Four lus en réel. Deloitte et KPMG publient des stages tech à Paris, presque tous réservés à la fin d'études ; aucun stage chez EY Paris ni stage tech chez PwC Paris ce jour-là.
 - [x] Tri : un « consultant stagiaire Data & IA » à Paris n'est plus masqué. Workday : ville lue dans l'adresse quand le lieu est vide (Accenture).
 - [x] Newcastle ajouté aux zones voulues (décision de Matisse), dans le bot et dans la grille. Oliver Wyman Data & Analytics (10 semaines, candidature avant le 15 janvier 2027) accepté par exception.
+- [x] Relevé Workday fait par le PC (`agent_local/releve_workday.py`, tâche Windows à 8 h et 19 h), déposé sur la branche `releves` et lu par le bot quand Workday le refuse.
 - [x] Supabase chargé avec `travail/corrections-dec23/charger_paris.py` (ne pas utiliser `charger_supabase.py`, qui écrase tout). Contrôles de `docs/REGLES_SUPABASE.md` à 0, aucune candidature modifiée.
 
 ### 23 décembre 2026 : Paris, États-Unis et Londres

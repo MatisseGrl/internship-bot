@@ -349,6 +349,9 @@ ordinaire. Un PC lit donc ces portails et dépose le résultat sur la branche `r
 python agent_local/releve_workday.py
 ```
 
+Sous Windows, une tâche planifiée (« InternshipBot-Workday ») le lance à 8 h et 19 h ; si le PC est
+éteint, elle se rattrape au démarrage.
+
 À chaque passage, le bot interroge d'abord le site ; si la lecture échoue, il prend le relevé s'il a
 moins de 7 jours. Lui seul notifie, avec les garanties habituelles (pas de doublon, premier passage
 silencieux). Le relevé contient les offres publiques et le score du tri, jamais le texte des annonces.
