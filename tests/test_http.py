@@ -98,3 +98,16 @@ def test_error_message_never_contains_token() -> None:
     with pytest.raises(HttpError) as exc:
         make_http().post_json(url, {})
     assert "SECRET" not in str(exc.value)
+
+
+@responses.activate
+def test_domaine_qui_refuse_toujours_plus_de_reprises() -> None:
+    responses.get(URL, status=429)
+    http = make_http(max_retries=2)
+    for _ in range(3):
+        with pytest.raises(HttpError):
+            http.get_json(URL)
+    assert len(responses.calls) == 9  # 3 requêtes × 3 essais
+    with pytest.raises(HttpError):
+        http.get_json(URL)
+    assert len(responses.calls) == 10  # ensuite un seul essai

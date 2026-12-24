@@ -4,6 +4,8 @@
 - délai minimal entre deux requêtes vers un même domaine (séquentiel, aucun parallélisme) ;
 - timeouts systématiques ;
 - retries avec backoff exponentiel sur erreurs réseau, 429 et 5xx (respect de Retry-After) ;
+- après 3 requêtes abandonnées en 429 sur un domaine (ex. Workday, qui refuse les machines
+  GitHub), plus qu'un essai par requête : insister ne sert à rien et charge le site ;
 - aucune retry sur les autres 4xx (erreur de paramétrage : inutile d'insister).
 """
 
@@ -32,6 +34,8 @@ DEFAULT_USER_AGENT = (
 
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
 MAX_RETRY_AFTER_S = 120.0
+# Un domaine qui a refusé (429) autant de requêtes malgré les reprises : on n'insiste plus.
+REFUS_AVANT_ARRET = 3
 
 _TOKEN_RE = re.compile(r"bot\d+:[A-Za-z0-9_-]+")
 
@@ -61,6 +65,7 @@ class HttpClient:
         self._sleep = sleep
         self._clock = clock
         self._last_request_at: dict[str, float] = {}
+        self._refus: dict[str, int] = {}  # requêtes abandonnées en 429, par domaine
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": user_agent})
         self.request_count = 0
@@ -130,11 +135,16 @@ class HttpClient:
             if resp.status_code < 400:
                 return resp
 
-            if resp.status_code in RETRYABLE_STATUS and attempt < self.max_retries:
+            reprises = self.max_retries
+            if resp.status_code == 429 and self._refus.get(_domain(url), 0) >= REFUS_AVANT_ARRET:
+                reprises = 0
+            if resp.status_code in RETRYABLE_STATUS and attempt < reprises:
                 self._backoff(attempt, _retry_after(resp), f"HTTP {resp.status_code}")
                 attempt += 1
                 continue
 
+            if resp.status_code == 429:
+                self._refus[_domain(url)] = self._refus.get(_domain(url), 0) + 1
             snippet = redact(resp.text[:300].replace("\n", " "))
             raise HttpError(
                 f"{method} {safe_url} : HTTP {resp.status_code} — {snippet}",

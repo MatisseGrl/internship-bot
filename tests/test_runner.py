@@ -146,6 +146,15 @@ def test_failure_alert_sent_once_at_threshold(tmp_path: Path) -> None:
     assert "« B » échoue depuis 2 runs" in n.texts[0]
 
 
+def test_pas_d_alerte_quand_le_site_limite_les_requetes(tmp_path: Path) -> None:
+    cfg = config("A", "B", alerts={"failure_threshold": 2})
+    FakeProvider.errors["B"] = ProviderError("GET https://b.example : HTTP 429")
+    n = RecordingNotifier()
+    for _ in range(4):
+        run(tmp_path, cfg, n)
+    assert n.texts == []
+
+
 def test_dry_run_never_writes_state_nor_notifies(tmp_path: Path) -> None:
     cfg = config()
     FakeProvider.jobs["Acme"] = [job("1")]

@@ -138,7 +138,7 @@ class WorkdayProvider(Provider):
         path = p.get("externalPath")
         if not title or not path:
             return None
-        location = str(p.get("locationsText") or "")
+        location = str(p.get("locationsText") or "") or lieu_du_chemin(str(path))
         return Job(
             company=company.name,
             job_id=extract_job_id(p),
@@ -186,6 +186,14 @@ def extract_job_id(p: dict[str, Any]) -> str:
     path = str(p.get("externalPath") or "")
     match = _PATH_ID.search(path)
     return match.group(1) if match else path
+
+
+def lieu_du_chemin(path: str) -> str:
+    """Accenture laisse `locationsText` vide : la ville se lit dans « /job/Paris/Titre_R1 »."""
+    morceaux = path.strip("/").split("/")
+    if len(morceaux) < 3 or morceaux[0] != "job":
+        return ""
+    return re.sub(r"-+", " ", morceaux[1]).strip()
 
 
 def parse_posted_on(value: Any, *, today: date | None = None) -> str | None:

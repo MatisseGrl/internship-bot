@@ -33,6 +33,7 @@ from internbot.models import Job
 from internbot.notation import Notation, importer, load_entreprises
 from internbot.notifiers import ConsoleNotifier, Notifier, TelegramNotifier
 from internbot.providers import get_provider_class
+from internbot.releve import Releve, relever
 from internbot.runner import Runner
 from internbot.snapshot import build_health, load_snapshot, snapshot_jobs
 from internbot.storage import StateStore
@@ -54,6 +55,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--state",
         default=os.environ.get("INTERNBOT_STATE", "state/state.json"),
         help="fichier d'état JSON (défaut : state/state.json)",
+    )
+    p.add_argument(
+        "--releve",
+        metavar="FICHIER",
+        help="offres lues par le PC, utilisées quand la lecture directe d'un site échoue",
+    )
+    p.add_argument(
+        "--relever",
+        metavar="FICHIER",
+        help="avec --provider : écrit ce relevé (ni notification, ni état)",
     )
     p.add_argument("--dry-run", action="store_true", help="affiche sans notifier ni écrire l'état")
     p.add_argument("--seed", action="store_true", help="enregistre l'existant sans notifier")
@@ -105,6 +116,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="avec --importer-notes : vérifie les notes et affiche les verdicts sans rien écrire",
     )
     p.add_argument("--company", metavar="NAME", help="ne traiter qu'une entreprise (debug)")
+    p.add_argument(
+        "--provider",
+        metavar="NOM",
+        help="ne traiter que les entreprises de cette plateforme (ex : workday, depuis un PC)",
+    )
     p.add_argument("-v", "--verbose", action="store_true", help="logs détaillés (DEBUG)")
     p.add_argument("--version", action="version", version=f"internbot {__version__}")
     return p
@@ -156,7 +172,9 @@ def make_notifier(cfg: AppConfig, *, dry_run: bool) -> Notifier:
     )
 
 
-def select_companies(cfg: AppConfig, name: str | None) -> list[CompanyConfig]:
+def select_companies(
+    cfg: AppConfig, name: str | None, provider: str | None = None
+) -> list[CompanyConfig]:
     if name:
         matches = [c for c in cfg.companies if c.name.casefold() == name.casefold()]
         if not matches:
@@ -169,7 +187,12 @@ def select_companies(cfg: AppConfig, name: str | None) -> list[CompanyConfig]:
                 f"{manual[0].opt('careers_url')}"
             )
         return matches  # --company force même une entreprise désactivée
-    return [c for c in cfg.companies if c.enabled and is_automated(c)]
+    retenues = [c for c in cfg.companies if c.enabled and is_automated(c)]
+    if provider:
+        retenues = [c for c in retenues if c.provider == provider]
+        if not retenues:
+            raise ConfigError(f"Aucune entreprise activée sur la plateforme '{provider}'")
+    return retenues
 
 
 def is_automated(company: CompanyConfig) -> bool:
@@ -470,8 +493,31 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def load_tri(args: argparse.Namespace) -> ModeleTri | None:
+    """Tri automatique des offres non notées (modèle figé, absent = désactivé)."""
+    modele = notation_dir(args) / "tri_tfidf.json.gz"
+    return ModeleTri.load(modele) if modele.is_file() else None
+
+
+def cmd_relever(cfg: AppConfig, args: argparse.Namespace) -> int:
+    companies = select_companies(cfg, args.company, args.provider)
+    http = make_http(cfg)
+    fetcher = DescriptionFetcher(http, {c.name: c for c in cfg.companies})
+    lues, echecs = relever(
+        cfg,
+        companies,
+        http,
+        Path(args.relever),
+        _now(),
+        tri=load_tri(args),
+        texte=lambda job: fetcher.fetch(job).text,
+    )
+    log.info("Relevé : %d entreprise(s) lue(s), %d échec(s).", lues, echecs)
+    return EXIT_OK if lues else EXIT_FAILURE
+
+
 def cmd_run(cfg: AppConfig, args: argparse.Namespace) -> int:
-    companies = select_companies(cfg, args.company)
+    companies = select_companies(cfg, args.company, args.provider)
     if not companies:
         log.error("Aucune entreprise activée dans la configuration.")
         return EXIT_CONFIG
@@ -480,9 +526,6 @@ def cmd_run(cfg: AppConfig, args: argparse.Namespace) -> int:
     if args.dry_run:
         state.path = None  # garde-fou : impossible d'écrire l'état en dry-run
     http = make_http(cfg)
-    # Tri automatique des offres non notées (modèle figé, absent = désactivé).
-    modele = notation_dir(args) / "tri_tfidf.json.gz"
-    tri = ModeleTri.load(modele) if modele.is_file() else None
     fetcher = DescriptionFetcher(http, {c.name: c for c in cfg.companies})
     runner = Runner(
         cfg,
@@ -495,8 +538,9 @@ def cmd_run(cfg: AppConfig, args: argparse.Namespace) -> int:
         # current.json vit à côté de state.json (branche `state` en CI).
         snapshot_path=Path(args.state).with_name("current.json"),
         notation=Notation.load(notation_dir(args) / "notes.json"),
-        tri=tri,
+        tri=load_tri(args),
         texte=lambda job: fetcher.fetch(job).text,
+        releve=Releve.load(Path(args.releve)) if args.releve else None,
     )
     report = runner.run(companies)
     log.info("%s", report.summary())
@@ -527,6 +571,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_exporter_textes(cfg, args)
         if args.importer_notes:
             return cmd_importer_notes(cfg, args)
+        if args.relever:
+            return cmd_relever(cfg, args)
         return cmd_run(cfg, args)
     except ConfigError as exc:
         log.error("%s", exc)

@@ -25,8 +25,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # ~35 min mesurés en local (188 entreprises, 1 355 requêtes) : marge pour les lenteurs.
-    timeout-minutes: 50
+    # 35 à 41 min mesurées en prod le 23 déc. 2026 (269 entreprises), environ +4 min par passage
+    # pour les 168 du deuxième lot parisien, 1 min pour les cabinets de conseil, et jusqu'à
+    # +25 min au tout premier (textes à lire).
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
@@ -55,6 +57,14 @@ jobs:
             git -C .state rm -rfq .
           fi
 
+      # Workday refuse les machines de GitHub : le PC dépose ses offres sur la branche `releves`.
+      # Sans relevé, le passage continue normalement.
+      - name: Load Workday readings
+        run: |
+          if git fetch --depth=1 origin releves 2>/dev/null; then
+            git show FETCH_HEAD:workday.json > .releve.json || rm -f .releve.json
+          fi
+
       - name: Run internbot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -64,7 +74,7 @@ jobs:
           CONFIG=config.yaml
           [ -f "$CONFIG" ] || CONFIG=config.example.yaml
           # shellcheck disable=SC2086  # découpage volontaire des options
-          python -m internbot run -c "$CONFIG" --state .state/state.json $EXTRA_ARGS
+          python -m internbot run -c "$CONFIG" --state .state/state.json --releve .releve.json $EXTRA_ARGS
 
       # always() : on sauvegarde aussi les compteurs d'échec quand le run échoue.
       - name: Save state

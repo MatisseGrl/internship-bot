@@ -9,8 +9,9 @@ import pytest
 
 from internbot import runner as runner_mod
 from internbot.descriptions import DescriptionError
+from internbot.filters_v3 import FilterConfig, tech_a_paris
 from internbot.models import Job
-from internbot.notation import Notation
+from internbot.notation import Notation, citation_modifiee
 from internbot.runner import Runner
 from internbot.storage import StateStore
 from internbot.tri import ModeleTri, _caracteres, _mots
@@ -64,7 +65,9 @@ def test_ngrammes_comme_scikit_learn() -> None:
 
 
 def offre(job_id: str) -> Job:
-    return job(job_id, title="Data Intern 2027")  # « data » : notify, sans mot du modèle jouet
+    return job(
+        job_id, title="Data Intern 2027", location="Austin, TX"
+    )  # « data » : notify, sans mot du modèle jouet
 
 
 def jouet() -> ModeleTri:
@@ -187,3 +190,103 @@ def test_sans_modele_rien_n_est_masque(tmp_path: Path) -> None:
         snapshot_path=tmp_path / "current.json",
     ).run(cfg.companies)  # fmt: skip
     assert affichees(tmp_path) == ["x"]
+
+
+# -- stages tech parisiens et refus périmés ----------------------------------------------------
+
+
+def test_stage_tech_parisien_jamais_masque(tmp_path: Path) -> None:
+    FakeProvider.jobs["Acme"] = []
+    lancer(tmp_path, Textes({}))  # seed
+    FakeProvider.jobs["Acme"] = [
+        job("paris", title="Stage - Ingénieur logiciel H/F", location="Paris, France"),
+        job("sans-lieu", title="Stage Développement logiciel", location=""),
+        job("us", title="Data Intern 2027", location="Austin, TX"),
+        job("com", title="Stage Communication interne", location="Paris, France"),
+    ]
+    textes = Textes(dict.fromkeys(["paris", "sans-lieu", "us", "com"], "marketing"))
+    n, _ = lancer(tmp_path, textes)
+    assert [j.job_id for j in n.sent] == ["paris"]
+    assert affichees(tmp_path) == ["paris", "sans-lieu"]
+
+
+@pytest.mark.parametrize(
+    ("titre", "lieu", "attendu"),
+    [
+        ("Software Engineer (H/F) - Stage - Paris", "Paris", True),
+        ("Data Science Intern", "London, UK", True),
+        ("Data Science Intern", "Berlin, Germany", False),
+        ("Stage Data Scientist", "Toulouse, France", False),
+        ("Data Science Intern", "", False),  # titre anglais sans lieu : rien ne dit Paris
+        ("Stage de fin d'études - Développeur", "Paris", False),
+        ("Stage Contrôle de gestion", "Paris", False),
+        ("Consultant stagiaire Data & IA (H/F)", "Paris La Défense", True),
+        ("Consultant stagiaire SAP ERP", "Paris La Défense", False),
+        ("Stage Marketing IA", "Paris", False),  # IA mais ni tech ni conseil : le tri décide
+        ("Engineering Intern", "Paris", False),  # ingénierie sans précision : le tri décide
+    ],
+)
+def test_tech_a_paris(titre: str, lieu: str, attendu: bool) -> None:
+    assert tech_a_paris(titre, lieu, FilterConfig()) is attendu
+
+
+def test_ancien_rejet_du_tri_revu_pour_un_stage_tech_parisien(tmp_path: Path) -> None:
+    FakeProvider.jobs["Acme"] = [
+        job("tech", title="Stage Data Scientist", location="Paris"),
+        job("rh", title="Stage Ressources humaines", location="Paris"),
+    ]
+    notation = Notation(None)
+    for cle in ("tech", "rh"):
+        notation.ecartee("Acme", cle, {"motif": "tri_auto"})
+    lancer(tmp_path, Textes({}), notation=notation)
+    n, _ = lancer(tmp_path, Textes({}), notation=notation)
+    assert affichees(tmp_path) == ["tech"]
+    assert n.sent == []  # offre déjà connue : visible dans /offres, pas renotifiée
+
+
+def test_refus_perime_quand_la_phrase_a_change(tmp_path: Path) -> None:
+    FakeProvider.jobs["Acme"] = [offre("change"), offre("tient"), offre("illisible")]
+    notation = Notation(None)
+    for cle in ("change", "tient", "illisible"):
+        notation.ecartee(
+            "Acme", cle, {"motif": "niveau", "preuve_motif": "« Must graduate in 2027 »"}
+        )
+    textes = Textes(
+        {"change": "Must graduate in 2028.",
+         "tient": "You must graduate in 2027."}
+    )  # fmt: skip
+    lancer(tmp_path, textes, notation=notation)
+    lancer(tmp_path, textes, notation=notation)
+    assert affichees(tmp_path) == ["change"]
+    assert sorted(textes.lus) == ["change", "illisible", "tient"]  # une seule relecture chacune
+
+
+def test_refus_relus_dans_la_limite_du_plafond(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(runner_mod, "REFUS_RELUS_PAR_RUN", 1)
+    FakeProvider.jobs["Acme"] = [offre("a"), offre("b")]
+    notation = Notation(None)
+    for cle in ("a", "b"):
+        notation.ecartee(
+            "Acme", cle, {"motif": "dates", "preuve_motif": "« Stage de six mois dès janvier »"}
+        )
+    textes = Textes(dict.fromkeys(["a", "b"], "Stage de six mois dès avril"))
+    lancer(tmp_path, textes, notation=notation)
+    assert affichees(tmp_path) == ["a"]
+    lancer(tmp_path, textes, notation=notation)
+    assert affichees(tmp_path) == ["a", "b"]
+
+
+@pytest.mark.parametrize(
+    ("texte", "modifiee"),
+    [
+        ("Must be planning on graduating in 2027.", False),
+        ("Must be planning on graduating in 2027 or 2028.", True),
+        ("Must be planning on graduating in 2027/2028", True),
+        ("Must be planning on graduating in 2028.", True),
+        ("Any student may apply", False),  # texte partiel : ne prouve rien,
+    ],
+)
+def test_phrase_du_refus_reecrite(texte: str, modifiee: bool) -> None:
+    assert citation_modifiee("Must be planning on graduating in 2027", texte) is modifiee

@@ -35,7 +35,7 @@ import logging
 import os
 import tempfile
 from collections.abc import Callable, Iterable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -212,6 +212,24 @@ class StateStore:
         rec = self._jobs(company).get(job_id)
         if rec is not None:
             rec["tri"] = {"v": version, "s": None if score is None else round(score, 4)}
+            self.dirty = True
+
+    def cached_refus(self, company: str, job_id: str) -> tuple[date | None, bool]:
+        """Dernière relecture du motif de refus : (date, motif toujours dans l'annonce)."""
+        entry = self.data["companies"].get(company)
+        rec = entry["jobs"].get(job_id) if entry else None
+        refus = rec.get("refus") if rec else None
+        if not isinstance(refus, dict):
+            return None, True
+        try:
+            return date.fromisoformat(str(refus.get("d"))), bool(refus.get("ok", True))
+        except ValueError:
+            return None, True
+
+    def cache_refus(self, company: str, job_id: str, jour: date, valable: bool) -> None:
+        rec = self._jobs(company).get(job_id)
+        if rec is not None:
+            rec["refus"] = {"d": jour.isoformat(), "ok": valable}
             self.dirty = True
 
     def title_of(self, company: str, job_id: str) -> str:

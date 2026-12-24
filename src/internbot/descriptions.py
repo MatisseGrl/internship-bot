@@ -34,6 +34,7 @@ from internbot.models import Job
 # En dessous, le texte récupéré n'est pas une annonce (page vide, bandeau cookies, challenge
 # anti-bot…) : on ne note pas sur si peu.
 MIN_CHARS = 400
+JSON_LD_COMPLET = 1000  # en dessous, le JSON-LD est peut-être un simple extrait
 
 _LD_JSON = re.compile(
     r"<script\b[^>]*\btype=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I
@@ -67,9 +68,11 @@ _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "me
 
 
 class _TextExtractor(HTMLParser):
-    def __init__(self, *, skip_chrome: bool) -> None:
+    def __init__(self, *, skip_chrome: bool, keep_forms: bool = False) -> None:
         super().__init__(convert_charrefs=True)
-        self.skip = _SKIP | (_CHROME if skip_chrome else set())
+        self.skip = (_SKIP - ({"form"} if keep_forms else set())) | (
+            _CHROME if skip_chrome else set()
+        )
         self.skipping: list[str] = []
         self.parts: list[str] = []
 
@@ -98,9 +101,9 @@ class _TextExtractor(HTMLParser):
             self.parts.append(data)
 
 
-def html_to_text(fragment: str, *, skip_chrome: bool = False) -> str:
+def html_to_text(fragment: str, *, skip_chrome: bool = False, keep_forms: bool = False) -> str:
     """Texte lisible d'un fragment HTML : un paragraphe par ligne, espaces normalisés."""
-    parser = _TextExtractor(skip_chrome=skip_chrome)
+    parser = _TextExtractor(skip_chrome=skip_chrome, keep_forms=keep_forms)
     parser.feed(fragment)
     parser.close()
     lines = (" ".join(line.split()) for line in "".join(parser.parts).splitlines())
@@ -293,9 +296,18 @@ class DescriptionFetcher:
     def _page(self, company: CompanyConfig, job: Job) -> Description:
         page = _html(self.http.request("GET", job.url, headers={"Accept": "text/html"}))
         text = jobposting_text(page)
-        if text and len(text) >= MIN_CHARS:
+        if text and len(text) >= JSON_LD_COMPLET:
             return Description(text, "json-ld")
-        return Description(html_to_text(page, skip_chrome=True), "page")
+        visible = html_to_text(page, skip_chrome=True)
+        if len(visible) < JSON_LD_COMPLET:
+            # Sites ASP.NET (Air France) : toute la page est dans un <form>.
+            visible = html_to_text(page, skip_chrome=True, keep_forms=True)
+        if text and len(text) >= MIN_CHARS:
+            if len(visible) < 2 * len(text):
+                return Description(text, "json-ld")
+            # JSON-LD coupé (Dassault Systèmes : 200 caractères) : on ajoute le texte de la page.
+            return Description(f"{text}\n{visible}", "json-ld + page")
+        return Description(visible, "page")
 
 
 def _html(resp: requests.Response) -> str:

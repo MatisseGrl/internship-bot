@@ -185,3 +185,11 @@ def test_extract_job_id(posting: dict[str, object], expected: str) -> None:
 )
 def test_parse_posted_on(raw: str | None, expected: str | None) -> None:
     assert parse_posted_on(raw, today=date(2026, 10, 8)) == expected
+
+
+def test_lieu_lu_dans_l_adresse_si_absent() -> None:
+    from internbot.providers.workday import lieu_du_chemin
+
+    assert lieu_du_chemin("/job/Paris/Consultant-stagiaire_R1") == "Paris"
+    assert lieu_du_chemin("/job/Paris-La-Dfense/Stage_R2") == "Paris La Dfense"
+    assert lieu_du_chemin("/job/Consultant-stagiaire_R1") == ""

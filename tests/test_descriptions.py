@@ -5,12 +5,14 @@ import json
 import pytest
 import responses
 
+from internbot.config import CompanyConfig
 from internbot.descriptions import (
     DescriptionError,
     DescriptionFetcher,
     html_to_text,
     jobposting_text,
 )
+from internbot.models import Job
 from tests.conftest import company, job, make_http
 
 LONG = "You will build and ship production machine learning systems with your mentor. " * 8
@@ -109,3 +111,29 @@ def test_page_utf8_sans_charset_bien_decodee() -> None:
     responses.get("https://example.com/jobs/1", body=corps, content_type="text/html")
     description = fetcher(company(provider="workday")).fetch(job("1"))
     assert description.text.startswith("Élève ingénieur")
+
+
+def _lire_page(corps: str) -> str:
+    url = "https://careers.vitrine.example/jobs/1"
+    responses.get(url, body=corps, content_type="text/html; charset=utf-8")
+    acme = CompanyConfig(name="Vitrine", provider="custom_json", url="https://x.example/api")
+    offre = Job(company="Vitrine", job_id="1", title="Stage IA", url=url, source="custom_json")
+    return fetcher(acme).fetch(offre).text
+
+
+@responses.activate
+def test_json_ld_coupe_complete_par_la_page() -> None:
+    extrait = "Au sein de la R&D, vous rejoindrez une équipe. " * 10
+    ld = json.dumps({"@type": "JobPosting", "title": "Stage IA", "description": extrait})
+    corps = f"<p>{extrait}</p><p>{'Mission. ' * 200}</p><p>Vous maîtrisez Python.</p>"
+    texte = _lire_page(
+        f'<html><body><script type="application/ld+json">{ld}</script>{corps}</body></html>'
+    )
+    assert texte.startswith("Intitulé : Stage IA") and "Vous maîtrisez Python." in texte
+
+
+@responses.activate
+def test_page_entierement_dans_un_formulaire() -> None:
+    corps = "Vous développez un modèle de prédiction. " * 30
+    texte = _lire_page(f"<html><body><p>Accueil</p><form><p>{corps}</p></form></body></html>")
+    assert "modèle de prédiction" in texte

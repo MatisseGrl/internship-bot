@@ -2,7 +2,7 @@
 
 Source de vérité sur l'avancement. À lire au début de chaque session, à mettre à jour à la fin de chaque action.
 
-Dernière mise à jour : 22 décembre 2026 (rangement du dépôt).
+Dernière mise à jour : 24 décembre 2026 (Supabase à jour ; code et config prêts, ni commités ni en prod).
 
 Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives/STATUS_2026-10-08_au_2026-12-22.md` (local, hors git).
 
@@ -12,10 +12,11 @@ Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives
 |---|---|
 | Prod | branche `main`, workflow `check.yml`, cron toutes les heures. En pratique GitHub le lance toutes les 4 à 8 h et un passage dure 35 à 70 min |
 | Mémoire du bot | branche `state` : `state.json` et `current.json`, écrits par le bot seul |
-| Entreprises | 269 dans `config.yaml`, dont 35 suivies à la main et 1 en pause. Les 53 employeurs franciliens sont en prod |
+| Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. En prod : 269. Le reste attend un commit et un push sur `main` |
 | Relais Telegram | Cloudflare Worker `internbot-relay`, dernière version à redéployer (voir « À faire ») |
-| Supabase | bronze, silver, gold, suivi. 1 355 notes. Gold : 242 offres, dont 47 en Île-de-France |
+| Supabase | bronze, silver, gold, suivi. 2 270 notes. `gold_a_postuler` : 300 offres, dont 66 en Île-de-France (24 décembre) |
 | Règles de notation | `notation/GRILLE_V2.md`, appliquées par `travail/v3.py` (local) |
+| Écriture dans Supabase | règles pour les agents (Grok, Claude, Codex) dans `docs/REGLES_SUPABASE.md` |
 | `/offres` | utilise encore l'ancienne notation (`notation/notes.json`) et le tri automatique, pas la v2 |
 
 Secrets en place (noms seulement) :
@@ -26,13 +27,18 @@ Secrets en place (noms seulement) :
 
 Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas été recontrôlées.
 
+- [ ] **Commiter et pousser sur `main`** les corrections et les nouvelles entreprises (accord de Matisse). Tests, ruff et mypy verts le 24 décembre.
+- [ ] **En cours : relevé Workday fait par le PC** (`agent_local/releve_workday.py`), déposé sur la branche `releves` et lu par le bot quand le site le refuse. Étapes restantes dans `travail/corrections-dec23/OBJECTIF.md`.
+- [ ] Workday répond HTTP 429 aux machines GitHub, pas au PC : `python -m internbot run --provider workday --state travail/workday/state.json` en local. Relevé régulier à organiser.
+- [ ] Fenêtre de début de stage : la grille dit février à juin 2027, des corrections du 22 décembre citent avril à juin. À trancher par Matisse.
+- [ ] Relire les annonces SWElist illisibles (`bronze_swelist_annonces`, `premier_filtre = a_revoir`, raison « annonce illisible, a relire »).
 - [ ] Redéployer le relais : `cd worker && npx wrangler@4 deploy` (Matisse). Sans cela, `/offres` ne masque pas les offres déjà postulées. (à vérifier)
 - [ ] Alimenter `silver_offres_filtre1` depuis `current.json` à chaque mise à jour. Aujourd'hui la synchro se relance à la main.
 - [ ] Brancher la notation v2 sur Telegram, après accord de Matisse.
 - [ ] Relire 109 annonces sans description (Carrefour 80, Forvia 14, Wavestone 5, Sia 4, CEA 3, Groupe ADP 2, Dassault Aviation 1) et 3 offres Seagate au texte tronqué.
 - [ ] Synchro lancée depuis l'ancienne copie de Codex : récupérer la version de ce dépôt. (à vérifier)
 - [ ] Choisir la source de vérité des candidatures entre le registre local (SQLite) et Supabase.
-- [ ] Contrôler que le suivi des candidatures de décembre est complet dans Supabase (détail dans le journal local). (à vérifier)
+- [ ] Rattraper le suivi des candidatures de décembre dans Supabase : contrôle fait le 23 décembre, il manque des mails, des événements et quelques statuts. Attendre que Grok ait fini d'écrire.
 - [ ] Supprimer les tables et vues Supabase inutilisées, après accord de Matisse (sauvegarde locale faite). (à vérifier)
 - [ ] Cadence et durée des passages : comprendre pourquoi GitHub saute des heures.
 - [ ] Filtre 1, listes à ajuster : lieux manquants (Glasgow, Knutsford, Northampton, Canary Wharf, Whippany, Hawaii, « In-Office »), « stage » anglais chez SpaceX, « operations research », « quant performance engineer ». (à vérifier)
@@ -66,6 +72,45 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - `state.json` est trop gros pour l'API `contents` en JSON : utiliser `Accept: application/vnd.github.raw`.
 
 ## Dernières sessions
+
+### 24 décembre 2026 : cabinets de conseil et chargement de Supabase
+
+- [x] 14 cabinets ajoutés. Lus automatiquement : Oliver Wyman, Kearney, Accenture, EY, KPMG, BearingPoint, AlixPartners, Eleven. À la main avec un lien : McKinsey (et QuantumBlack), Bain, Strategy&, L.E.K., Simon-Kucher, Mars & Co.
+- [x] Big Four lus en réel. Deloitte et KPMG publient des stages tech à Paris, presque tous réservés à la fin d'études ; aucun stage chez EY Paris ni stage tech chez PwC Paris ce jour-là.
+- [x] Tri : un « consultant stagiaire Data & IA » à Paris n'est plus masqué. Workday : ville lue dans l'adresse quand le lieu est vide (Accenture).
+- [x] Newcastle ajouté aux zones voulues (décision de Matisse), dans le bot et dans la grille. Oliver Wyman Data & Analytics (10 semaines, candidature avant le 15 janvier 2027) accepté par exception.
+- [x] Supabase chargé avec `travail/corrections-dec23/charger_paris.py` (ne pas utiliser `charger_supabase.py`, qui écrase tout). Contrôles de `docs/REGLES_SUPABASE.md` à 0, aucune candidature modifiée.
+
+### 23 décembre 2026 : Paris, États-Unis et Londres
+
+- [x] SBF 120 : chaque société est lue automatiquement ou suivie à la main avec un lien (`docs/SITES_BLOQUES.md`). 19 entreprises Workday ajoutées.
+- [x] Tri, refus périmés, zones et lecture des annonces corrigés dans le code, avec des tests.
+- [x] Environ 570 offres lues et notées.
+
+### 23 décembre 2026 : deuxième lot d'employeurs parisiens
+
+- 628 noms cherchés (SBF 120, French Tech, start-ups IA) sur Ashby, Greenhouse, Lever, SmartRecruiters, Teamtailor, Recruitee et Welcomekit, plus les portails des grands groupes. Workable a bloqué la recherche : non couvert.
+- 168 entreprises ajoutées à `config.yaml`, toutes relues avec les vrais lecteurs : 113 offres « à notifier » au filtre 1, dont 78 en Île-de-France, avant le tri automatique.
+- SBF 120 (liste élargie de 136 noms, base décembre 2024) : 44 lues automatiquement, 5 suivies à la main, 87 absentes. Raisons connues dans `docs/SITES_BLOQUES.md`.
+- `check.yml` : limite d'un passage portée de 50 à 100 min.
+- Outils et résultats : `travail/paris-dec23/` (`generer.py`, `ecrire.py`, `verif.py`).
+
+### 23 décembre 2026 : contrôle des écritures de Grok
+
+- [x] Mails comparés à Supabase, en lecture seule : aucune donnée modifiée. Les contrôles de `docs/REGLES_SUPABASE.md` sont à 0 et les corrections signées `maj_grok` ont survécu au rechargement du 23 décembre.
+- [x] Écarts trouvés : des mails non enregistrés, donc des offres déjà postulées encore en Gold, et des statuts changés le 21 décembre sans preuve à jour ni événement (auteur inconnu).
+- [x] Grok applique une fenêtre de début d'avril à juin 2027, la grille dit février à juin : 3 offres écartées pour un début en mars. Dépend de la décision en attente dans « À faire ».
+
+### 23 décembre 2026 : nouvelles offres du bot et de SWElist
+
+- [x] Bot : relevé du 23 décembre, 23 offres notées, 116 offres fermées ou écartées sorties du snapshot Silver actif.
+- [x] SWElist : 2 995 annonces ajoutées en Bronze, 284 offres notées.
+- [x] Snapshot Silver actif (bot et collectes manuelles) : 1 489 offres. `gold_a_postuler` passe de 196 à 354.
+- [x] Contrôles de `docs/REGLES_SUPABASE.md` passés. Priorité vidée pour AXA 46960679360 et MBDA 20110 (plus à trier). Fichiers de travail dans `travail/maj-dec23/`.
+
+### 22 décembre 2026 : règles Supabase pour les agents
+
+- [x] `docs/REGLES_SUPABASE.md` : droits par table, valeurs permises, modèles SQL, contrôles et compte rendu. Rédigé d'après le schéma réel, aucune donnée modifiée dans la base.
 
 ### 22 décembre 2026 : rangement du dépôt
 

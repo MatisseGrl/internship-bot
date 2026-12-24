@@ -340,6 +340,19 @@ Les entreprises que le bot ne lit pas (robots.txt, anti-bot, CGU, pas de source 
 les offres dont le texte est bloqué et les entreprises pas encore trouvées sont toutes dans
 **[SITES_BLOQUES.md](SITES_BLOQUES.md)**, avec pour chacune quoi faire à la place.
 
+### Workday : relevé fait depuis un PC
+
+Workday refuse la plupart des requêtes des machines de GitHub (HTTP 429), mais accepte une connexion
+ordinaire. Un PC lit donc ces portails et dépose le résultat sur la branche `releves` :
+
+```bash
+python agent_local/releve_workday.py
+```
+
+À chaque passage, le bot interroge d'abord le site ; si la lecture échoue, il prend le relevé s'il a
+moins de 7 jours. Lui seul notifie, avec les garanties habituelles (pas de doublon, premier passage
+silencieux). Le relevé contient les offres publiques et le score du tri, jamais le texte des annonces.
+
 ### Ajouter une nouvelle plateforme (développeurs)
 
 Créez `src/internbot/providers/maplateforme.py` avec une classe décorée par `@register`

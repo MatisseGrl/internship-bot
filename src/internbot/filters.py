@@ -85,6 +85,11 @@ class JobClassifier:
         location = job.location if job.location_complete else ""
         return filters_v3.classify(job.title, location, self.v3)
 
+    def tech_a_paris(self, job: Job) -> bool:
+        """Voir `filters_v3.tech_a_paris`. Lieu partiel : traité comme inconnu."""
+        location = job.location if job.location_complete else ""
+        return filters_v3.tech_a_paris(job.title, location, self.v3)
+
     def _year_reject_reason(self, title: str) -> str | None:
         if not self.years or self.cfg.year_hint_mode == "off":
             return None

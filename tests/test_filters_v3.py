@@ -9,6 +9,7 @@ from internbot.filters_v3 import (
     FilterConfig,
     classify,
     classify_location,
+    classify_title,
     matches_query,
     norm,
 )
@@ -204,3 +205,46 @@ def test_hors_saison(title: str, status: str) -> None:
     assert verdict.status == status, f"{title} -> {verdict}"
     if status == DROP:
         assert verdict.reason.startswith("hors saison")
+
+
+ZONES_MATISSE = FilterConfig(enabled_regions={"us", "ile_de_france", "london", "newcastle"})
+
+
+@pytest.mark.parametrize(
+    ("lieu", "statut"),
+    [
+        ("Paris, France", NOTIFY),
+        ("Les Mureaux", NOTIFY),
+        ("France", NOTIFY),
+        ("London, UK", NOTIFY),
+        ("New York, NY", NOTIFY),
+        ("San Francisco, CA", NOTIFY),
+        ("Berlin ; Paris", NOTIFY),
+        ("Remote", NOTIFY),
+        ("", REVIEW),
+        ("Berlin, Germany", DROP),
+        ("Berlin (hybrid)", DROP),
+        ("Toronto, ON, CA", DROP),
+        ("Cambridge, UK", DROP),
+        ("Newcastle - Bank", NOTIFY),
+        ("Newcastle, NSW, Australia", DROP),
+        ("Singapore", DROP),
+        ("Toulouse, France", DROP),
+    ],
+)
+def test_zones_paris_us_londres(lieu: str, statut: str) -> None:
+    assert classify_location(lieu, ZONES_MATISSE).status == statut
+
+
+@pytest.mark.parametrize(
+    "titre",
+    [
+        "Stage – Data Analyst / Power BI et IA H/F",
+        "Stage Ingénieur logiciel F/H",
+        "Stage Intelligence artificielle",
+        "Stage ingénieur développement informatique chatbot",
+        "Stage - Analyste quantitatif",
+    ],
+)
+def test_titres_tech_francais(titre: str) -> None:
+    assert classify_title(titre, FilterConfig()).status == NOTIFY

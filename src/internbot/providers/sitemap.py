@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import logging
 import re
+from html import unescape
 from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote
 
@@ -43,7 +44,7 @@ MAX_CHILD_SITEMAPS = 20
 
 def slug_to_text(slug: str) -> str:
     """« summer-2027-software-intern » -> « Summer 2027 Software Intern »."""
-    words = unquote(slug).replace("_", "-").split("-")
+    words = unescape(unquote(slug)).replace("_", "-").split("-")
     return " ".join(w if any(c.isdigit() for c in w) else w.capitalize() for w in words if w)
 
 

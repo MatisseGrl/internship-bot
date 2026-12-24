@@ -37,10 +37,11 @@ from internbot.filters import JobClassifier
 from internbot.filters_v3 import DROP, NOTIFY, REVIEW, Verdict
 from internbot.http import HttpClient
 from internbot.models import Job
-from internbot.notation import Notation
+from internbot.notation import Notation, citation_modifiee
 from internbot.notifiers.base import Notifier
 from internbot.providers import get_provider_class
 from internbot.providers.base import Provider
+from internbot.releve import Releve
 from internbot.snapshot import (
     build_health,
     build_snapshot,
@@ -60,6 +61,9 @@ REVIEW_DIGEST_HOUR = 9  # résumé « à vérifier » : premier passage après 9
 # NOUVELLES offres sont toujours triées avant d'être notifiées (plafond à part, plus large).
 TRI_ANCIENNES_PAR_RUN = 60
 TRI_NOUVELLES_PAR_RUN = 200
+# Anciens refus à relire par run, et délai avant de relire le même.
+REFUS_RELUS_PAR_RUN = 20
+REFUS_VALABLE_JOURS = 14
 
 
 @dataclass
@@ -129,6 +133,7 @@ class Runner:
         notation: Notation | None = None,
         tri: ModeleTri | None = None,
         texte: Callable[[Job], str] | None = None,
+        releve: Releve | None = None,
         now: datetime | None = None,
     ) -> None:
         self.config = config
@@ -147,7 +152,10 @@ class Runner:
         # illisible). Sans l'un des deux, aucune offre n'est masquée par le tri.
         self.tri = tri if texte is not None else None
         self.texte = texte
+        # Offres lues par le PC, pour les sites qui refusent les machines de GitHub.
+        self.releve = releve or Releve()
         self._tri_budget = {"anciennes": TRI_ANCIENNES_PAR_RUN, "nouvelles": TRI_NOUVELLES_PAR_RUN}
+        self._refus_budget = REFUS_RELUS_PAR_RUN
         self._tri_a_ecrire: dict[tuple[str, str], float | None] = {}
         self._providers: dict[str, Provider] = {}
         # Offres ouvertes qui passent les filtres, par entreprise traitée avec succès.
@@ -243,7 +251,11 @@ class Runner:
         try:
             jobs = _dedupe(provider.fetch_jobs(company))
         except InternbotError as exc:
-            return self._fail(company, result, str(exc)), []
+            relevees = self.releve.jobs(company.name, self.now)
+            if relevees is None:
+                return self._fail(company, result, str(exc)), []
+            log.info("%s : lecture directe refusée, relevé du PC utilisé", company.name)
+            jobs = _dedupe(relevees)
         except Exception as exc:  # bug inattendu : on isole quand même l'entreprise
             log.exception("Erreur inattendue pour %s", company.name)
             return self._fail(company, result, f"{type(exc).__name__}: {exc}"), []
@@ -303,7 +315,7 @@ class Runner:
                 job = provider.enrich(company, job)
                 verdict = classifier.classify(job)
             job = _with_verdict(job, verdict)
-            if verdict.status != DROP and self._masquee_par_tri(job, nouvelle=True):
+            if verdict.status != DROP and self._masquee_par_tri(job, classifier, nouvelle=True):
                 verdict = Verdict(DROP, "tri automatique")
                 job = _with_verdict(job, verdict)
             if verdict.status == NOTIFY:
@@ -373,21 +385,59 @@ class Runner:
         sauf celles que la grille de notation a écartées."""
         out = []
         for job in jobs:
-            if self.notation.est_ecartee(*job.key):
-                continue
             if classifier.title_verdict(job.title).status == DROP:
+                continue
+            if self._refusee(job, classifier):
                 continue
             job = self._resolve_location(provider, company, job)
             verdict = classifier.classify(job)
-            if verdict.status != DROP and not self._masquee_par_tri(job, nouvelle=False):
+            if verdict.status != DROP and not self._masquee_par_tri(
+                job, classifier, nouvelle=False
+            ):
                 out.append(_with_verdict(job, verdict))
         return out
 
-    def _masquee_par_tri(self, job: Job, *, nouvelle: bool) -> bool:
-        """Vrai si le tri automatique écarte l'offre. Jamais pour une offre notée avec la
-        grille (son verdict prime), ni sans texte lisible, ni quand le plafond du run est
-        atteint (l'offre reste visible et sera triée à un prochain run)."""
+    def _refusee(self, job: Job, classifier: JobClassifier) -> bool:
+        """Vrai si la notation a écarté l'offre et que ce refus tient toujours. Un stage tech
+        parisien que seul le modèle de tri avait écarté redevient visible."""
+        if not self.notation.est_ecartee(*job.key):
+            return False
+        if self.notation.masquee_par_tri(*job.key):
+            return not classifier.tech_a_paris(job)
+        return not self._refus_perime(job)
+
+    def _refus_perime(self, job: Job) -> bool:
+        """L'annonce a-t-elle changé la phrase qui a motivé le refus ? Relu au plus une fois
+        toutes les deux semaines par offre, avec un plafond par run. Texte illisible : le refus
+        est maintenu."""
+        citation = self.notation.citation_a_revoir(*job.key)
+        if citation is None or self.texte is None:
+            return False
+        relu, valable = self.state.cached_refus(job.company, job.job_id)
+        jour = self.now.date()
+        if relu is not None and (jour - relu).days < REFUS_VALABLE_JOURS:
+            return not valable
+        if self._refus_budget <= 0 or not self.state.is_known(job.company, job.job_id):
+            return not valable
+        self._refus_budget -= 1
+        try:
+            valable = not citation_modifiee(citation, f"{job.title}\n{self.texte(job)}")
+        except InternbotError as exc:
+            log.info("%s : refus non relu pour « %s » (%s)", job.company, job.title, exc)
+        if not valable:
+            log.info("%s : refus périmé, offre de nouveau visible « %s »", job.company, job.title)
+        if not self.dry_run:
+            self.state.cache_refus(job.company, job.job_id, jour, valable)
+        return not valable
+
+    def _masquee_par_tri(self, job: Job, classifier: JobClassifier, *, nouvelle: bool) -> bool:
+        """Vrai si le tri automatique écarte l'offre. Jamais pour un stage clairement tech à
+        Paris ou à Londres, ni pour une offre notée avec la grille (son verdict prime), ni sans
+        texte lisible, ni quand le plafond du run est atteint (l'offre reste visible et sera
+        triée à un prochain run)."""
         if self.tri is None or self.texte is None or self.notation.est_notee(*job.key):
+            return False
+        if classifier.tech_a_paris(job):
             return False
         if job.key in self._tri_a_ecrire:  # déjà triée pendant ce run, pas encore dans l'état
             trouve, score = True, self._tri_a_ecrire[job.key]
@@ -399,7 +449,9 @@ class Runner:
                 return False
             self._tri_budget[cle] -= 1
             try:
-                score = self.tri.score(job.title, self.texte(job))
+                score = self.releve.score(job.company, job.job_id, self.tri.version)
+                if score is None:
+                    score = self.tri.score(job.title, self.texte(job))
             except InternbotError as exc:
                 log.info("%s : tri impossible pour « %s » (%s)", job.company, job.title, exc)
                 score = None
@@ -538,6 +590,8 @@ class Runner:
             return
         for name, count, error in self.state.failing_companies():
             # Une seule alerte, au moment où le seuil est franchi (pas de spam à chaque run).
+            if "HTTP 429" in str(error):
+                continue  # le site limite les machines GitHub : rien à corriger dans la config
             if count == threshold and any(r.name == name and not r.ok for r in report.results):
                 self.notifier.send_text(
                     f"⚠️ internbot : « {name} » échoue depuis {count} runs d'affilée.\n"

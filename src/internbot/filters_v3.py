@@ -29,7 +29,9 @@ def norm(s: str) -> str:
     """minuscules, sans accents, ponctuation -> espaces, entouré d'espaces."""
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(c for c in s if not unicodedata.combining(c))
-    return " " + re.sub(r"[^a-z0-9+#]+", " ", s.lower()).strip() + " "
+    s = " " + re.sub(r"[^a-z0-9+#]+", " ", s.lower()).strip() + " "
+    # « Power BI » est un outil de données, pas de l'électronique de puissance (« power »).
+    return s.replace(" power bi ", " powerbi ")
 
 
 def has(text: str, terms: list[str]) -> list[str]:
@@ -49,7 +51,10 @@ AI = ["ai", "artificial intelligence", "machine learning", "ml", "deep learning"
       "genai", "generative", "llm", "llms", "nlp", "computer vision",
       "reinforcement learning", "applied scientist", "applied ai", "ai engineer",
       "ml engineer", "mlops", "agent", "agents", "agentic", "inference",
-      "foundation model", "foundation models", "multimodal", "perception"]
+      "foundation model", "foundation models", "multimodal", "perception",
+      # Titres français
+      "ia", "intelligence artificielle", "apprentissage automatique", "apprentissage profond",
+      "vision par ordinateur", "agentique"]
 
 # Software explicite : garde l'offre même si un mot hardware apparaît
 SOFTWARE = ["software", "swe", "developer", "developpeur", "development engineer",
@@ -61,7 +66,10 @@ SOFTWARE = ["software", "swe", "developer", "developpeur", "development engineer
             "test automation", "sdet", "library", "libraries", "frameworks",
             "tooling", "systems software", "system software", "cloud engineer",
             "platform engineer", "infrastructure engineer", "security engineer",
-            "distributed systems", "product engineer", "application engineer"]
+            "distributed systems", "product engineer", "application engineer",
+            # Titres français
+            "logiciel", "logiciels", "developpeuse", "genie logiciel",
+            "developpement informatique", "ingenieur developpement", "programmation"]
 
 # Forward Deployed Engineer & co
 FDE = ["forward deployed", "fde", "deployment strategist", "solutions engineer",
@@ -71,12 +79,14 @@ FDE = ["forward deployed", "fde", "deployment strategist", "solutions engineer",
 DATA = ["data", "data science", "data scientist", "data engineer",
         "data engineering", "data analyst", "analytics", "analytics engineer",
         "business intelligence", "bi", "operations research", "statistics",
-        "quantitative analyst"]
+        "quantitative analyst",
+        # Titres français
+        "powerbi", "donnees", "analyste quantitatif", "analyse quantitatif", "analyse quantitative"]
 
 # Tech générique : utile seulement s'il n'y a ni hardware ni non-tech
 GENERIC_TECH = ["engineer", "engineering", "systems engineer", "infrastructure",
                 "platform", "cloud", "security", "cybersecurity", "research engineer",
-                "algorithms", "robotics software", "technology", "it"]
+                "algorithms", "robotics software", "technology", "it", "informatique"]
 
 # Hardware et tout ce qui va avec (perf hardware, validation, physique...)
 HARDWARE = ["hardware", "asic", "fpga", "rtl", "verilog", "vhdl", "physical design",
@@ -122,6 +132,10 @@ SAISON_OK = ["summer", "ete", "spring", "printemps"]
 DEBUT_JANVIER = ["janvier", "january", "jan"]
 SIX_MOIS = ["6 mois", "6 months", "6 month", "six mois", "six months"]
 
+FIN_ETUDES = ["fin d etude", "fin d etudes", "fin etudes", "pfe"]
+CONSEIL = ["consultant", "consultante", "consulting", "conseil"]
+ENGINEER_GENERIQUE = "engineer (générique)"
+
 # -------------------------------------------------------------- lieux ----
 
 LOCATIONS = {
@@ -158,6 +172,11 @@ LOCATIONS = {
                "lithuania", "vilnius", "luxembourg", "hungary", "budapest"],
     "asia": ["singapore", "hong kong"],
     "australia": ["australia", "sydney", "melbourne", "brisbane", "perth"],
+    # Zones étroites, à utiliser à la place de « uk » et « europe ». Une ville d'Île-de-France est
+    # reconnue par ILE_DE_FRANCE ; « France » sans ville est gardé, faute de mieux.
+    "london": ["london", "londres"],
+    "newcastle": ["newcastle"],
+    "ile_de_france": ["france"],
     # Disponibles mais désactivées par défaut
     "israel": ["israel", "tel aviv", "haifa", "herzliya", "jerusalem"],
     "japan": ["japan", "tokyo"],
@@ -320,24 +339,56 @@ def classify_title(title: str, cfg: FilterConfig) -> Verdict:
 
     # 7. Tech générique (engineer, platform, systems...) : à vérifier si seul
     if has(t, ["engineer", "engineering"]):
-        return Verdict(NOTIFY, "engineer (générique)")
+        return Verdict(NOTIFY, ENGINEER_GENERIQUE)
     if generic:
         return Verdict(REVIEW, f"signal faible ({generic[0]})")
     return Verdict(REVIEW, "titre ambigu")
+
+
+def est_ile_de_france(location: str) -> bool:
+    """Le lieu cite-t-il une ville, un code postal ou un département d'Île-de-France ?"""
+    return bool(has(norm(location), ILE_DE_FRANCE) or _IDF_CODE.search(location))
+
+
+def tech_a_paris(title: str, location: str, cfg: FilterConfig) -> bool:
+    """Stage clairement tech à Paris, Londres ou Newcastle, jamais caché par le tri automatique.
+
+    Le modèle de tri a surtout appris sur des annonces en anglais : il cachait la moitié des bons
+    stages parisiens. Sans lieu connu (sites lus par sitemap), un titre français (« Stage … »)
+    suffit. Les stages de fin d'études, hors de portée de Matisse, restent soumis au tri."""
+    verdict = classify_title(title, cfg)
+    t = norm(title)
+    # « Consultant stagiaire Data & IA » : le mot consultant fait douter le filtre, pas l'intitulé.
+    conseil_ia = verdict.status == REVIEW and verdict.priority and has(t, CONSEIL)
+    if (verdict.status != NOTIFY and not conseil_ia) or verdict.reason == ENGINEER_GENERIQUE:
+        return False
+    if has(t, FIN_ETUDES):
+        return False
+    if not location.strip():
+        return bool(has(t, ["stage", "stagiaire"]))
+    villes = ["london", "londres", "newcastle"]
+    return est_ile_de_france(location) or bool(has(norm(location), villes))
 
 
 def classify_location(location: str, cfg: FilterConfig) -> Verdict:
     loc = norm(location)
     if not loc.strip():
         return Verdict(REVIEW, "lieu vide")
-    idf = bool(has(loc, ILE_DE_FRANCE) or _IDF_CODE.search(location))
+    idf = est_ile_de_france(location)
     if has(loc, FRANCE_HORS_IDF) and not idf:
         return Verdict(DROP, "France hors Île-de-France")
-    if idf and "europe" in cfg.enabled_regions:
+    if idf and cfg.enabled_regions & {"europe", "ile_de_france"}:
         return Verdict(NOTIFY, "zone europe (Île-de-France)")
-    zones = [r for r in sorted(cfg.enabled_regions) if has(loc, LOCATIONS[r])]
+    citees = {r: set(has(loc, villes)) for r, villes in LOCATIONS.items()}
+    if citees["canada"] and citees["us"] <= {"ca", "georgia"}:
+        citees["us"] = set()  # « Toronto, ON, CA » : CA = Canada, pas Californie
+    if citees["australia"]:
+        citees["newcastle"] = set()  # Newcastle, en Australie
+    zones = [r for r in sorted(cfg.enabled_regions) if citees[r]]
     if zones:
         return Verdict(NOTIFY, f"zone {zones[0]}")
+    if any(citees[r] for r in LOCATIONS if r not in cfg.enabled_regions):
+        return Verdict(DROP, "hors zone")  # « Berlin (hybrid) » : le télétravail n'y change rien
     if has(loc, REMOTE):
         return Verdict(NOTIFY, "remote")
     if has(loc, UNKNOWN_LOC):

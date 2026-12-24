@@ -1,6 +1,6 @@
 # internship-bot — instructions pour les agents
 
-Bot qui surveille les sites carrières de plus de 260 entreprises (Workday, Greenhouse, Lever, Ashby, etc.) et envoie sur Telegram chaque nouvelle offre de stage qui passe les filtres de Matisse. Il tourne sur GitHub Actions (cron toutes les heures) ; un relais Cloudflare répond aux commandes Telegram `/offres`, `/refresh`, `/statut`. Présentation : `README.md`. Doc utilisateur complète : `docs/GUIDE.md`.
+Bot qui surveille les sites carrières de plus de 540 entreprises (Workday, Greenhouse, Lever, Ashby, etc.) et envoie sur Telegram chaque nouvelle offre de stage qui passe les filtres de Matisse. Il tourne sur GitHub Actions (cron toutes les heures) ; un relais Cloudflare répond aux commandes Telegram `/offres`, `/refresh`, `/statut`. Présentation : `README.md`. Doc utilisateur complète : `docs/GUIDE.md`.
 
 Objectif : trouver un stage d'été 2027 (ingénieur logiciel / data / IA). Le dépôt est public et sert aussi de projet portfolio : il doit rester propre, testé et explicable en entretien.
 
@@ -49,6 +49,7 @@ src/internbot/
   filters.py         matching mots entiers / accents / casse, lieux multi-lieux
   storage.py         état JSON (offres vues, seed, disparues, échecs, cache des lieux)
   snapshot.py        current.json : offres ouvertes qui passent les filtres
+  releve.py          offres Workday lues par le PC, utilisées quand le site refuse GitHub
   discover.py        --discover : trouve la plateforme d'une entreprise
   http.py            client HTTP poli (délai par domaine, retries, backoff, masquage token)
   notifiers/         telegram, console, formatage + découpage 4096
@@ -58,7 +59,7 @@ tests/               pytest, fixtures JSON dans tests/fixtures/ (aucun accès r�
 config.yaml          entreprises + filtres de Matisse (committé, public)
 .github/workflows/   check.yml (le bot), tests.yml (CI)
 notation/            règles officielles (GRILLE_V2.md) et notes utilisées par /offres
-agent_local/         outils locaux : suivi des candidatures, synchro Supabase
+agent_local/         outils locaux : suivi des candidatures, synchro Supabase, relevé Workday
 supabase/migrations/ schéma de la base (bronze, silver, gold, suivi)
 docs/STATUS.md       avancement : source de vérité
 docs/GUIDE.md        installation, configuration, déploiement, dépannage

@@ -79,9 +79,9 @@ Une offre A passe en B si la durée n'est pas précisée (étiquette `durée?`),
 - **Tentable** : Intérêt >= 3, Compétences >= 3, Réalisme = 2.
 
 Une offre n'entre dans aucune des deux listes si :
-- la durée écrite sort de 12 semaines à 6 mois ;
+- la durée écrite sort de 12 semaines à 6 mois (exception : Oliver Wyman Data & Analytics à Newcastle, 10 semaines, 24 décembre 2026) ;
 - le début imposé sort de février à juin 2027 ;
-- elle est en France hors Île-de-France, ou son lieu est inconnu ;
+- elle est hors des zones voulues : États-Unis, Île-de-France, Londres, Newcastle (décisions des 23 et 24 décembre 2026 ; « France » sans ville est gardé), ou son lieu est inconnu ;
 - c'est un stage de césure, ou il faut déjà résider sur place ;
 - le texte est tronqué ou l'annonce périmée ;
 - elle est inéligible, fermée ou retirée.

@@ -288,3 +288,9 @@ def test_exporter_textes_selection_invalide(cfg_path: Path, tmp_path: Path) -> N
         EXIT_CONFIG
     )
     assert not sortie.exists()
+
+
+def test_provider_option(cfg_path: Path, tmp_path: Path) -> None:
+    etat = ["--state", str(tmp_path / "s.json")]
+    assert main(["-c", str(cfg_path), *etat, "--provider", "fake"]) == EXIT_OK
+    assert main(["-c", str(cfg_path), *etat, "--provider", "workday"]) == EXIT_CONFIG

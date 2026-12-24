@@ -518,3 +518,19 @@ def test_sitemap_not_xml() -> None:
         SitemapProvider(make_http()).fetch_jobs(
             company("Intuit", "sitemap", url="https://jobs.example.com/sitemap.xml")
         )
+
+
+@responses.activate
+def test_sitemap_adresse_avec_entites_xml() -> None:
+    from internbot.providers.sitemap import SitemapProvider
+
+    ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+    loc = "https://jobs.example.com/job/paris/data-&amp;-ia-intern/1/42"
+    responses.get(
+        "https://jobs.example.com/sitemap.xml",
+        body=f"<urlset {ns}><url><loc>{loc}</loc></url></urlset>",
+    )
+    jobs = SitemapProvider(make_http()).fetch_jobs(
+        company("Vitrine", "sitemap", url="https://jobs.example.com/sitemap.xml")
+    )
+    assert [j.url for j in jobs] == ["https://jobs.example.com/job/paris/data-&-ia-intern/1/42"]

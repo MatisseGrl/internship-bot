@@ -119,7 +119,6 @@ plateforme non supportée). Pour en ajouter une, trouvez l'URL « Apply » d'une
 | Bloomberg | tenant Workday `bloomberg` (wd1) existant, aucun site trouvé |
 | Electronic Arts | jobs.ea.com / ea.gr8people.com (Avature / gr8people, non supporté) |
 | Rippling | ATS maison (Rippling ATS) |
-| JPMorgan Chase | Oracle HCM, tenant non trouvé |
 | American Express, Citadel, Citadel Securities, Two Sigma, D. E. Shaw, Susquehanna (SIG), Goldman Sachs, UBS | site carrières maison |
 
 ## Employeurs franciliens suivis à la main (16 décembre 2026)
@@ -137,6 +136,74 @@ Ces portails figurent dans `config.yaml` et dans `--status`. Une source automati
 | [Groupe BPCE](https://recrutement.bpce.fr/) | Le portail Groupe repose sur une application JavaScript. Pas de flux vérifié. |
 | [RTE](https://www.rte-france.com/carrieres/recrutement) | Le portail qui liste les offres est inaccessible au client du bot. |
 | [SUEZ](https://www.suez.com/fr/carrieres/etudiants-et-jeunes-diplomes) | Le sitemap institutionnel ne liste pas les offres. Pas de flux vérifié. |
+
+## SBF 120 suivi à la main (23 décembre 2026)
+
+Les autres sociétés du SBF 120 sont lues automatiquement. Workday répond HTTP 429 aux machines
+GitHub : ses entreprises se lisent depuis un PC avec `internbot run --provider workday`.
+
+| Entreprise | Pourquoi |
+|---|---|
+| [Saint-Gobain](https://joinus.saint-gobain.com/fr) | Le site refuse les robots (HTTP 403) |
+| [Bouygues](https://www.bouygues.com/talents/) | Le site refuse les robots (HTTP 403) |
+| [Bolloré](https://www.bollore.com/carrieres/) | Le site refuse les robots (HTTP 403) |
+| [Imerys](https://www.imerys.com/careers) | Le site refuse les robots (HTTP 403) |
+| [Mersen](https://www.mersen.com/en/careers) | Le site refuse les robots (HTTP 403) |
+| [Nexity](https://www.nexity.group/carrieres) | Le site refuse les robots (HTTP 403) |
+| [bioMérieux](https://careers.biomerieux.com/) | Le site refuse les robots (HTTP 403) |
+| [Voltalia](https://www.voltalia.com/careers) | Le site refuse les robots (HTTP 403) |
+| [Carmila](https://www.carmila.com/carrieres/) | Le site refuse les robots (HTTP 403) |
+| [Esso](https://corporate.exxonmobil.com/locations/france) | Le site refuse les robots (HTTP 403) |
+| [Canal+](https://jobs.canalplus.com/) | Le site refuse les robots (HTTP 403) |
+| [Publicis](https://www.publicisgroupe.com/fr/le-groupe/carrieres/offres-d-emploi) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [Eurazeo](https://eurazeo.csod.com/ux/ats/careersite/1/home?c=eurazeo) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [SEB](https://www.groupeseb-careers.com/en/Opportunities/Our-jobs) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [OPmobility](https://www.opmobility.com/fr/rejoignez-nous/offres-demploi) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [ID Logistics](https://id-logistics.taleez.com/) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [Michelin](https://recrutement.michelin.fr/) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [JCDecaux](https://www.jcdecaux.com/fr/talents/carrieres) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [Emeis](https://www.emeis.com/fr/carrieres/rejoindre-emeis) | La liste des offres est chargée en JavaScript, pas de flux vérifié |
+| [Solvay](https://www.solvay.com/en/career/job-opportunities) | Le sitemap donne le numéro des offres, sans leur titre |
+| [Spie](https://www.spie-job.com/search) | Le sitemap donne le numéro des offres, sans leur titre |
+| [Elior](https://www.eliorgroup.com/career/job-offers) | Liste paginée surtout composée d'offres de restauration, pas de filtre stage |
+| [Rubis](https://www.rubis.fr/fr/carrieres) | Le site limite les robots (HTTP 429) |
+| [Valneva](https://apply.workable.com/valneva/) | Workable limite les robots (HTTP 429) |
+| [Soitec](https://careers-soitec.icims.com/jobs/search) | Portail iCIMS injoignable par le client du bot |
+| [Vivendi](https://www.vivendi.com/) | Certificat du site refusé par le client du bot |
+| [Vallourec](https://www.vallourec.com/fr/talent-room/rejoignez-nous/) | robots.txt du portail SuccessFactors interdit la lecture |
+| [Crédit Agricole SA](https://groupecreditagricole.jobs/fr/nos-offres/) | Portail en maintenance le 23 décembre 2026 ; Crédit Agricole CIB est lue à part |
+| [Abivax](https://www.abivax.com/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Argan](https://www.argan.fr/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Ayvens](https://www.ayvens.com/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Derichebourg](https://www.derichebourg.com/fr/carrieres) | Pas de liste d'offres lisible trouvée sur le site |
+| [Interparfums](https://www.interparfums-finance.fr/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Maurel & Prom](https://www.maureletprom.fr/fr/talents/offers) | Pas de liste d'offres lisible trouvée sur le site |
+| [MedinCell](https://www.medincell.com/fr/nous-rejoindre/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Mercialys](https://www.mercialys.fr/carriere) | Pas de liste d'offres lisible trouvée sur le site |
+| [Robertet](https://www.robertet.com/carrieres/nos-offres-demplois/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Vicat](https://www.vicat.fr/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Wendel](https://www.wendelgroup.com/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Louis Hachette](https://www.louishachettegroup.com/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Nanobiotix](https://nanobiotix.com/fr/careers/) | Pas de liste d'offres lisible trouvée sur le site |
+| [74Software](https://www.74software.com/) | Pas de liste d'offres lisible trouvée sur le site |
+| [Kering](https://www.kering.com/fr/talent/) | Le portail Workday public ne renvoie aucune offre |
+
+Hors SBF 120, non branchées : Bpifrance, Framatome (refusent les robots), INRIA (`robots.txt`),
+Groupama, Orano, ONERA, Station F (pas de flux lisible).
+
+## Cabinets de conseil suivis à la main (24 décembre 2026)
+
+Lus automatiquement : BCG, Roland Berger, Oliver Wyman, Kearney, Accenture, AlixPartners, BearingPoint, Eleven,
+Deloitte, PwC, EY, KPMG, Wavestone, Sia, Artefact, Ekimetrics.
+
+| Cabinet | Raison |
+|---|---|
+| [McKinsey](https://www.mckinsey.com/careers/search-jobs) | Le site ne répond pas aux robots (délai dépassé). Inclut QuantumBlack |
+| [Bain & Company](https://www.bain.com/careers/find-a-role/) | La source de la liste d'offres refuse les accès directs (HTTP 403) |
+| [Strategy&](https://www.strategyand.pwc.com/fr/fr/carrieres.html) | Le site refuse les robots (HTTP 403) |
+| [L.E.K. Consulting](https://www.lek.com/careers) | Le portail tal.net limite fortement les robots (`robots.txt`) |
+| [Simon-Kucher](https://www.simon-kucher.com/en/careers) | Liste chargée en JavaScript par Cornerstone, sans source publique |
+| [Mars & Co](https://www.marsandco.com/careers/) | Pas de liste d'offres, candidature par formulaire |
 
 ## Mettre ce document à jour
 

@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/MatisseGrl/internship-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/MatisseGrl/internship-bot/actions/workflows/tests.yml)
 
-Un bot qui surveille les sites carrières de plus de 260 entreprises et envoie sur Telegram
+Un bot qui surveille les sites carrières de plus de 540 entreprises et envoie sur Telegram
 chaque nouvelle offre de stage qui correspond à mes critères. Il tourne seul sur GitHub Actions.
 Les offres sont ensuite notées et classées dans une base Supabase.
 

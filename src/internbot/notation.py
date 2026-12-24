@@ -29,6 +29,7 @@ import os
 import re
 import tempfile
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -66,6 +67,10 @@ MOTIFS_INELIGIBLE = {
     # Décision de Matisse (11 oct. 2026) : aucun poste de recherche, même appliquée.
     "recherche": "poste de recherche (Research Intern, Researcher, Research Scientist, thèse)",
 }
+# Offre écartée par le modèle de tri (`internbot.tri`), jamais lue avec la grille.
+MOTIF_TRI = "tri_auto"
+# Refus fondés sur une phrase que l'entreprise peut modifier : à revérifier de temps en temps.
+MOTIFS_A_REVOIR = frozenset({"niveau", "dates", "nationalite", "fin_etudes"})
 NON_PRECISE = "non précisé"
 MIN_MOTS_CITATION = 3
 
@@ -99,6 +104,28 @@ def citation_presente(citation: str, texte: str) -> bool:
     """La citation figure-t-elle dans le texte (casse, espaces et guillemets ignorés) ?"""
     c = _plain(citation)
     return len(c.split()) >= MIN_MOTS_CITATION and c in _plain(texte)
+
+
+# Part des mots communs à partir de laquelle une phrase est la nouvelle version d'une autre.
+PROCHE = 0.7
+_AUTRE_ANNEE = re.compile(r"(?:\s*(?:or|ou|and|et|to|à|/|,|-|–)\s*)20\d\d")
+
+
+def citation_modifiee(citation: str, texte: str) -> bool:
+    """L'entreprise a-t-elle réécrit la phrase qui a motivé un refus ? Vrai si une phrase proche,
+    mais différente, la remplace (« graduating in 2027 » devenu « graduating in 2027 or 2028 »).
+    Une phrase introuvable ne prouve rien : certaines pages ne donnent qu'un texte partiel."""
+    c, t = _plain(citation).rstrip(".… "), _plain(texte)
+    fins = [m.end() for m in re.finditer(re.escape(c), t)]
+    if fins:
+        return bool(re.search(r"20\d\d$", c)) and all(_AUTRE_ANNEE.match(t, f) for f in fins)
+    mots, page = c.split(), re.findall(r"\S+", t)
+    if len(mots) < MIN_MOTS_CITATION:
+        return False
+    return any(
+        (Counter(mots) & Counter(page[k : k + len(mots)])).total() >= PROCHE * len(mots)
+        for k in range(max(1, len(page) - len(mots) + 1))
+    )
 
 
 # -- entreprises (Écosystème, Pont hors US) ----------------------------------------------------
@@ -180,6 +207,18 @@ class Notation:
 
     def est_ecartee(self, company: str, job_id: str) -> bool:
         return (company, job_id) in self._ecartees
+
+    def masquee_par_tri(self, company: str, job_id: str) -> bool:
+        """Écartée par le seul modèle de tri, sans lecture avec la grille ?"""
+        return (self.note_ecartee(company, job_id) or {}).get("motif") == MOTIF_TRI
+
+    def citation_a_revoir(self, company: str, job_id: str) -> str | None:
+        """Phrase de l'annonce qui a fait écarter l'offre, si l'entreprise peut la changer
+        (niveau, dates, nationalité, fin d'études). None quand il n'y a rien à relire."""
+        entry = self.note_ecartee(company, job_id) or {}
+        if entry.get("motif") not in MOTIFS_A_REVOIR:
+            return None
+        return str(entry.get("preuve_motif") or "").strip().strip("«»").strip() or None
 
     def entree(self, company: str, job_id: str) -> dict[str, Any] | None:
         entry = (self.data["offres"].get(company) or {}).get(job_id)

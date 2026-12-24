@@ -22,7 +22,10 @@ from internbot.http import DEFAULT_USER_AGENT
 log = logging.getLogger(__name__)
 
 
-Region = Literal["us", "canada", "uk", "europe", "asia", "australia", "israel", "japan", "uae"]
+Region = Literal[
+    "us", "canada", "uk", "london", "newcastle", "europe", "ile_de_france", "asia", "australia",
+    "israel", "japan", "uae",
+]  # fmt: skip
 DEFAULT_REGIONS: tuple[Region, ...] = ("us", "canada", "uk", "europe", "asia", "australia")
 
 # Clés de l'ancien filtre, remplacées par les listes du filtre v3 (filters_v3.py). Encore

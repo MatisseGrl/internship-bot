@@ -8,7 +8,9 @@ notifier:
 
 filters:
   # Filtre v3 : notify (alerte), review (résumé), drop (ignorée).
-  regions: [us, canada, uk, europe, asia, australia]
+  # Zones voulues (23 déc. 2026) : États-Unis, Paris et sa région, Londres ; Newcastle ajouté le 24. Autres :
+  # canada, uk, europe, asia, australia.
+  regions: [us, ile_de_france, london, newcastle]
   include_data: true
   include_fde: true
   include_quant_research: false
@@ -1273,3 +1275,1242 @@ companies:
     careers_url: https://www.suez.com/fr/carrieres/etudiants-et-jeunes-diplomes
     reason: Le sitemap institutionnel ne liste pas les offres. Pas de flux vérifié.
     alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+
+  # ==== Employeurs parisiens, deuxième lot (23 décembre 2026) ===================================
+  #   SBF 120, French Tech et start-ups IA dont le portail se lit par une API ou un flux public.
+  #   SuccessFactors : seules les offres d'Île-de-France et de Londres sont retenues (ville dans l'URL).
+  # ---- Grands groupes, conseil et finance
+  - name: Coface
+    provider: smartrecruiters
+    company_id: Coface
+    query: stage
+  - name: Accor
+    provider: smartrecruiters
+    company_id: AccorCorpo
+    query: stage
+  - name: VusionGroup
+    provider: smartrecruiters
+    company_id: VusionGroupSA
+    query: stage
+  - name: Ipsos
+    provider: oracle_hcm
+    host: ecqf.fa.em2.oraclecloud.com
+    site: IpsosCareers
+    keyword: stage
+    max_pages: 5
+  - name: Legrand
+    provider: oracle_hcm
+    host: iadugs.fa.ocs.oraclecloud.com
+    site: CX_1001
+    keyword: stage
+    max_pages: 5
+  - name: SCOR
+    provider: oracle_hcm
+    host: fa-errt-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX_2001
+    keyword: stage
+    max_pages: 5
+  - name: Lazard
+    provider: oracle_hcm
+    host: icbpjb.fa.ocs.oraclecloud.com
+    site: LazardStudentCareers
+    keyword: stage
+    max_pages: 5
+  - name: FDJ United
+    provider: sitemap
+    url: https://careers.fdjunited.com/sitemap.xml
+  - name: TF1
+    provider: sitemap
+    url: https://carrieres.groupe-tf1.fr/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Bezons|Boulogne-Billancourt|Levallois-Perret|Issy-les-Moulineaux|Neuilly-sur-Seine|Saint-Denis|Montrouge|Clichy|Suresnes|Massy|London)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Worldline
+    provider: sitemap
+    url: https://jobs.worldline.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Bezons|Boulogne-Billancourt|Levallois-Perret|Issy-les-Moulineaux|Neuilly-sur-Seine|Saint-Denis|Montrouge|Clichy|Suresnes|Massy|London)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Atos
+    provider: sitemap
+    url: https://jobs.atos.net/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Bezons|Boulogne-Billancourt|Levallois-Perret|Issy-les-Moulineaux|Neuilly-sur-Seine|Saint-Denis|Montrouge|Clichy|Suresnes|Massy|London)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Bureau Veritas
+    provider: sitemap
+    url: https://careers.bureauveritas.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Bezons|Boulogne-Billancourt|Levallois-Perret|Issy-les-Moulineaux|Neuilly-sur-Seine|Saint-Denis|Montrouge|Clichy|Suresnes|Massy|London)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Danone
+    provider: sitemap
+    url: https://careers.danone.com/sitemap.xml
+    job_pattern: /en-global/(?P<slug>[^/]+)-(?P<id>\d+)-fr-fr\.html$
+  - name: Rexel
+    provider: sitemap
+    url: https://careers.rexel.com/en/vacanciessitemap.xml
+    job_pattern: /job/(?P<slug>[^/]+)-in-(?P<location>paris[^/]*)-jid-(?P<id>\d+)$
+  - name: BCG
+    provider: eightfold
+    host: bcg.eightfold.ai
+    domain: bcg.com
+  - name: Talan
+    provider: smartrecruiters
+    company_id: Talan
+    query: stage
+  - name: Alten
+    provider: smartrecruiters
+    company_id: ALTEN
+    query: stage
+  - name: Believe
+    provider: smartrecruiters
+    company_id: Believe
+    query: stage
+  - name: JPMorgan Chase
+    provider: oracle_hcm
+    host: jpmc.fa.oraclecloud.com
+    site: CX_1001
+    keyword: summer 2027
+    max_pages: 5
+  - name: JobTeaser
+    provider: smartrecruiters
+    company_id: JobTeaser
+    query: stage
+  - name: OCTO Technology
+    provider: smartrecruiters
+    company_id: OCTOTechnology
+    query: stage
+  - name: NEXTON
+    provider: smartrecruiters
+    company_id: NEXTON
+    query: stage
+  - name: Free (Iliad)
+    provider: smartrecruiters
+    company_id: Iliad-Free
+    query: stage
+  - name: Advens
+    provider: smartrecruiters
+    company_id: advens
+    query: stage
+  - name: Dailymotion
+    provider: smartrecruiters
+    company_id: dailymotion
+    query: stage
+  - name: EcoVadis
+    provider: smartrecruiters
+    company_id: ecovadis
+    query: stage
+  - name: GTT
+    provider: smartrecruiters
+    company_id: gtt
+    query: stage
+  - name: Roland Berger
+    provider: smartrecruiters
+    company_id: rolandberger
+    query: stage
+  - name: Shippeo
+    provider: smartrecruiters
+    company_id: shippeo
+    query: stage
+  # ---- Start-ups : Ashby, Greenhouse, Lever
+  - name: Sifflet
+    provider: ashby
+    board: sifflet
+  - name: Pelico
+    provider: ashby
+    board: pelico
+  - name: Winamax
+    provider: lever
+    company: winamax
+  - name: Scality
+    provider: lever
+    company: scality
+  - name: Vestiaire Collective
+    provider: lever
+    company: vestiairecollective
+  - name: Harmattan AI
+    provider: ashby
+    board: harmattan-ai
+  - name: Alta Ares
+    provider: ashby
+    board: alta-ares
+  - name: Zefir
+    provider: ashby
+    board: zefir
+  - name: Ekimetrics
+    provider: lever
+    company: ekimetrics
+  - name: Outsight
+    provider: lever
+    company: outsight
+  - name: Safran.AI
+    provider: lever
+    company: safran-ai
+  - name: Bigblue
+    provider: lever
+    company: bigblue
+  - name: DiliTrust
+    provider: lever
+    company: dilitrust
+  - name: Mirakl Labs
+    provider: greenhouse
+    board: mirakllabs
+  - name: CAPFI
+    provider: greenhouse
+    board: capfigroupe
+  - name: Parallel
+    provider: ashby
+    board: beparallel
+  - name: Remanence
+    provider: ashby
+    board: remanence
+  - name: Lemrock
+    provider: ashby
+    board: lemrock
+  - name: AMI
+    provider: ashby
+    board: ami
+  - name: Hexa
+    provider: ashby
+    board: hexa
+  - name: Linkup
+    provider: ashby
+    board: linkup
+  - name: Akur8
+    provider: ashby
+    board: akur8
+  - name: Joko
+    provider: ashby
+    board: joko
+  - name: Comand AI
+    provider: ashby
+    board: comand-ai
+  - name: Ankorstore
+    provider: ashby
+    board: ankorstore
+  - name: Cheerz
+    provider: lever
+    company: cheerz
+  - name: Didomi
+    provider: lever
+    company: didomi
+  - name: Doctrine
+    provider: lever
+    company: doctrine
+  - name: Dotfile
+    provider: ashby
+    board: dotfile
+  - name: Equativ
+    provider: lever
+    company: equativ
+  - name: Escape
+    provider: ashby
+    board: escape
+  - name: Filigran
+    provider: ashby
+    board: filigran
+  - name: Finary
+    provider: ashby
+    board: finary
+  - name: Gorgias
+    provider: ashby
+    board: gorgias
+  - name: Heetch
+    provider: lever
+    company: heetch
+  - name: Helsing
+    provider: greenhouse
+    board: helsing
+  - name: Kaiko
+    provider: lever
+    company: kaiko
+    region: eu
+  - name: Lifen
+    provider: ashby
+    board: lifen
+  - name: Loft Orbital
+    provider: lever
+    company: loftorbital
+  - name: Morpho
+    provider: ashby
+    board: morpho
+  - name: Pivot
+    provider: ashby
+    board: pivot
+  - name: Platform.sh
+    provider: greenhouse
+    board: platformsh
+  - name: Quantic Dream
+    provider: lever
+    company: quanticdream
+    region: eu
+  - name: Raidium
+    provider: lever
+    company: raidium
+  - name: SeLoger
+    provider: ashby
+    board: seloger
+  - name: Seyna
+    provider: ashby
+    board: seyna
+  - name: The Exploration Company
+    provider: ashby
+    board: the-exploration-company
+  - name: Too Good To Go
+    provider: ashby
+    board: toogoodtogo
+  - name: Trainline
+    provider: ashby
+    board: trainline
+  - name: Upflow
+    provider: ashby
+    board: upflow
+  - name: White Circle
+    provider: ashby
+    board: whitecircle
+  # ---- Start-ups : flux RSS Teamtailor (et Air France)
+  - name: Air France
+    provider: rss
+    url: https://recrutement.airfrance.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=3442
+    talentsoft: true
+  - name: Wiremind
+    provider: rss
+    url: https://wiremind-1714146283.teamtailor.com/jobs.rss
+  - name: Epsor
+    provider: rss
+    url: https://epsor.teamtailor.com/jobs.rss
+  - name: Fuga Family
+    provider: rss
+    url: https://fugafamily.teamtailor.com/jobs.rss
+  - name: Brut
+    provider: rss
+    url: https://brutfrance.teamtailor.com/jobs.rss
+  - name: The One Studio
+    provider: rss
+    url: https://theonestudio-1703006998.teamtailor.com/jobs.rss
+  - name: Implicity
+    provider: rss
+    url: https://implicity.teamtailor.com/jobs.rss
+  - name: Mendo
+    provider: rss
+    url: https://mendoai-1730204279.teamtailor.com/jobs.rss
+  - name: Locala
+    provider: rss
+    url: https://asklocala-1671530238.teamtailor.com/jobs.rss
+  - name: Silae
+    provider: rss
+    url: https://silae-career.teamtailor.com/jobs.rss
+  - name: CybelAngel
+    provider: rss
+    url: https://cybelangel.teamtailor.com/jobs.rss
+  - name: Brainsonic
+    provider: rss
+    url: https://brainsonic.teamtailor.com/jobs.rss
+  - name: Indefi
+    provider: rss
+    url: https://indefi.teamtailor.com/jobs.rss
+  - name: Akeneo
+    provider: rss
+    url: https://akeneo.teamtailor.com/jobs.rss
+  - name: Almond
+    provider: rss
+    url: https://almond.teamtailor.com/jobs.rss
+  - name: Aqemia
+    provider: rss
+    url: https://aqemia.teamtailor.com/jobs.rss
+  - name: Batch
+    provider: rss
+    url: https://batch.teamtailor.com/jobs.rss
+  - name: Botify
+    provider: rss
+    url: https://botify.teamtailor.com/jobs.rss
+  - name: Converteo
+    provider: rss
+    url: https://converteo.teamtailor.com/jobs.rss
+  - name: DBV Technologies
+    provider: rss
+    url: https://dbvtechnologies.teamtailor.com/jobs.rss
+  - name: Deepki
+    provider: rss
+    url: https://deepki.teamtailor.com/jobs.rss
+  - name: Exotrail
+    provider: rss
+    url: https://exotrail.teamtailor.com/jobs.rss
+  - name: Foodles
+    provider: rss
+    url: https://foodles.teamtailor.com/jobs.rss
+  - name: Gameloft
+    provider: rss
+    url: https://gameloft.teamtailor.com/jobs.rss
+  - name: GitGuardian
+    provider: rss
+    url: https://gitguardian.teamtailor.com/jobs.rss
+  - name: HarfangLab
+    provider: rss
+    url: https://harfanglab.teamtailor.com/jobs.rss
+  - name: HomeExchange
+    provider: rss
+    url: https://homeexchange.teamtailor.com/jobs.rss
+  - name: Hublo
+    provider: rss
+    url: https://hublo.teamtailor.com/jobs.rss
+  - name: Innovorder
+    provider: rss
+    url: https://innovorder.teamtailor.com/jobs.rss
+  - name: Kameleoon
+    provider: rss
+    url: https://kameleoon.teamtailor.com/jobs.rss
+  - name: Kepler Cheuvreux
+    provider: rss
+    url: https://keplercheuvreux.teamtailor.com/jobs.rss
+  - name: LegalPlace
+    provider: rss
+    url: https://legalplace.teamtailor.com/jobs.rss
+  - name: Leocare
+    provider: rss
+    url: https://leocare.teamtailor.com/jobs.rss
+  - name: Libon
+    provider: rss
+    url: https://libon.teamtailor.com/jobs.rss
+  - name: Mangopay
+    provider: rss
+    url: https://mangopay.teamtailor.com/jobs.rss
+  - name: MWM
+    provider: rss
+    url: https://mwm.teamtailor.com/jobs.rss
+  - name: MyUnisoft
+    provider: rss
+    url: https://myunisoft.teamtailor.com/jobs.rss
+  - name: Ornikar
+    provider: rss
+    url: https://ornikar.teamtailor.com/jobs.rss
+  - name: Pasqal
+    provider: rss
+    url: https://pasqal.teamtailor.com/jobs.rss
+  - name: Payplug
+    provider: rss
+    url: https://payplug.teamtailor.com/jobs.rss
+  - name: PMU
+    provider: rss
+    url: https://pmu.teamtailor.com/jobs.rss
+  - name: Prophesee
+    provider: rss
+    url: https://prophesee.teamtailor.com/jobs.rss
+  - name: Skello
+    provider: rss
+    url: https://skello.teamtailor.com/jobs.rss
+  - name: Stormshield
+    provider: rss
+    url: https://stormshield.teamtailor.com/jobs.rss
+  - name: Stoïk
+    provider: rss
+    url: https://stoik.teamtailor.com/jobs.rss
+  - name: Sunday
+    provider: rss
+    url: https://sunday.teamtailor.com/jobs.rss
+  - name: Sweep
+    provider: rss
+    url: https://sweep.teamtailor.com/jobs.rss
+  - name: Tissium
+    provider: rss
+    url: https://tissium.teamtailor.com/jobs.rss
+  - name: Tomorro
+    provider: rss
+    url: https://tomorro.teamtailor.com/jobs.rss
+  - name: Waat
+    provider: rss
+    url: https://waat.teamtailor.com/jobs.rss
+  - name: Wallix
+    provider: rss
+    url: https://wallix.teamtailor.com/jobs.rss
+  - name: Yousign
+    provider: rss
+    url: https://yousign.teamtailor.com/jobs.rss
+  # ---- Start-ups : Recruitee (API JSON publique)
+  - name: AVISIA
+    provider: custom_json
+    url: https://avisia.recruitee.com/api/offers/
+    items_path: offers
+    fields: &recruitee
+      id: id
+      title: title
+      url: careers_url
+      location: [city, country]
+      date: published_at
+  - name: MPG Partners
+    provider: custom_json
+    url: https://mpgpartners1.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Advanced Schema
+    provider: custom_json
+    url: https://advanced.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Aneo
+    provider: custom_json
+    url: https://aneo.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Emerton
+    provider: custom_json
+    url: https://emerton.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Focus Entertainment
+    provider: custom_json
+    url: https://focusentertainment.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: iBanFirst
+    provider: custom_json
+    url: https://ibanfirst.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Matera
+    provider: custom_json
+    url: https://matera.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  - name: Median Technologies
+    provider: custom_json
+    url: https://mediantechnologies.recruitee.com/api/offers/
+    items_path: offers
+    fields: *recruitee
+  # ---- Start-ups : portails Welcomekit
+  - name: Allphins
+    provider: liste_html
+    url: https://allphins.welcomekit.co/
+    motif: &welcomekit |-
+      <a\b[^>]*\bhref="(?P<url>/jobs/(?P<id>[^"?]+))"[^>]*>
+      (?:(?!</a>).)*?<h[234]\b[^>]*>(?P<title>[^<]+)</h[234]>
+      (?:(?!</a>).)*?contract-type"[^>]*>\s*(?:<[^>]+>\s*)*(?P<contrat>[^<]+?)\s*</li>
+      (?:(?!</a>).)*?job(?:s-list-item)?-?office"[^>]*>\s*(?:<[^>]+>\s*)*(?P<location>[^<]+?)\s*</li>
+  - name: Galadrim
+    provider: liste_html
+    url: https://galadrim.welcomekit.co/
+    motif: *welcomekit
+  - name: Cartelis
+    provider: liste_html
+    url: https://cartelis.welcomekit.co/
+    motif: *welcomekit
+  - name: Livetrend
+    provider: liste_html
+    url: https://livetrend.welcomekit.co/
+    motif: *welcomekit
+  - name: Line Technologies
+    provider: liste_html
+    url: https://line-technologies.welcomekit.co/
+    motif: *welcomekit
+  - name: datacraft
+    provider: liste_html
+    url: https://datacraft.welcomekit.co/
+    motif: *welcomekit
+  - name: 360Learning
+    provider: liste_html
+    url: https://360learning.welcomekit.co/
+    motif: *welcomekit
+  - name: 52 Entertainment
+    provider: liste_html
+    url: https://52-entertainment.welcomekit.co/
+    motif: *welcomekit
+  - name: Alice & Bob
+    provider: liste_html
+    url: https://alice-bob.welcomekit.co/
+    motif: *welcomekit
+  - name: Alma
+    provider: liste_html
+    url: https://alma.welcomekit.co/
+    motif: *welcomekit
+  - name: Animaj
+    provider: liste_html
+    url: https://animaj.welcomekit.co/
+    motif: *welcomekit
+  - name: Beamy
+    provider: liste_html
+    url: https://beamy.welcomekit.co/
+    motif: *welcomekit
+  - name: Fortuneo
+    provider: liste_html
+    url: https://fortuneo.welcomekit.co/
+    motif: *welcomekit
+  - name: Greenly
+    provider: liste_html
+    url: https://greenly.welcomekit.co/
+    motif: *welcomekit
+  - name: Jakala
+    provider: liste_html
+    url: https://jakala.welcomekit.co/
+    motif: *welcomekit
+  - name: Karmen
+    provider: liste_html
+    url: https://karmen.welcomekit.co/
+    motif: *welcomekit
+  - name: LeHibou
+    provider: liste_html
+    url: https://lehibou.welcomekit.co/
+    motif: *welcomekit
+  - name: Naboo
+    provider: liste_html
+    url: https://naboo.welcomekit.co/
+    motif: *welcomekit
+  - name: NumSpot
+    provider: liste_html
+    url: https://numspot.welcomekit.co/
+    motif: *welcomekit
+  - name: NW
+    provider: liste_html
+    url: https://nw.welcomekit.co/
+    motif: *welcomekit
+  - name: Ogury
+    provider: liste_html
+    url: https://ogury.welcomekit.co/
+    motif: *welcomekit
+  - name: Oodrive
+    provider: liste_html
+    url: https://oodrive.welcomekit.co/
+    motif: *welcomekit
+  - name: Papernest
+    provider: liste_html
+    url: https://papernest.welcomekit.co/
+    motif: *welcomekit
+  - name: Patrowl
+    provider: liste_html
+    url: https://patrowl.welcomekit.co/
+    motif: *welcomekit
+  - name: Paymium
+    provider: liste_html
+    url: https://paymium.welcomekit.co/
+    motif: *welcomekit
+  - name: Swan
+    provider: liste_html
+    url: https://swan.welcomekit.co/
+    motif: *welcomekit
+  - name: Yubo
+    provider: liste_html
+    url: https://yubo.welcomekit.co/
+    motif: *welcomekit
+
+  # ==== SBF 120, complément (23 décembre 2026) ====
+  # Sources publiques appelées par les sites carrières eux-mêmes.
+  - name: LVMH
+    provider: custom_json
+    url: https://www.lvmh.com/api/search
+    method: POST
+    body:
+      queries:
+      - indexName: PRD-en-us-timestamp-desc
+        params:
+          query: ''
+          filters: contract:"Internship"
+          hitsPerPage: '{limit}'
+          page: '{page0}'
+    items_path: results.0.hits
+    total_path: results.0.nbHits
+    page_size: 100
+    max_pages: 10
+    fields:
+      id: objectID
+      title: name
+      url: link
+      location:
+      - city
+      - regionState
+      - country
+      date: publicationTimestamp
+  - name: Hermès
+    provider: oracle_hcm
+    host: fa-eoic-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX
+    keyword: stage
+    max_pages: 6
+  - name: Aperam
+    provider: oracle_hcm
+    host: hdhy.fa.em3.oraclecloud.com
+    site: AperamCareerSite
+    keyword: stage
+    max_pages: 6
+  - name: ArcelorMittal
+    provider: oracle_hcm
+    host: emfg.fa.em4.oraclecloud.com
+    site: CX_1001
+    keyword: stage
+    max_pages: 6
+  - name: Klépierre
+    provider: oracle_hcm
+    host: fa-ewfm-saasfaprod1.fa.ocs.oraclecloud.com
+    site: klepierre
+    keyword: stage
+    max_pages: 6
+  - name: Technip Energies
+    provider: oracle_hcm
+    host: hcxg.fa.em2.oraclecloud.com
+    site: CX_1
+    keyword: stage
+    max_pages: 6
+  - name: Antin Infrastructure Partners
+    provider: rss
+    url: https://antininfrastructurepartners-1655458195.teamtailor.com/jobs.rss
+  - name: Icade
+    provider: rss
+    url: https://icade-career.talent-soft.com/handlers/offerRss.ashx?LCID=1036
+    talentsoft: true
+  - name: Hachette Livre
+    provider: rss
+    url: https://hachette-recrute.talent-soft.com/handlers/offerRss.ashx?LCID=1036
+    talentsoft: true
+  - name: Sodexo
+    provider: rss
+    url: https://sodexo-recrute.talent-soft.com/handlers/offerRss.ashx?LCID=1036
+    talentsoft: true
+  - name: Quadient
+    provider: smartrecruiters
+    company_id: Quadient1
+    query: stage
+  - name: Eurofins
+    provider: smartrecruiters
+    company_id: Eurofins
+    query: stage
+  - name: Vinci
+    provider: sitemap
+    url: https://jobs.vinci.com/sitemap.xml
+  - name: Arkema
+    provider: sitemap
+    url: https://jobs.arkema.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Beneteau
+    provider: sitemap
+    url: https://jobs.beneteau-group.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: BIC
+    provider: sitemap
+    url: https://careers.bic.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Eramet
+    provider: sitemap
+    url: https://jobs.eramet.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Nexans
+    provider: sitemap
+    url: https://career.nexans.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Rémy Cointreau
+    provider: sitemap
+    url: https://remy-cointreau.jobs.hr.cloud.sap/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: SES
+    provider: sitemap
+    url: https://careers.ses.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Verallia
+    provider: sitemap
+    url: https://jobs.verallia.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Eutelsat
+    provider: sitemap
+    url: https://careers.eutelsat.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: Lectra
+    provider: sitemap
+    url: https://careers.lectra.com/sitemap.xml
+    job_pattern: /job/(?P<location>Paris|PARIS|Courbevoie|Puteaux|La-D[^/-]*fense|Nanterre|Boulogne-Billancourt|Levallois-Perret|Issy[^/]*?Moulineaux|Neuilly-sur-Seine|Saint-Denis|Saint-Ouen(?:-sur-Seine)?|Montrouge|Clichy|Suresnes|Massy|Colombes|Charenton-le-Pont|Rueil-Malmaison|Gennevilliers|Trappes|Bagneux|London|[^/-]+)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$
+  - name: EssilorLuxottica
+    provider: liste_html
+    url: https://careers.essilorluxottica.com/search/?q=stage&locationsearch=France
+    motif: |-
+      <a\s+href="(?P<url>/job/[^"]+?/(?P<id>\d+)/)"\s+class="jobTitle-link">(?P<title>[^<]+)</a>
+      (?:(?!</tr>).)*?<span\s+class="jobLocation">(?P<location>[^<]+)</span>
+    motif_suivant: <a\b[^>]*\bhref="([^"]*)"[^>]*\btitle="Page \d+"
+    marqueur_vide: There are currently no open positions matching this category
+  - name: Covivio
+    provider: liste_html
+    url: https://careers.flatchr.io/fr/company/covivio/
+    motif: |-
+      <h2\s+class="title-offers"><a\s+href="(?P<url>/fr/company/covivio/vacancy/(?P<id>[a-z0-9]+)-[^"]+)">(?P<title>[^<]+)</a></h2>
+      (?:(?!<h2).)*?<span\s+class="locality">(?P<location>[^<]+)</span>
+  - name: M6
+    provider: sitemap
+    url: https://www.groupem6.fr/job_offer-sitemap.xml
+    job_pattern: /offres/(?P<id>(?P<slug>[^/]+))/$
+  - name: Elis
+    provider: sitemap
+    url: https://fr.elis.com/fr/sitemap.xml
+    job_pattern: /carriere/offres/(?P<id>(?P<slug>[^/]+))$
+  - name: Trigano
+    provider: sitemap
+    url: https://careers.trigano.com/job_offer-sitemap1.xml
+    job_pattern: /nos-offres-demploi/[^/]+/offre/(?P<id>(?P<slug>[^/]+))$
+  - name: Teleperformance
+    provider: sitemap
+    url: https://jobs-tp.career.softgarden.de/sitemap.xml
+    job_pattern: /jobs/(?P<id>\d+)/(?P<slug>[^/]+)/$
+  - name: Exosens
+    provider: sitemap
+    url: https://www.exosens.com/sitemap.xml
+    job_pattern: /careers/job-offers/(?P<id>(?P<slug>[^/]+))$
+  - name: Planisware
+    provider: sitemap
+    url: https://careers.planisware.com/sitemap.xml
+    job_pattern: /fr/(?P<id>(?P<slug>[^/]*(?:stage|stagiaire|intern)[^/]*))$
+  - name: Neoen
+    provider: sitemap
+    url: https://careers.neoen.com/fr/sitemap.xml
+    job_pattern: /fr/annonce/(?P<id>\d+)-(?P<slug>.+)-\d{5}-(?P<location>[^/]+)$
+  - name: Getlink
+    provider: custom_json
+    url: https://jobs.getlinkgroup.com/api/offers/
+    items_path: offers
+    fields:
+      id: id
+      title: title
+      url: careers_url
+      location:
+      - city
+      - country
+      date: published_at
+  - name: Bouygues Telecom
+    provider: liste_html
+    url: https://www.corporate.bouyguestelecom.fr/travailler-ensemble/nos-offres/
+    motif: |-
+      <h3\s+class="h3">\s*(?P<title>[^<]+)</h3>
+      (?:(?!<h3).)*?icons\.svg\#contract"></use></svg>\s*(?P<contrat>[^<]+)</div>
+      (?:(?!<h3).)*?icons\.svg\#(?:location|pin|map|place)[^"]*"></use></svg>\s*(?P<location>[^<]+)</div>
+      (?:(?!<h3).)*?href="(?P<url>https://www\.corporate\.bouyguestelecom\.fr/travailler-ensemble/nos-offres/(?P<id>[^"/]+)/?)"
+
+  # SBF 120 suivi à la main : raison du blocage et lien direct (détail dans docs/SITES_BLOQUES.md).
+  - name: Saint-Gobain
+    provider: manual
+    careers_url: https://joinus.saint-gobain.com/fr
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Bouygues
+    provider: manual
+    careers_url: https://www.bouygues.com/talents/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Bolloré
+    provider: manual
+    careers_url: https://www.bollore.com/carrieres/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Imerys
+    provider: manual
+    careers_url: https://www.imerys.com/careers
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Mersen
+    provider: manual
+    careers_url: https://www.mersen.com/en/careers
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Nexity
+    provider: manual
+    careers_url: https://www.nexity.group/carrieres
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: bioMérieux
+    provider: manual
+    careers_url: https://careers.biomerieux.com/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Voltalia
+    provider: manual
+    careers_url: https://www.voltalia.com/careers
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Carmila
+    provider: manual
+    careers_url: https://www.carmila.com/carrieres/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Esso
+    provider: manual
+    careers_url: https://corporate.exxonmobil.com/locations/france
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Canal+
+    provider: manual
+    careers_url: https://jobs.canalplus.com/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: Publicis
+    provider: manual
+    careers_url: https://www.publicisgroupe.com/fr/le-groupe/carrieres/offres-d-emploi
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: Eurazeo
+    provider: manual
+    careers_url: https://eurazeo.csod.com/ux/ats/careersite/1/home?c=eurazeo
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: SEB
+    provider: manual
+    careers_url: https://www.groupeseb-careers.com/en/Opportunities/Our-jobs
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: OPmobility
+    provider: manual
+    careers_url: https://www.opmobility.com/fr/rejoignez-nous/offres-demploi
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: ID Logistics
+    provider: manual
+    careers_url: https://id-logistics.taleez.com/
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: Michelin
+    provider: manual
+    careers_url: https://recrutement.michelin.fr/
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: JCDecaux
+    provider: manual
+    careers_url: https://www.jcdecaux.com/fr/talents/carrieres
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: Emeis
+    provider: manual
+    careers_url: https://www.emeis.com/fr/carrieres/rejoindre-emeis
+    reason: La liste des offres est chargée en JavaScript, pas de flux vérifié
+    alert: Regarder la page une fois par semaine
+  - name: Solvay
+    provider: manual
+    careers_url: https://www.solvay.com/en/career/job-opportunities
+    reason: Le sitemap donne le numéro des offres, sans leur titre
+    alert: Regarder la page une fois par semaine
+  - name: Spie
+    provider: manual
+    careers_url: https://www.spie-job.com/search
+    reason: Le sitemap donne le numéro des offres, sans leur titre
+    alert: Regarder la page une fois par semaine
+  - name: Elior
+    provider: manual
+    careers_url: https://www.eliorgroup.com/career/job-offers
+    reason: Liste paginée surtout composée d'offres de restauration, pas de filtre stage
+    alert: Regarder la page une fois par semaine
+  - name: Rubis
+    provider: manual
+    careers_url: https://www.rubis.fr/fr/carrieres
+    reason: Le site limite les robots (HTTP 429)
+    alert: Regarder la page une fois par semaine
+  - name: Valneva
+    provider: manual
+    careers_url: https://apply.workable.com/valneva/
+    reason: Workable limite les robots (HTTP 429)
+    alert: Regarder la page une fois par semaine
+  - name: Soitec
+    provider: manual
+    careers_url: https://careers-soitec.icims.com/jobs/search
+    reason: Portail iCIMS injoignable par le client du bot
+    alert: Regarder la page une fois par semaine
+  - name: Vivendi
+    provider: manual
+    careers_url: https://www.vivendi.com/
+    reason: Certificat du site refusé par le client du bot
+    alert: Regarder la page une fois par semaine
+  - name: Vallourec
+    provider: manual
+    careers_url: https://www.vallourec.com/fr/talent-room/rejoignez-nous/
+    reason: robots.txt du portail SuccessFactors interdit la lecture
+    alert: Regarder la page une fois par semaine
+  - name: Crédit Agricole SA
+    provider: manual
+    careers_url: https://groupecreditagricole.jobs/fr/nos-offres/
+    reason: Portail en maintenance le 23 décembre 2026 ; Crédit Agricole CIB est lue à part
+    alert: Regarder la page une fois par semaine
+  - name: Abivax
+    provider: manual
+    careers_url: https://www.abivax.com/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Argan
+    provider: manual
+    careers_url: https://www.argan.fr/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Ayvens
+    provider: manual
+    careers_url: https://www.ayvens.com/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Derichebourg
+    provider: manual
+    careers_url: https://www.derichebourg.com/fr/carrieres
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Interparfums
+    provider: manual
+    careers_url: https://www.interparfums-finance.fr/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Maurel & Prom
+    provider: manual
+    careers_url: https://www.maureletprom.fr/fr/talents/offers
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: MedinCell
+    provider: manual
+    careers_url: https://www.medincell.com/fr/nous-rejoindre/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Mercialys
+    provider: manual
+    careers_url: https://www.mercialys.fr/carriere
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Robertet
+    provider: manual
+    careers_url: https://www.robertet.com/carrieres/nos-offres-demplois/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Vicat
+    provider: manual
+    careers_url: https://www.vicat.fr/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Wendel
+    provider: manual
+    careers_url: https://www.wendelgroup.com/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Louis Hachette
+    provider: manual
+    careers_url: https://www.louishachettegroup.com/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: Nanobiotix
+    provider: manual
+    careers_url: https://nanobiotix.com/fr/careers/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+  - name: 74Software
+    provider: manual
+    careers_url: https://www.74software.com/
+    reason: Pas de liste d'offres lisible trouvée sur le site
+    alert: Regarder la page une fois par semaine
+
+  # Workday parisiens (23 décembre 2026). Workday répond souvent HTTP 429 aux machines GitHub :
+  # les lire depuis un PC avec `internbot run --provider workday`.
+  - name: PwC
+    provider: workday
+    tenant: pwc
+    wd: wd3
+    site: Global_Campus_Careers
+    search_texts:
+    - stage
+    - internship
+  - name: Chanel
+    provider: workday
+    tenant: cc
+    wd: wd3
+    site: ChanelCareers
+    search_texts:
+    - stage
+    - internship
+  - name: Deloitte
+    provider: workday
+    tenant: fina
+    wd: wd103
+    site: DeloitteRecrute
+    search_texts:
+    - stage
+    - internship
+  - name: Rothschild & Co
+    provider: workday
+    tenant: rothschildandco
+    wd: wd3
+    site: RothschildAndCo_Lateral
+    search_texts:
+    - stage
+    - internship
+  - name: Air Liquide
+    provider: workday
+    tenant: airliquidehr
+    wd: wd3
+    site: AirLiquideExternalCareer
+    search_texts:
+    - stage
+    - internship
+  - name: Eiffage
+    provider: workday
+    tenant: eiffage
+    wd: wd3
+    site: Eiffage_Careers
+    search_texts:
+    - stage
+    - internship
+  - name: Onepoint
+    provider: workday
+    tenant: onepoint
+    wd: wd3
+    site: OnepointFR
+    search_texts:
+    - stage
+    - internship
+  - name: Ipsen
+    provider: workday
+    tenant: ipsen
+    wd: wd103
+    site: Ipsen_Careers
+    search_texts:
+    - stage
+    - internship
+  - name: Banque de France
+    provider: workday
+    tenant: bdf
+    wd: wd103
+    site: recrutement-banque-de-france
+    search_texts:
+    - stage
+    - internship
+  - name: Edenred
+    provider: workday
+    tenant: edenpeople
+    wd: wd3
+    site: Edenred_Careers
+    search_texts:
+    - stage
+    - intern
+  - name: Havas
+    provider: workday
+    tenant: havas
+    wd: wd3
+    site: GroupExternalCareerSite
+    search_texts:
+    - stage
+    - intern
+  - name: Gecina
+    provider: workday
+    tenant: gecina
+    wd: wd3
+    site: GecinaExterne
+    search_texts:
+    - stage
+    - intern
+  - name: Pluxee
+    provider: workday
+    tenant: pluxee
+    wd: wd3
+    site: Pluxee_Career_Site
+    search_texts:
+    - stage
+    - intern
+  - name: Unibail-Rodamco-Westfield
+    provider: workday
+    tenant: urw
+    wd: wd3
+    site: urw_career_site
+    search_texts:
+    - stage
+    - intern
+  - name: Virbac
+    provider: workday
+    tenant: virbac
+    wd: wd103
+    site: career
+    search_texts:
+    - stage
+    - intern
+  - name: Viridien
+    provider: workday
+    tenant: cgg
+    wd: wd103
+    site: viridiencareers
+    search_texts:
+    - stage
+    - intern
+  - name: Euroapi
+    provider: workday
+    tenant: euroapi
+    wd: wd502
+    site: EUROAPI_Careers
+    search_texts:
+    - stage
+    - intern
+  - name: Sartorius
+    provider: workday
+    tenant: sartorius
+    wd: wd3
+    site: sartoriuscareers
+    search_texts:
+    - stage
+    - intern
+  - name: Euronext
+    provider: workday
+    tenant: hrhub
+    wd: wd3
+    site: Euronext_Career_Page
+    search_texts:
+    - stage
+    - intern
+  - name: Kering
+    provider: manual
+    careers_url: https://www.kering.com/fr/talent/
+    reason: Le portail Workday public ne renvoie aucune offre
+    alert: Regarder la page une fois par semaine
+  # ---- Cabinets de conseil (24 déc. 2026) : pôles tech, data et IA
+  - name: Oliver Wyman        # portail commun Marsh McLennan
+    provider: workday
+    tenant: mmc
+    wd: wd1
+    site: MMC
+    search_texts:
+    - Oliver Wyman intern
+    - Oliver Wyman stage
+  - name: Kearney
+    provider: workday
+    tenant: kearney
+    wd: wd504
+    site: External
+    search_texts:
+    - intern
+  - name: Accenture
+    provider: workday
+    tenant: accenture
+    wd: wd103
+    site: AccentureCareers
+    search_texts:
+    - stage F/H Paris
+    - summer intern
+  - name: EY
+    provider: sitemap
+    url: https://careers.ey.com/sitemap.xml
+    # 10 000 offres dans le monde : seules Paris, Londres et Newcastle sont lues
+    job_pattern: "/ey/job/(?P<location>Paris(?:-La-D%C3%A9fense)?|Courbevoie|London|Newcastle)-(?P<slug>[^/]+)/(?P<id>[0-9]+)/?$"
+  - name: KPMG
+    provider: sitemap
+    url: https://emplois.kpmg.fr/sitemap.xml
+    job_pattern: "/emploi/(?P<location>[^/]+)/(?P<slug>[^/]+)/[0-9]+/(?P<id>[0-9]+)/?$"
+  - name: BearingPoint
+    provider: rss
+    url: https://carrieresfrance.bearingpoint.com/jobs.rss
+  - name: AlixPartners
+    provider: greenhouse
+    board: alixpartners
+  - name: Eleven Strategy
+    provider: liste_html
+    url: https://www.eleven.fr/careers
+    motif: '<a\s+href="(?P<url>/job-offer/(?P<id>[^"]+))"[^>]*>.*?<h3[^>]*>(?P<title>.*?)</h3>'
+  - name: McKinsey
+    provider: manual
+    careers_url: https://www.mckinsey.com/careers/search-jobs
+    reason: Le site ne répond pas aux robots (délai dépassé). Inclut QuantumBlack, la branche IA
+    alert: Chercher « QuantumBlack intern » et « Paris » sur la page une fois par semaine
+  - name: Bain & Company
+    provider: manual
+    careers_url: https://www.bain.com/careers/find-a-role/
+    reason: La source de la liste d'offres refuse les accès directs (HTTP 403)
+    alert: Filtrer sur Paris et Internship une fois par semaine
+  - name: Strategy&
+    provider: manual
+    careers_url: https://www.strategyand.pwc.com/fr/fr/carrieres.html
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par semaine
+  - name: L.E.K. Consulting
+    provider: manual
+    careers_url: https://www.lek.com/careers
+    reason: Le portail tal.net limite fortement les robots (robots.txt)
+    alert: Regarder les offres Europe une fois par semaine
+  - name: Simon-Kucher
+    provider: manual
+    careers_url: https://www.simon-kucher.com/en/careers
+    reason: Liste chargée en JavaScript par Cornerstone, sans source publique
+    alert: Regarder la page une fois par semaine
+  - name: Mars & Co
+    provider: manual
+    careers_url: https://www.marsandco.com/careers/
+    reason: Pas de liste d'offres, candidature par formulaire
+    alert: Candidature spontanée
