@@ -14,7 +14,7 @@ Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives
 | Mémoire du bot | branche `state` : `state.json` et `current.json`, écrits par le bot seul |
 | Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. Toutes en prod |
 | Relais Telegram | Cloudflare Worker `internbot-relay`, dernière version à redéployer (voir « À faire ») |
-| Supabase | bronze, silver, gold, suivi. 2 787 lignes notées ou écartées. `gold_a_postuler` : 301 offres, dont 59 en Île-de-France (24 décembre) |
+| Supabase | bronze, silver, gold, suivi. 3 439 lignes notées ou écartées. `gold_a_postuler` : 295 offres (24 décembre, après 9 candidatures passées dans le suivi) |
 | Notation des nouvelles offres | tâche planifiée Claude « stages-notation-nouvelles-offres », 9 h 45 et 20 h 45. Scripts dans `travail/routine/` (local). Demande l'appli ouverte et le PC allumé |
 | Règles de notation | `notation/GRILLE_V2.md`, appliquées par `travail/v3.py` (local) |
 | Écriture dans Supabase | règles pour les agents (Grok, Claude, Codex) dans `docs/REGLES_SUPABASE.md` |
@@ -30,16 +30,16 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 
 - [ ] Workday : vérifier pendant quelques jours que la tâche Windows « InternshipBot-Workday » (8 h et 19 h) tourne bien. Journal : `state/releve_workday.log`.
 - [ ] Notation automatique : vérifier le premier passage de la tâche Claude (24 décembre, 20 h 45).
-- [ ] Tri au titre avant notation : 623 offres sans rapport (droit, vente, chantier, mode…) écartées sans lecture, liste dans `travail/routine/ecartees_titre.json`. Garder ce tri ou tout lire : à trancher par Matisse.
+- [ ] Bot Danone : correction de l'adresse des offres dans `config.yaml` à mettre en prod (après accord de Matisse). Le site sert en alternance deux listes d'adresses, dont une périmée.
 - [ ] NXP : portail Workday en erreur (422, 429), même depuis le PC. À revoir ou à mettre en pause.
-- [ ] 29 annonces Danone et LVMH illisibles (page vide ou erreur).
+- [ ] Carrefour : site de recrutement en panne (« incident technique », pages en 410) ; 80 anciennes offres sans texte, à relire quand il remarche. Le serveur GitHub y est refusé (403).
 - [ ] Tri : « Stage 2 » dans un titre américain (« New Glenn Stage 2 ») passe à tort pour un stage français.
 - [ ] Fenêtre de début de stage : la grille dit février à juin 2027, des corrections du 22 décembre citent avril à juin. À trancher par Matisse.
 - [ ] Relire les annonces SWElist illisibles (`bronze_swelist_annonces`, `premier_filtre = a_revoir`, raison « annonce illisible, a relire »).
 - [ ] Redéployer le relais : `cd worker && npx wrangler@4 deploy` (Matisse). Sans cela, `/offres` ne masque pas les offres déjà postulées. (à vérifier)
 - [ ] Alimenter `silver_offres_filtre1` depuis `current.json` à chaque mise à jour. Aujourd'hui la synchro se relance à la main.
 - [ ] Brancher la notation v2 sur Telegram, après accord de Matisse.
-- [ ] Relire 109 annonces sans description (Carrefour 80, Forvia 14, Wavestone 5, Sia 4, CEA 3, Groupe ADP 2, Dassault Aviation 1) et 3 offres Seagate au texte tronqué.
+- [ ] 3 offres Seagate au texte tronqué à relire.
 - [ ] Synchro lancée depuis l'ancienne copie de Codex : récupérer la version de ce dépôt. (à vérifier)
 - [ ] Choisir la source de vérité des candidatures entre le registre local (SQLite) et Supabase.
 - [ ] Rattraper le suivi des candidatures de décembre dans Supabase : contrôle fait le 23 décembre, il manque des mails, des événements et quelques statuts. Attendre que Grok ait fini d'écrire.
@@ -76,6 +76,13 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - `state.json` est trop gros pour l'API `contents` en JSON : utiliser `Accept: application/vnd.github.raw`.
 
 ## Dernières sessions
+
+### 24 décembre 2026 : toutes les offres restantes notées
+
+- [x] Décision de Matisse : plus de tri au titre, tout est lu. 627 offres lues et notées (dont Danone et LVMH, devenues lisibles), plus 25 anciennes annonces sans texte (Forvia, Wavestone, Sia, CEA, Groupe ADP, Dassault Aviation).
+- [x] Entrées dans la liste : Forvia R&D (prototypes avec agents IA, Nanterre), Forvia informatique industrielle (Python), Dassault Aviation Cergy, Palantir FDSE Paris (déjà dans le suivi).
+- [x] La routine de notation lit tout elle aussi. Outil de lecture rapide : `travail/routine/court.py`.
+- [ ] Lemrock AI R&D (Paris, 5/4/3) reste hors liste à cause de la règle « pas de stage de césure » : à trancher.
 
 ### 24 décembre 2026 : notation des nouvelles offres et routine
 
