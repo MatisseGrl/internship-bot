@@ -14,7 +14,7 @@ Journal détaillé des sessions du 8 octobre au 22 décembre : `travail/archives
 | Mémoire du bot | branche `state` : `state.json` et `current.json`, écrits par le bot seul |
 | Entreprises | 547 dans `config.yaml`, dont 84 suivies à la main. Toutes en prod |
 | Relais Telegram | Cloudflare Worker `internbot-relay`, dernière version à redéployer (voir « À faire ») |
-| Supabase | bronze, silver, gold, suivi. 2 270 notes. `gold_a_postuler` : 300 offres, dont 66 en Île-de-France (24 décembre) |
+| Supabase | bronze, silver, gold, suivi. 2 787 lignes notées ou écartées. `gold_a_postuler` : 301 offres, dont 59 en Île-de-France (24 décembre) |
 | Règles de notation | `notation/GRILLE_V2.md`, appliquées par `travail/v3.py` (local) |
 | Écriture dans Supabase | règles pour les agents (Grok, Claude, Codex) dans `docs/REGLES_SUPABASE.md` |
 | `/offres` | utilise encore l'ancienne notation (`notation/notes.json`) et le tri automatique, pas la v2 |
@@ -70,6 +70,14 @@ Tâches reprises de l'ancien journal. Celles marquées (à vérifier) n'ont pas 
 - `state.json` est trop gros pour l'API `contents` en JSON : utiliser `Accept: application/vnd.github.raw`.
 
 ## Dernières sessions
+
+### 24 décembre 2026 : stages dans les start-ups françaises
+
+- [x] Environ 150 start-ups et scale-ups françaises relues en direct : 168 stages et alternances ouverts, la plupart des postes tech réservés à la dernière année.
+- [x] 3 offres absentes de Supabase notées et ajoutées : Alan (CTO Founder Associate), Planisware (analyse de conversations), Linkup (New York). Notes dans `travail/v2/notes102-dec24-startups.jsonl`, outils dans `travail/startups-dec24/`.
+- [x] Les 70 offres de start-ups restantes lues : 69 notées en local (`travail/v2/notes103-dec24-startups.jsonl`), 1 annonce Scaleway trop vide. Une seule entre dans la liste : Pelico (candidature spontanée).
+- [x] Ces 69 lignes sont dans Supabase (vérifié une par une), contrôles de `docs/REGLES_SUPABASE.md` à 0.
+- [ ] Lecture de Cocoparks à réparer (aucune annonce reconnue).
 
 ### 24 décembre 2026 : cabinets de conseil et chargement de Supabase
 
