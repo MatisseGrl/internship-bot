@@ -1333,7 +1333,7 @@ companies:
   - name: Danone
     provider: sitemap
     url: https://careers.danone.com/sitemap.xml
-    job_pattern: /en-global/(?P<slug>[^/]+)-(?P<id>\d+)-fr-fr\.html$
+    job_pattern: /en-global/(?:jobs/)?(?P<slug>[^/]+)-(?P<id>\d+)-fr-fr\.html$
   - name: Rexel
     provider: sitemap
     url: https://careers.rexel.com/en/vacanciessitemap.xml
