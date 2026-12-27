@@ -183,7 +183,7 @@
       "seeded_at": "2026-12-24T12:22:17+00:00"
     },
     "AMD": {
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "jobs": {
         "102333": {
           "first_seen": "2026-11-26T22:31:57+00:00",
@@ -32733,7 +32733,7 @@
       "seeded_at": "2026-10-09T18:42:17+00:00"
     },
     "Amundi": {
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "jobs": {},
       "last_error": "[rss] Amundi : canal RSS absent",
       "seeded_at": null
@@ -105250,7 +105250,7 @@
       "seeded_at": "2026-10-09T18:56:23+00:00"
     },
     "Booking.com": {
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "jobs": {
         "30330": {
           "first_seen": "2026-10-15T11:57:23+00:00",
@@ -120829,7 +120829,7 @@
       "seeded_at": "2026-10-08T19:00:47+00:00"
     },
     "Carrefour": {
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "jobs": {},
       "last_error": "[sitemap] Carrefour : GET https://recrute.carrefour.fr/wp-content/themes/crf-2.01-menuV1/offers-sitemap.xml : HTTP 403 — <!DOCTYPE html> <html lang=\"fr\"> <head> <title>Carrefour</title> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <style>@font-face{font-display:swap;font-family:Open Sans;font-stretch:normal;font-style:normal;font-weight:400;src:url(data:font/woff2;base64,",
       "seeded_at": null
@@ -121194,7 +121194,11 @@
         },
         "JOBREQ00114823": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Produit Maquillage – Parfums Beauté – Janvier 2027 – H/F/X"
+          "title": "Stage – Assistant(e) Chef de Produit Maquillage – Parfums Beauté – Janvier 2027 – H/F/X",
+          "tri": {
+            "s": -4.2777,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00114875": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121314,7 +121318,11 @@
         },
         "JOBREQ00117313": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage renfort période de fin d’année - Conseiller.e Beauté F/H – La Roche sur Yon"
+          "title": "Stage renfort période de fin d’année - Conseiller.e Beauté F/H – La Roche sur Yon",
+          "tri": {
+            "s": -4.1357,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00117397": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121366,7 +121374,11 @@
         },
         "JOBREQ00118086": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant.e Coordination Matières et Tissus – Studio des Collections (H/F/X) - Mode - Mars 2027"
+          "title": "Stage – Assistant.e Coordination Matières et Tissus – Studio des Collections (H/F/X) - Mode - Mars 2027",
+          "tri": {
+            "s": -3.6481,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00118087": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121406,11 +121418,19 @@
         },
         "JOBREQ00118276": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage- Assistant(e) Développement et Industrialisation Maroquinerie H/F/X – Mode- Mars 2027"
+          "title": "Stage- Assistant(e) Développement et Industrialisation Maroquinerie H/F/X – Mode- Mars 2027",
+          "tri": {
+            "s": -3.8609,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00118314": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage Renfort Période de fin d’année - Conseiller.e Beauté F/H – Sephora Saint-Lazare"
+          "title": "Stage Renfort Période de fin d’année - Conseiller.e Beauté F/H – Sephora Saint-Lazare",
+          "tri": {
+            "s": -4.0167,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00118363": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121443,7 +121463,11 @@
         },
         "JOBREQ00118448": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "STAGE - Assistant(e) Conseiller de Ventes - Boutique 31 Cambon Mode Paris - Janvier 2027"
+          "title": "STAGE - Assistant(e) Conseiller de Ventes - Boutique 31 Cambon Mode Paris - Janvier 2027",
+          "tri": {
+            "s": -3.809,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00118468": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121587,7 +121611,11 @@
         },
         "JOBREQ00118959": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Développement et Analyse Maille (H/F/X) - Mode – Mars 2027"
+          "title": "Stage - Assistant(e) Développement et Analyse Maille (H/F/X) - Mode – Mars 2027",
+          "tri": {
+            "s": -3.9922,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00118968": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121595,7 +121623,11 @@
         },
         "JOBREQ00118971": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant Chef Projet Prévisions Internationales - Parfums Beauté - Mars 2027 - H/F/X"
+          "title": "Stage - Assistant Chef Projet Prévisions Internationales - Parfums Beauté - Mars 2027 - H/F/X",
+          "tri": {
+            "s": -4.0651,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119032": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121651,7 +121683,11 @@
         },
         "JOBREQ00119375": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage/Alternance - Assistant.e Etudes Presse Internationale et Veilles F/H/X - Corporate - Janvier 2027"
+          "title": "Stage/Alternance - Assistant.e Etudes Presse Internationale et Veilles F/H/X - Corporate - Janvier 2027",
+          "tri": {
+            "s": -4.3847,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119376": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121727,11 +121763,19 @@
         },
         "JOBREQ00119682": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage- Assistant(e) Proxy Product Owner Explore & Connect H/F/X- Corporate- Janvier 2027"
+          "title": "Stage- Assistant(e) Proxy Product Owner Explore & Connect H/F/X- Corporate- Janvier 2027",
+          "tri": {
+            "s": -4.2882,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119685": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef(fe) de Projet Merchandising Permanent  (Parfum et Soin) - Parfums Beauté - H/F/X – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef(fe) de Projet Merchandising Permanent  (Parfum et Soin) - Parfums Beauté - H/F/X – Juillet 2027",
+          "tri": {
+            "s": -4.3085,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119686": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121739,7 +121783,11 @@
         },
         "JOBREQ00119687": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef(fe) de Projet Merchandising Permanent Make-up – Parfums Beauté - H/F/X - Juillet 2027"
+          "title": "Stage - Assistant(e) Chef(fe) de Projet Merchandising Permanent Make-up – Parfums Beauté - H/F/X - Juillet 2027",
+          "tri": {
+            "s": -4.6938,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119715": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121751,11 +121799,19 @@
         },
         "JOBREQ00119779": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant Chef de Projet Digital Expérience Client - Parfums Beauté – H/F/X - Juillet 2027"
+          "title": "Stage - Assistant Chef de Projet Digital Expérience Client - Parfums Beauté – H/F/X - Juillet 2027",
+          "tri": {
+            "s": -3.9836,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119782": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant Chef de Projet Services Offline - Division Parfums Beauté – H/F/X – Juillet 2027"
+          "title": "Stage - Assistant Chef de Projet Services Offline - Division Parfums Beauté – H/F/X – Juillet 2027",
+          "tri": {
+            "s": -4.0513,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119783": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121763,7 +121819,11 @@
         },
         "JOBREQ00119831": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef(fe) de Projet Architecture & Création Projets Spécifiques (H/F/X) – Mode – Février 2027"
+          "title": "Stage - Assistant(e) Chef(fe) de Projet Architecture & Création Projets Spécifiques (H/F/X) – Mode – Février 2027",
+          "tri": {
+            "s": -4.2995,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119833": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121791,7 +121851,11 @@
         },
         "JOBREQ00119994": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) AI Power Platform – IT EUROPE – Mars 2027 - H/F/X"
+          "title": "Stage – Assistant(e) AI Power Platform – IT EUROPE – Mars 2027 - H/F/X",
+          "tri": {
+            "s": -1.6343,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00119996": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121803,7 +121867,11 @@
         },
         "JOBREQ00120040": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Digital PMO & Transformation (H/F/X) - Horlogerie Joaillerie - Mars 2027"
+          "title": "Stage - Assistant(e) Digital PMO & Transformation (H/F/X) - Horlogerie Joaillerie - Mars 2027",
+          "tri": {
+            "s": -4.3602,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120045": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121828,7 +121896,11 @@
         },
         "JOBREQ00120076": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) coordination de production Prêt-à-Porter (H/F/X) - Mode - Septembre 2027"
+          "title": "Stage - Assistant(e) coordination de production Prêt-à-Porter (H/F/X) - Mode - Septembre 2027",
+          "tri": {
+            "s": -4.1063,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120078": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121836,11 +121908,19 @@
         },
         "JOBREQ00120080": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Ingénieur(e) chef(fe) de projet coordination projets qualité maroquinerie (H/F/X) – Mode – Septembre 2027"
+          "title": "Stage – Ingénieur(e) chef(fe) de projet coordination projets qualité maroquinerie (H/F/X) – Mode – Septembre 2027",
+          "tri": {
+            "s": -4.4146,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120090": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chargé(e) de projet Qualité & Industrialisation Maroquinerie (H/F/X) – Mode – Aout 2027"
+          "title": "Stage - Assistant(e) Chargé(e) de projet Qualité & Industrialisation Maroquinerie (H/F/X) – Mode – Aout 2027",
+          "tri": {
+            "s": -4.2472,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120092": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121868,31 +121948,59 @@
         },
         "JOBREQ00120181": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Produit Maroquinerie H/F/X - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Produit Maroquinerie H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.1312,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120182": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Produits Bijoux Fantaisie H/F/X - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Produits Bijoux Fantaisie H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0266,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120183": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Produit Ceintures Cuir H/F/X - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Produit Ceintures Cuir H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0229,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120185": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Projet Engagement & Communication Client – Défilés et Collections (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Projet Engagement & Communication Client – Défilés et Collections (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -4.1749,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120186": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage– Assistant(e) Chef de Projet Coordination Référentiel Produits Maroquinerie H/F/X - Mode- Septembre 2027"
+          "title": "Stage– Assistant(e) Chef de Projet Coordination Référentiel Produits Maroquinerie H/F/X - Mode- Septembre 2027",
+          "tri": {
+            "s": -4.2283,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120188": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Contrôle de Gestion Image et Orchestration (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Contrôle de Gestion Image et Orchestration (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -3.4979,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120190": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Produit Souliers H/F/X - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de Produit Souliers H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0484,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120192": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121916,19 +122024,35 @@
         },
         "JOBREQ00120197": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Coordination Produits Studio Photos (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Coordination Produits Studio Photos (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0791,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120199": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Chargé(e) de Coordination des Projets Image Mode Thématiques (cinéma et danse) (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Chargé(e) de Coordination des Projets Image Mode Thématiques (cinéma et danse) (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.113,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120202": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage- Assistant(e) Chargé(e) de Projet Experience Entertainment- Relations Célébrités Globales H/F/X - Mode- Juillet 2027"
+          "title": "Stage- Assistant(e) Chargé(e) de Projet Experience Entertainment- Relations Célébrités Globales H/F/X - Mode- Juillet 2027",
+          "tri": {
+            "s": -3.7527,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120208": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Chargé(e) de qualité composants métalliques (H/F/X) – Mode – Septembre 2027"
+          "title": "Stage – Chargé(e) de qualité composants métalliques (H/F/X) – Mode – Septembre 2027",
+          "tri": {
+            "s": -3.9174,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120209": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121944,7 +122068,11 @@
         },
         "JOBREQ00120213": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Chef(fe) de projet Performance Qualité (H/F/X) – Mode – Septembre 2027"
+          "title": "Stage – Chef(fe) de projet Performance Qualité (H/F/X) – Mode – Septembre 2027",
+          "tri": {
+            "s": -3.8315,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120214": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121968,7 +122096,11 @@
         },
         "JOBREQ00120219": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Projet Événements(H/F/X) – Mode- Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de Projet Événements(H/F/X) – Mode- Juillet 2027",
+          "tri": {
+            "s": -4.052,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120220": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121984,7 +122116,11 @@
         },
         "JOBREQ00120222": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Contrôle de Gestion sur la Transformation Responsable & Qualité Globale (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Contrôle de Gestion sur la Transformation Responsable & Qualité Globale (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.2234,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120225": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -121996,19 +122132,35 @@
         },
         "JOBREQ00120227": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0769,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120229": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0881,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120230": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chargé(e) de Production Image (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.0642,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120231": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chargé(e) de Production Image Arrivées en Boutiques (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chargé(e) de Production Image Arrivées en Boutiques (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.1313,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120234": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122028,11 +122180,19 @@
         },
         "JOBREQ00120240": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Projet Orchestration, Production et Développement Évènements H/F/X - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de Projet Orchestration, Production et Développement Évènements H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -3.7621,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120241": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Orchestration Projets Image Mode H/F/X - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Orchestration Projets Image Mode H/F/X - Mode – Juillet 2027",
+          "tri": {
+            "s": -3.8175,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120247": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122044,11 +122204,19 @@
         },
         "JOBREQ00120270": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Collection & Retail Merchandising Souliers (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Collection & Retail Merchandising Souliers (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.1054,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120273": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Collection Merchandising Petite Maroquinerie (H/F/X) - Mode - Juillet 2027"
+          "title": "Stage - Assistant(e) Collection Merchandising Petite Maroquinerie (H/F/X) - Mode - Juillet 2027",
+          "tri": {
+            "s": -3.989,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120276": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122080,7 +122248,11 @@
         },
         "JOBREQ00120280": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de projet Services après-vente (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de projet Services après-vente (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -4.2362,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120281": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122092,7 +122264,11 @@
         },
         "JOBREQ00120282": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Planification & Allocations VM et événements (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Planification & Allocations VM et événements (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -4.142,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120283": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122104,7 +122280,11 @@
         },
         "JOBREQ00120286": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Outils de Communication Presse H/F/X- Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Outils de Communication Presse H/F/X- Mode – Juillet 2027",
+          "tri": {
+            "s": -3.9519,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120288": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122116,7 +122296,11 @@
         },
         "JOBREQ00120290": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage– Assistant(e) Chef de Projet Expériences Top Clients H/F/X– Mode- Juillet 2027"
+          "title": "Stage– Assistant(e) Chef de Projet Expériences Top Clients H/F/X– Mode- Juillet 2027",
+          "tri": {
+            "s": -4.2358,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120296": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122124,7 +122308,11 @@
         },
         "JOBREQ00120301": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Pilotage des livraisons et Coordination des Centres de distribution (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage – Pilotage des livraisons et Coordination des Centres de distribution (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -3.9718,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120305": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122136,7 +122324,11 @@
         },
         "JOBREQ00120306": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Hospitality Management Services Généraux (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Hospitality Management Services Généraux (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -3.9337,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120308": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122148,7 +122340,11 @@
         },
         "JOBREQ00120312": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Product Merchandiser Bijoux Fantaisie (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Product Merchandiser Bijoux Fantaisie (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.5693,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120316": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122160,11 +122356,19 @@
         },
         "JOBREQ00120318": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Retail Merchandiser Petite Maroquinerie (H/F/X) - Mode - Juillet 2027"
+          "title": "Stage - Assistant(e) Retail Merchandiser Petite Maroquinerie (H/F/X) - Mode - Juillet 2027",
+          "tri": {
+            "s": -3.9564,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120319": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Projet - Conception Editoriale (H/F/X) - Mode - Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Projet - Conception Editoriale (H/F/X) - Mode - Juillet 2027",
+          "tri": {
+            "s": -4.006,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120322": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122176,15 +122380,27 @@
         },
         "JOBREQ00120324": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Projet Communication Digitale et Publication - Défilés & Évènements (H/F/X) - Mode - Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de Projet Communication Digitale et Publication - Défilés & Évènements (H/F/X) - Mode - Juillet 2027",
+          "tri": {
+            "s": -3.8822,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120325": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Projet Production Digitale et Publication – Arrivées en Boutique & Campagnes (H/F/X) – Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) Chef de Projet Production Digitale et Publication – Arrivées en Boutique & Campagnes (H/F/X) – Mode – Juillet 2027",
+          "tri": {
+            "s": -3.8654,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120328": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Assistant(e) Chef de Projet Digital (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage - Assistant(e) Chef de Projet Digital (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -3.6989,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120329": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122208,7 +122424,11 @@
         },
         "JOBREQ00120353": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Chargé(e) d’amélioration qualité Produits Maroquinerie (H/F/X) – Mode – Aout 2027"
+          "title": "Stage – Chargé(e) d’amélioration qualité Produits Maroquinerie (H/F/X) – Mode – Aout 2027",
+          "tri": {
+            "s": -4.2782,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120356": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122220,7 +122440,11 @@
         },
         "JOBREQ00120359": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Contrôle de Gestion Direction Artistique – Parfums Beauté – Juillet 2027 – H/F/X"
+          "title": "Stage – Assistant(e) Contrôle de Gestion Direction Artistique – Parfums Beauté – Juillet 2027 – H/F/X",
+          "tri": {
+            "s": -3.5829,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120360": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122232,11 +122456,19 @@
         },
         "JOBREQ00120361": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Contrôleur de gestion et Analyste pricing – Parfums Beauté – Juillet 2027 – H/F/X"
+          "title": "Stage – Assistant(e) Contrôleur de gestion et Analyste pricing – Parfums Beauté – Juillet 2027 – H/F/X",
+          "tri": {
+            "s": -4.1954,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120367": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage - Chef(fe) de Projets Gouvernance et Reporting Qualité H/F/X – Mode – Septembre 2027"
+          "title": "Stage - Chef(fe) de Projets Gouvernance et Reporting Qualité H/F/X – Mode – Septembre 2027",
+          "tri": {
+            "s": -4.1064,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120369": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -122248,7 +122480,11 @@
         },
         "JOBREQ00120370": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) Chef de Produit Parfums – Parfums Beauté – Juillet 2027 – H/F/X"
+          "title": "Stage – Assistant(e) Chef de Produit Parfums – Parfums Beauté – Juillet 2027 – H/F/X",
+          "tri": {
+            "s": -4.2213,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120373": {
           "first_seen": "2026-12-24T20:29:14+00:00",
@@ -122261,7 +122497,11 @@
         },
         "JOBREQ00120385": {
           "first_seen": "2026-12-24T14:22:36+00:00",
-          "title": "Stage – Assistant(e) chargée de planification maroquinerie (H/F/X) - Mode – Juillet 2027"
+          "title": "Stage – Assistant(e) chargée de planification maroquinerie (H/F/X) - Mode – Juillet 2027",
+          "tri": {
+            "s": -4.1593,
+            "v": "tfidf-texte-v1"
+          }
         },
         "JOBREQ00120387": {
           "first_seen": "2026-12-24T14:22:36+00:00",
@@ -135374,7 +135614,7 @@
       "seeded_at": "2026-10-08T23:01:36+00:00"
     },
     "Cocoparks": {
-      "consecutive_failures": 25,
+      "consecutive_failures": 26,
       "jobs": {
         "bras-droit-du-fondateur-stage-de-fin-d-etudes_paris_COCOP_0aZ7bqQ": {
           "first_seen": "2026-12-21T00:43:53+00:00",
@@ -143224,7 +143464,7 @@
       "seeded_at": "2026-10-08T19:00:58+00:00"
     },
     "Crédit Agricole CIB": {
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "jobs": {},
       "last_error": "[rss] Crédit Agricole CIB : canal RSS absent",
       "seeded_at": null
@@ -194640,6 +194880,10 @@
           "first_seen": "2026-12-24T12:24:43+00:00",
           "title": "Manager Usuk Cross Border Tax London SE1 2AF"
         },
+        "1227470301": {
+          "first_seen": "2026-12-27T01:56:32+00:00",
+          "title": "Senior Manager, Finance Transformation, Finance Consulting (value & Performance Management) SE1 2AF"
+        },
         "1231081001": {
           "first_seen": "2026-12-24T12:24:43+00:00",
           "title": "Salaried Partner, Funds Tax, London SE1 2AF"
@@ -194671,6 +194915,10 @@
         "1243765001": {
           "first_seen": "2026-12-24T12:24:43+00:00",
           "title": "Senior Manager, Databricks Architect, Ai&data, Fs E14 5EY"
+        },
+        "1244252401": {
+          "first_seen": "2026-12-27T01:56:32+00:00",
+          "title": "Senior Manager, Finance Consulting (finance Strategy And Transformation) SE1 2AF"
         },
         "1250586401": {
           "first_seen": "2026-12-24T12:24:43+00:00",
@@ -195019,6 +195267,10 @@
         "1390073933": {
           "first_seen": "2026-12-24T12:24:43+00:00",
           "title": "Manager Contrôle De Gestion & Comptabilité Analytique Paris Hf 92037"
+        },
+        "1390378633": {
+          "first_seen": "2026-12-27T01:56:32+00:00",
+          "title": "Director, Finance Consulting (value Performance Management) SE1 2AF"
         },
         "1390778133": {
           "first_seen": "2026-12-24T12:24:43+00:00",
@@ -196150,6 +196402,10 @@
         "1464122633": {
           "first_seen": "2026-12-24T12:24:43+00:00",
           "title": "Europe West Consumer & Health Marketing Leader (mfd) 92037"
+        },
+        "1464167333": {
+          "first_seen": "2026-12-27T01:56:32+00:00",
+          "title": "Director, Finance Consulting (finance Strategy & Transformation) SE1 2AF"
         },
         "1464311933": {
           "first_seen": "2026-12-24T12:24:43+00:00",
@@ -232302,6 +232558,7 @@
         },
         "23010": {
           "first_seen": "2026-10-09T18:44:27+00:00",
+          "removed_at": "2026-12-27T01:41:30+00:00",
           "title": "Software Development Engineer (Routing features) - Kawasaki"
         },
         "23026": {
@@ -236089,6 +236346,10 @@
         "25501": {
           "first_seen": "2026-12-24T06:32:30+00:00",
           "title": "ETAC Specialist"
+        },
+        "25502": {
+          "first_seen": "2026-12-27T01:41:30+00:00",
+          "title": "Software Dev QA Specialist (FortiNDR)"
         }
       },
       "last_error": null,
@@ -246113,7 +246374,6 @@
         "https://careers.ibm.com/careers/JobDetail?jobId=128815": {
           "first_seen": "2026-10-09T23:46:51+00:00",
           "notified_at": "2026-10-09T23:46:51+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Intern Application Developer - Oracle - 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=128816": {
@@ -246264,6 +246524,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129790": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Procurement Intern: 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129894": {
@@ -246757,6 +247018,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=131901": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Quantum Hardware EDA & Circuit Design Intern - 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=131910": {
@@ -247029,6 +247291,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133140": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Quantum Control Systems FPGA Developer Internship 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133141": {
@@ -247038,6 +247301,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133145": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Quantum Control Distributed Runtime Internship 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133146": {
@@ -247142,7 +247406,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133798": {
           "first_seen": "2026-10-09T23:31:46+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Quantum Performance and Demonstrations - Intern 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=133801": {
@@ -247282,6 +247545,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=134618": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Hardware Intern 2027: Advanced Solder Processes"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=134671": {
@@ -247438,6 +247702,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=136556": {
           "first_seen": "2026-10-13T22:57:53+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Gestión de Proyectos (PMO) - Estudiante"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=136570": {
@@ -247467,7 +247732,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=136703": {
           "first_seen": "2026-10-09T23:31:46+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Future Club Chile 2027 | IBM Global Sales"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=136709": {
@@ -248055,7 +248319,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=140065": {
           "first_seen": "2026-11-06T15:16:55+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Digital & Technology Solutions Apprenticeship 2027 - Apply Now!"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=140069": {
@@ -248074,7 +248337,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=140093": {
           "first_seen": "2026-11-06T06:52:39+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Oportunidad de Prácticas: Desarrollador(a) de Automatización de Pruebas"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=140102": {
@@ -248203,7 +248465,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141187": {
           "first_seen": "2026-11-11T18:56:22+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Package Consultant-SAP BTP Intern"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141196": {
@@ -248244,7 +248505,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141838": {
           "first_seen": "2026-11-10T18:03:45+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "LLM Adapters for Agentic Workflows- MSC/PHD Student Position- Research Lab"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141858": {
@@ -248386,6 +248646,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=144873": {
           "first_seen": "2026-11-20T20:23:25+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "IBM Internship SAP HANA FIN FI",
           "tri": {
             "s": null,
@@ -248643,7 +248904,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=147021": {
           "first_seen": "2026-12-18T17:54:59+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Designer-User Experience Design Intern"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=147022": {
@@ -248717,7 +248977,6 @@
         "https://careers.ibm.com/careers/JobDetail?jobId=148056": {
           "first_seen": "2026-12-19T01:51:04+00:00",
           "notified_at": "2026-12-19T01:51:04+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Intern Applied AI Specialist – Front-End Development – 2027",
           "tri": {
             "s": null,
@@ -248785,6 +249044,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=148255": {
           "first_seen": "2026-12-07T15:26:19+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Accounts Receivable Intern – Q2C (Quote-to-Cash)",
           "tri": {
             "s": null,
@@ -248919,6 +249179,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=148799": {
           "first_seen": "2026-12-18T22:09:20+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "AI & Automation Consultant Intern / Stagiaire conseiller en IA et automatisation"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=148815": {
@@ -248957,7 +249218,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149025": {
           "first_seen": "2026-12-18T22:09:27+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Enterprise Strategy Consultant Intern (May 2027 - 4 Months Term)"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149036": {
@@ -248967,6 +249227,7 @@
         "https://careers.ibm.com/careers/JobDetail?jobId=149047": {
           "first_seen": "2026-12-18T22:32:22+00:00",
           "notified_at": "2026-12-18T22:32:22+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Customer Experience Developer Intern (May 2027 - 4 Months)",
           "tri": {
             "s": null,
@@ -249080,6 +249341,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149359": {
           "first_seen": "2026-12-17T01:10:36+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Student Package Specialist-SAP HANA SCM MM"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149361": {
@@ -249154,6 +249416,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149719": {
           "first_seen": "2026-12-18T22:09:26+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Organizational Change Management Consultant Intern (May 2027 - 4 Months)"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149769": {
@@ -249170,7 +249433,6 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150358": {
           "first_seen": "2026-12-18T22:09:27+00:00",
-          "removed_at": "2026-12-26T21:53:52+00:00",
           "title": "Low-Latency Query Processing on Fresh Data for Agentic Workloads"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150415": {
@@ -249195,6 +249457,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150496": {
           "first_seen": "2026-12-24T06:26:10+00:00",
+          "removed_at": "2026-12-27T01:36:21+00:00",
           "title": "Data Engineer-Data Warehouse"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150497": {
@@ -266858,7 +267121,7 @@
       "seeded_at": "2026-12-24T12:17:59+00:00"
     },
     "JPMorgan Chase": {
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "jobs": {},
       "last_error": "[oracle_hcm] JPMorgan Chase : Réponse non-JSON depuis https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,keyword=summer%202027,limit=25,offset=0,sortBy=POSTING_DATES_DESC (Content-Type: text/html)",
       "seeded_at": null
@@ -309537,7 +309800,6 @@
         "200061716": {
           "first_seen": "2026-10-13T23:13:41+00:00",
           "notified_at": "2026-10-13T23:13:41+00:00",
-          "removed_at": "2026-12-26T21:51:45+00:00",
           "title": "Research Intern - Agentic Data Memory"
         },
         "200061780": {
@@ -309628,13 +309890,11 @@
         "200062418": {
           "first_seen": "2026-10-16T18:28:38+00:00",
           "notified_at": "2026-10-16T18:28:38+00:00",
-          "removed_at": "2026-12-26T21:51:45+00:00",
           "title": "Research Intern - Machine Learning at MSR NYC"
         },
         "200062421": {
           "first_seen": "2026-10-16T18:28:38+00:00",
           "notified_at": "2026-10-16T18:28:38+00:00",
-          "removed_at": "2026-12-26T21:51:45+00:00",
           "title": "Research Intern - MSR AI Interaction and Learning"
         },
         "200062523": {
@@ -309958,6 +310218,7 @@
         },
         "200067257": {
           "first_seen": "2026-11-26T22:29:10+00:00",
+          "removed_at": "2026-12-27T01:34:17+00:00",
           "title": "Applied Scientist Student Worker"
         },
         "200067371": {
@@ -310003,7 +310264,6 @@
         "200067811": {
           "first_seen": "2026-11-18T21:53:47+00:00",
           "notified_at": "2026-11-18T21:53:47+00:00",
-          "removed_at": "2026-12-26T21:51:45+00:00",
           "title": "Research Intern - Self-Improving & Secure AI Agents - Microsoft Research",
           "tri": {
             "s": -1.2099,
@@ -310452,6 +310712,7 @@
         "200071344": {
           "first_seen": "2026-12-16T08:28:57+00:00",
           "notified_at": "2026-12-16T08:28:57+00:00",
+          "removed_at": "2026-12-27T01:34:17+00:00",
           "title": "Research Intern - AI GPU Optimization for Inference",
           "tri": {
             "s": -0.7195,
@@ -327087,7 +327348,7 @@
       "seeded_at": "2026-12-24T12:22:35+00:00"
     },
     "NXP": {
-      "consecutive_failures": 150,
+      "consecutive_failures": 151,
       "jobs": {
         "R-10005472": {
           "first_seen": "2026-10-09T18:39:35+00:00",
@@ -351563,12 +351824,10 @@
         },
         "CTO-2026-7352": {
           "first_seen": "2026-11-19T21:52:42+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Conseillère Vendeuse Conseiller Vendeur"
         },
         "CTO-2026-7354": {
           "first_seen": "2026-12-14T22:54:56+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Directrice Directeur De Magasin"
         },
         "CTO-2026-7357": {
@@ -355735,7 +355994,6 @@
         },
         "ERC-503992-20136094": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Reprezentant Vanzari Orange Shop"
         },
         "ERC-514613-20136094": {
@@ -355744,7 +356002,6 @@
         },
         "ERC-523248-20136094": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Praktyka W Wydziale Techniki W Technicznych Interwencjach Terenowych"
         },
         "ERC-531869-20136094": {
@@ -355826,7 +356083,6 @@
         },
         "ERC-573785-20136094": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Finance Data Solutions Analyst"
         },
         "ERC-573796-20136094": {
@@ -356045,7 +356301,6 @@
         },
         "ERC-586711-20136094": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Security Incident Response Coordinator"
         },
         "ERC-586758-20136094": {
@@ -356276,7 +356531,6 @@
         },
         "ERC-591491-20136094": {
           "first_seen": "2026-10-12T19:29:09+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Tmc Level 1 Engineer"
         },
         "ERC-591746-20136094": {
@@ -356446,7 +356700,6 @@
         },
         "ERC-594676-20136094": {
           "first_seen": "2026-10-22T01:59:13+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Customer Lifecycle Expert"
         },
         "ERC-594708-20136094": {
@@ -356520,7 +356773,6 @@
         },
         "ERC-596126-20136094": {
           "first_seen": "2026-10-27T14:59:30+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Reprezentant Vanzari Orange Shop Buzau"
         },
         "ERC-596174-20136094": {
@@ -356704,7 +356956,6 @@
         },
         "ERC-600499-20136094": {
           "first_seen": "2026-11-13T00:09:21+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Customer Retention Expert"
         },
         "ERC-600668-20136094": {
@@ -356744,7 +356995,6 @@
         },
         "ERC-601023-20136094": {
           "first_seen": "2026-11-16T20:50:39+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Reporting Controlling Analyst With French"
         },
         "ERC-601123-20136094": {
@@ -356865,7 +357115,6 @@
         },
         "ERC-603553-20136094": {
           "first_seen": "2026-11-25T01:05:10+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Reprezentant Vanzari Orange Shop Campulung​"
         },
         "ERC-603557-20136094": {
@@ -356929,7 +357178,6 @@
         },
         "ERC-604636-20136094": {
           "first_seen": "2026-11-27T23:50:58+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Reprezentant Vanzari Orange Shop Tulcea"
         },
         "ERC-604801-20136094": {
@@ -356971,7 +357219,6 @@
         },
         "ERC-606001-20136094": {
           "first_seen": "2026-12-04T22:54:08+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Solution Architect"
         },
         "ERC-606410-20136094": {
@@ -356992,7 +357239,6 @@
         },
         "ERC-607208-20136094": {
           "first_seen": "2026-12-08T17:05:15+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Shop Manager Ieper Roeselare"
         },
         "ERC-607233-20136094": {
@@ -357001,7 +357247,6 @@
         },
         "ERC-607394-20136094": {
           "first_seen": "2026-12-09T16:58:34+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Konsultant Konsultantka Orange Salon Firmowy Bielsko Biała Gemini Park"
         },
         "ERC-607405-20136094": {
@@ -357052,7 +357297,6 @@
         },
         "ERC-608171-20136094": {
           "first_seen": "2026-12-13T00:25:42+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Accountant"
         },
         "ERC-608223-20136094": {
@@ -357102,7 +357346,6 @@
         },
         "ERC-608842-20136094": {
           "first_seen": "2026-12-16T08:27:19+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "B2B Digital Product Marketing Specialist"
         },
         "ERC-608852-20136094": {
@@ -357142,12 +357385,10 @@
         },
         "ERC-609329-20136094": {
           "first_seen": "2026-12-18T05:48:33+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Senior Business Controller"
         },
         "ERC-609664-20136094": {
           "first_seen": "2026-12-18T18:11:07+00:00",
-          "removed_at": "2026-12-26T18:23:29+00:00",
           "title": "Software Development Team Leader"
         },
         "ERC-609679-20136094": {
@@ -361462,7 +361703,6 @@
         },
         "MNT-Y6R46379": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Retail Agent Sharm El Sheikh"
         },
         "TMT-3911340": {
@@ -361754,7 +361994,6 @@
         },
         "TMT-8869755": {
           "first_seen": "2026-12-11T15:24:54+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Security Analyst L2"
         },
         "TMT-8875403": {
@@ -361775,7 +362014,6 @@
         },
         "TMT-8893051": {
           "first_seen": "2026-12-16T19:20:02+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Hr Student"
         },
         "TMT-8910596": {
@@ -362043,7 +362281,6 @@
         },
         "TOB-8619821": {
           "first_seen": "2026-10-27T02:32:09+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Ai Engineer"
         },
         "TOB-8622328": {
@@ -362219,7 +362456,6 @@
         },
         "TOB-8874948": {
           "first_seen": "2026-12-18T22:25:06+00:00",
-          "removed_at": "2026-12-26T22:05:02+00:00",
           "title": "Data Governance Lead"
         },
         "TOB-8875028": {
@@ -375180,6 +375416,10 @@
           "removed_at": "2026-12-22T19:24:04+00:00",
           "title": "IP Paralegal"
         },
+        "e0a58c4c-aabe-47c5-b5da-d5ce9ee657c2": {
+          "first_seen": "2026-12-27T01:33:26+00:00",
+          "title": "AI Insights Lead"
+        },
         "e0e8188a-9c92-4795-82a5-7384f1b25bc7": {
           "first_seen": "2026-10-08T19:03:11+00:00",
           "title": "Commercial Account Executive"
@@ -385245,7 +385485,6 @@
         },
         "3094027": {
           "first_seen": "2026-10-09T18:40:20+00:00",
-          "removed_at": "2026-12-26T21:52:06+00:00",
           "title": "Interim Engineering Intern_2027_HW"
         },
         "3094028": {
@@ -387652,7 +387891,7 @@
       "seeded_at": "2026-12-22T04:33:05+00:00"
     },
     "RTX": {
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "jobs": {
         "01462154": {
           "first_seen": "2026-10-09T18:54:58+00:00",
@@ -443807,7 +444046,7 @@
       "seeded_at": "2026-10-08T19:03:04+00:00"
     },
     "Rivian": {
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "jobs": {
         "33603": {
           "first_seen": "2026-10-09T18:58:44+00:00",
@@ -450767,7 +451006,7 @@
       "seeded_at": "2026-12-24T12:23:32+00:00"
     },
     "STMicroelectronics": {
-      "consecutive_failures": 55,
+      "consecutive_failures": 56,
       "jobs": {
         "10001": {
           "first_seen": "2026-10-09T18:41:29+00:00",
@@ -463275,7 +463514,6 @@
         },
         "8282635": {
           "first_seen": "2026-10-27T23:55:28+00:00",
-          "removed_at": "2026-12-26T00:01:35+00:00",
           "title": "Technical Account Manager"
         },
         "8287417": {
@@ -467641,7 +467879,7 @@
       "seeded_at": "2026-12-24T12:19:33+00:00"
     },
     "Schneider Electric": {
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "jobs": {
         "112233": {
           "first_seen": "2026-10-22T08:03:52+00:00",
@@ -497625,6 +497863,7 @@
         },
         "55379": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CHEF(FE) GERANT(E) H/F"
         },
         "55385": {
@@ -497634,6 +497873,7 @@
         },
         "55386": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Chef Gérant H/F"
         },
         "55389": {
@@ -497643,22 +497883,27 @@
         },
         "55391": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "EMPLOYE DE RESTAURATION / CAISSE H/F H/F"
         },
         "55394": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CHEF GERANT EN RESIDENCE SERVICES SENIORS H/F"
         },
         "55397": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CHEF GERANT EN RESIDENCE SERVICES SENIORS H/F"
         },
         "55398": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Commis de Cuisine H/F"
         },
         "55400": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Responsable de site H/F"
         },
         "55401": {
@@ -497673,6 +497918,7 @@
         },
         "55403": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Second de cuisine H/F"
         },
         "55405": {
@@ -497692,11 +497938,11 @@
         },
         "55411": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "PLONGEUR CDD 3 MOIS H/F"
         },
         "55413": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "Responsable de site F/H"
         },
         "55415": {
@@ -497706,6 +497952,7 @@
         },
         "55417": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CHEF GERANT EN RESTAURATION COLLECTIVE H/F"
         },
         "55418": {
@@ -497725,67 +497972,84 @@
         },
         "55428": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CHEF DE PARTIE - CDD H/F"
         },
         "55430": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Adjoint de site H/F"
+        },
+        "55431": {
+          "first_seen": "2026-12-27T01:55:16+00:00",
+          "title": "CHAUFFEUR(SE)-LIVREUR(SE) H/F"
         },
         "55432": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "RESPONSABLE DE SITE H/F H/F"
         },
         "55433": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "Gouvernant H/F H/F"
         },
         "55434": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CUISINIER -CDD H/F"
         },
         "55436": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "SECOND DE CUISINE CDD H/F"
+        },
+        "55437": {
+          "first_seen": "2026-12-27T01:55:16+00:00",
+          "title": "PLONGEUR(SE) H/F"
         },
         "55439": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "CUISINIER EN RESTAURATION COLLECTIVE H/F"
+        },
+        "55440": {
+          "first_seen": "2026-12-27T01:55:16+00:00",
+          "title": "EMPLOYE(E) DE RESTAURATION H/F"
         },
         "55441": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "PLONGEUR H/F H/F"
         },
         "55443": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "SECOND DE CUISINE H/F"
         },
         "55444": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2026-12-27T01:55:16+00:00",
           "title": "SERVEUR ROOM SERVICE H/F H/F"
         },
         "55446": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CHEF DE CUISINE - CDD H/F"
         },
         "55447": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-24T14:22:05+00:00",
           "title": "CHEF GERANT - CDD H/F"
         },
         "55450": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-24T14:22:05+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55453": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55454": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55456": {
@@ -497795,57 +498059,46 @@
         },
         "55457": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55460": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CHEF GERANT - CDD H/F"
         },
         "55464": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "Cuisinier(e) H/F"
         },
         "55465": {
           "first_seen": "2026-12-24T12:56:13+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CHEF(FE) DE PARTIE CDD"
         },
         "55466": {
           "first_seen": "2026-12-24T12:56:13+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "PATISSIER - CDD H/F"
         },
         "55467": {
           "first_seen": "2026-12-24T12:56:13+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CHEF(FE) DE PARTIE - CDD H/F"
         },
         "55469": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55471": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55473": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55476": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "Commis de cuisine H/F"
         },
         "55477": {
           "first_seen": "2026-12-24T14:22:05+00:00",
-          "removed_at": "2026-12-25T00:42:14+00:00",
           "title": "Cuisinier H/F"
         }
       },
@@ -535179,6 +535432,7 @@
         },
         "8922064002": {
           "first_seen": "2026-10-29T17:03:38+00:00",
+          "removed_at": "2026-12-27T01:32:40+00:00",
           "title": "IT Network Engineer"
         },
         "8922066002": {
@@ -569629,7 +569883,6 @@
         },
         "R0339600": {
           "first_seen": "2026-10-09T18:55:09+00:00",
-          "removed_at": "2026-12-26T22:04:57+00:00",
           "title": "Architecte Système F H"
         },
         "R0339606": {
@@ -583422,7 +583675,6 @@
         },
         "R0346866": {
           "first_seen": "2026-11-25T20:19:42+00:00",
-          "removed_at": "2026-12-26T22:04:57+00:00",
           "title": "Stage Ingénieur R D En Couches Minces Pour Condensateur Électrolytique H F 6 Mois",
           "tri": {
             "s": -3.8174,
@@ -589759,6 +590011,7 @@
         },
         "R0351657": {
           "first_seen": "2026-12-21T15:33:54+00:00",
+          "removed_at": "2026-12-27T01:47:26+00:00",
           "title": "Stage Ingénieur Data Ia Systèmes Agentiques F H",
           "tri": {
             "s": -0.1771,
@@ -601101,6 +601354,7 @@
         },
         "305942": {
           "first_seen": "2026-12-08T04:37:17+00:00",
+          "removed_at": "2026-12-27T01:41:57+00:00",
           "title": "Payroll Specialist"
         },
         "305943": {
@@ -658402,6 +658656,7 @@
         },
         "af04aa80-f65b-4a76-9cc8-cd5b8a4a75ef": {
           "first_seen": "2026-12-19T01:39:17+00:00",
+          "removed_at": "2026-12-27T01:45:09+00:00",
           "title": "Manager, Ground Operations Training"
         },
         "af58310e-4041-4363-a3cc-e4e1338e167a": {
@@ -664053,7 +664308,7 @@
       "seeded_at": "2026-12-24T12:22:02+00:00"
     },
     "xAI": {
-      "consecutive_failures": 75,
+      "consecutive_failures": 76,
       "jobs": {
         "4533894007": {
           "first_seen": "2026-10-08T23:01:45+00:00",
