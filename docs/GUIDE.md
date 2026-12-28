@@ -256,6 +256,7 @@ L'URL de la page de candidature trahit la plateforme :
 | `jobs.ashbyhq.com/openai/...` | `ashby` | `board: openai` |
 | `jobs.smartrecruiters.com/BoschGroup/...` | `smartrecruiters` | `company_id: BoschGroup` |
 | `apply.workable.com/huggingface/...` | `workable` | `account: huggingface` |
+| `ats.rippling.com/boom-supersonic/...` | `rippling` | `board: boom-supersonic` |
 | `jobs.apple.com/...` | `apple` | aucun (option `team`, défaut `internships-STDNT-INTRN`) |
 
 Puis ajoutez un bloc dans `companies:` et vérifiez :

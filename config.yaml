@@ -1230,11 +1230,6 @@ companies:
     provider: rss
     url: https://dassault-aviation-cand.talent-soft.com/handlers/offerRss.ashx?LCID=1036&Rss_Contract=4161&Rss_JobRegion=208
     talentsoft: true
-  - name: Parrot
-    provider: manual
-    careers_url: https://www.jobteaser.com/fr/companies/parrot/job-offers
-    reason: La page publique des stages sur JobTeaser renvoie un HTTP 403 au bot.
-    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
   - name: SNCF Connect & Tech
     provider: manual
     careers_url: https://www.sncf-connect-tech.fr/fr/offres-emploi/
@@ -1253,8 +1248,8 @@ companies:
   - name: Enchanted Tools
     provider: manual
     careers_url: https://enchanted.tools/jobs/
-    reason: Le portail d'offres est rendu en JavaScript et son sitemap ne contient pas les annonces.
-    alert: Consulter le portail, avec les filtres stage et Île-de-France s'ils sont disponibles.
+    reason: "En liquidation judiciaire depuis le 1er décembre 2026, repreneur recherché. Portail d'offres en JavaScript."
+    alert: Ne pas postuler avant de savoir qui reprend l'entreprise.
   - name: Leboncoin
     provider: manual
     careers_url: https://leboncoincorporate.com/rejoignez-nous/
@@ -2514,3 +2509,635 @@ companies:
     careers_url: https://www.marsandco.com/careers/
     reason: Pas de liste d'offres, candidature par formulaire
     alert: Candidature spontanée
+
+  # ==== Robotique, électronique, spatial et deeptech en Île-de-France (27 décembre 2026) ========
+  # ---- Robotique et IA physique
+  - name: Genesis AI
+    provider: ashby
+    board: genesis
+  - name: Bleu Robotics
+    provider: ashby
+    board: bleu-robotics
+  - name: Stanley Robotics
+    provider: liste_html
+    url: https://stanley-robotics.welcomekit.co/
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/jobs/(?P<id>[^"?]+))"[^>]*>
+      (?:(?!</a>).)*?<h[234]\b[^>]*>(?P<title>[^<]+)</h[234]>
+      (?:(?:(?!</a>).)*?contract-type"[^>]*>\s*(?:<[^>]+>\s*)*(?P<contrat>[^<]+?)\s*</li>)?
+      (?:(?:(?!</a>).)*?job(?:s-list-item)?-?office"[^>]*>\s*(?:<[^>]+>\s*)*(?P<location>[^<]+?)\s*</li>)?
+    marqueur_vide: candidatures-spontanees
+  - name: Kyber
+    provider: sitemap
+    url: https://kyber.tech/sitemap.xml
+    job_pattern: /job/(?P<id>(?P<slug>[^/]+))/?$
+  - name: Forssea Robotics
+    provider: liste_html
+    url: https://forssea-robotics.fr/career
+    motif: |-
+      <a\s+href="(?P<url>\#(?P<id>REF\d+))"\s+aria-label="(?P<title>[^"]+)"
+      .*?class="separator">\|</span>\s*<span>(?P<location>[^<]*)</span>
+  # ---- Drones et défense
+  - name: Parrot
+    provider: sitemap
+    url: https://parrot.recruitee.com/sitemap.xml
+    job_pattern: /o/(?P<id>(?P<slug>[^/]+))/?$
+  - name: EGIDE
+    provider: rss
+    url: https://egide.teamtailor.com/jobs.rss
+  - name: Gallium Defense
+    provider: custom_json
+    url: https://gallium-defense.com/data/jobs.json
+    items_path: .
+    fields:
+      id: id
+      title: title
+      url: https://gallium-defense.com/careers#{id}
+      location: location
+      date: posted_at
+  - name: STRYX AI
+    provider: liste_html
+    url: https://www.stryx.ai/careers
+    motif: |-
+      <a\s+class="listing__row"\s+href="(?P<url>/careers/(?P<id>[^"]+))">
+      (?:(?!</a>).)*?<h2\s+class="listing__title">(?P<title>[^<]+)</h2>
+      (?:(?!</a>).)*?<span\s+class="listing__meta">(?P<location>[^<]+)</span>
+  - name: Orasio
+    provider: lever
+    company: orasio
+    region: eu
+  - name: NPco
+    provider: liste_html
+    url: https://www.npco.ai/careers
+    motif: '"name":\s*"(?P<title>[^"]+)",\s*"url":\s*"(?P<url>https://www\.npco\.ai/careers/(?P<id>[^"]+))"'
+  # ---- Objets connectés et santé
+  - name: Withings
+    provider: workable
+    account: withings
+  - name: Netatmo
+    provider: smartrecruiters
+    company_id: Netatmo
+    query: ''
+  - name: Coyote
+    provider: liste_html
+    url: https://coyotesystem.flatchr.io/fr/company/coyotesystem/
+    motif: |-
+      <h2\s+class="title-offers"><a\s+href="(?P<url>/fr/company/[^/"]+/vacancy/(?P<id>[a-z0-9]+)-[^"]*)">(?P<title>[^<]+)</a></h2>
+      (?:(?!<h2).)*?class="contract_type">(?P<contrat>[^<]*)<
+      (?:(?!<h2).)*?class="locality">(?P<location>[^<]*)<
+  - name: SquareMind
+    provider: ashby
+    board: squaremind
+  - name: Robeauté
+    provider: workable
+    account: robeaute
+  - name: CorWave
+    provider: workable
+    account: corwave-1
+  # ---- Puces, capteurs et quantique
+  - name: Arago
+    provider: ashby
+    board: arago
+  - name: NcodiN
+    provider: greenhouse
+    board: ncodin
+  - name: VSORA
+    provider: ashby
+    board: vsora
+  - name: Scalinx
+    provider: liste_html
+    url: https://www.scalinx.com/careers/job-opportunities/index.html
+    motif: <a\b[^>]*\bhref="(?P<url>\.\./\.\./(?P<id>job-\d+)/index\.html)"[^>]*>(?P<title>.*?)</a>
+  - name: Greenerwave
+    provider: custom_json
+    url: https://www.welcomekit.co/api/v1/embed
+    params:
+      organization_reference: rMhj57
+    items_path: jobs
+    fields:
+      id: reference
+      title: name
+      url: https://www.welcometothejungle.com/fr/companies/greenerwave/jobs/{slug}
+      location: office.city
+      date: published_at
+  - name: Watt & Well
+    provider: liste_html
+    url: https://careers.flatchr.io/fr/company/wattwell/
+    motif: |-
+      <h2\s+class="title-offers"><a\s+href="(?P<url>/fr/company/[^/"]+/vacancy/(?P<id>[a-z0-9]+)-[^"]*)">(?P<title>[^<]+)</a></h2>
+      (?:(?!<h2).)*?class="contract_type">(?P<contrat>[^<]*)<
+      (?:(?!<h2).)*?class="locality">(?P<location>[^<]*)<
+  - name: Quandela
+    provider: workable
+    account: quandela
+  - name: C12
+    provider: lever
+    company: c12qe
+  - name: Welinq
+    provider: liste_html
+    url: https://www.welinq.fr/career
+    motif: |-
+      class="job_item\b[^>]*>\s*<p\b[^>]*>(?P<title>[^<]+)</p>
+      \s*<p\b[^>]*>[^<]*</p>\s*<p\b[^>]*>(?P<location>[^<]*)</p>
+      \s*<a\b[^>]*\bhref="(?P<url>/career/(?P<id>[^"]+))"
+  # ---- Spatial, aéronautique et énergie
+  - name: Univity
+    provider: liste_html
+    url: https://jobs.world.luccasoftware.com/univity
+    motif: <a\b[^>]*\bhref="(?P<url>/[^/"]+/[^"]*?(?P<id>[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}))"[^>]*>(?P<title>[^<]+)</a>
+  - name: Gama
+    provider: liste_html
+    url: https://jobs.world.luccasoftware.com/gama
+    motif: <a\b[^>]*\bhref="(?P<url>/[^/"]+/[^"]*?(?P<id>[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}))"[^>]*>(?P<title>[^<]+)</a>
+  - name: Expliseat
+    provider: rss
+    url: https://expliseat.teamtailor.com/jobs.rss
+  - name: Flying Whales
+    provider: liste_html
+    url: https://www.flying-whales.com/offres-demploi/
+    motif: |-
+      <h3\s+class="job_title">(?P<title>[^<]+)</h3>\s*
+      <div\s+class="job_city">(?P<location>[^<]*)</div>\s*
+      <div\s+class="job_type">(?P<contrat>[^<]*)</div>
+      (?:(?!<h3).)*?<a\s+href="(?P<url>https://www\.flying-whales\.com/job/(?P<id>[^"/]+)/?)"
+  - name: Electra
+    provider: rss
+    url: https://careers.go-electra.com/jobs.rss
+  - name: Driveco
+    provider: rss
+    url: https://careers.driveco.com/jobs.rss
+  - name: Fairmat
+    provider: lever
+    company: Fairmat
+  - name: OceanWings
+    provider: rss
+    url: https://careers.oceanwings.com/jobs.rss
+  # ---- Suivies à la main (raisons dans docs/SITES_BLOQUES.md)
+  - name: UMA
+    provider: manual
+    careers_url: https://app.dover.com/jobs/uma
+    reason: Portail Dover en JavaScript ; robots.txt interdit son API
+    alert: Regarder la page une fois par mois
+  - name: Korben
+    provider: manual
+    careers_url: https://www.welcometothejungle.com/fr/companies-v1/korben-for-people
+    reason: Offres publiées seulement sur Welcome to the Jungle, sans flux public
+    alert: Regarder la page une fois par mois
+  - name: Movu Robotics (ex-ifollow)
+    provider: manual
+    careers_url: https://ifollow.fr/
+    reason: Pas de liste d'offres sur le site français ; ifollow fait partie de Movu Robotics
+    alert: Regarder la page une fois par mois
+  - name: Fuzzy Logic Robotics
+    provider: manual
+    careers_url: https://flr.io/spontaneous-application
+    reason: Candidature spontanée uniquement
+    alert: Regarder la page une fois par mois
+  - name: Cook-e
+    provider: manual
+    careers_url: https://www.cook-e.com/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Geoflex
+    provider: manual
+    careers_url: https://www.geoflex.xyz/join-us-at-geoflex/
+    reason: Les offres sont hébergées chez un cabinet de recrutement externe
+    alert: Regarder la page une fois par mois
+  - name: Afléa
+    provider: manual
+    careers_url: https://aflea.fr/
+    reason: Pas de liste d'offres sur le site, candidature par e-mail
+    alert: Regarder la page une fois par mois
+  - name: Exwayz
+    provider: manual
+    careers_url: https://exwayz.fr/jobs/
+    reason: Aucune offre ouverte le 27 décembre 2026, candidature spontanée possible
+    alert: Regarder la page une fois par mois
+  - name: Actronika
+    provider: manual
+    careers_url: https://www.actronika.com/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par mois
+  - name: Adaxis
+    provider: manual
+    careers_url: https://adaxis.eu/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par mois
+  - name: SpiraTec
+    provider: manual
+    careers_url: https://jobs.spiratec.com/fr/
+    reason: Portail surtout allemand, page française sans offre lisible
+    alert: Regarder la page une fois par mois
+  - name: Watertracks
+    provider: manual
+    careers_url: https://watertracks.fr/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Turgis Gaillard
+    provider: manual
+    careers_url: https://www.turgisgaillard.com/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Physikal AI
+    provider: manual
+    careers_url: https://physikal.ai/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Devialet
+    provider: manual
+    careers_url: https://www.devialet.com/en-ch/about-us/careers/
+    reason: Le site refuse les robots (HTTP 403)
+    alert: Regarder la page une fois par mois
+  - name: Actility (Netmore)
+    provider: manual
+    careers_url: https://netmoregroup.careers.haileyhr.app/
+    reason: Rachetée par Netmore, portail HaileyHR sans flux vérifié
+    alert: Regarder la page une fois par mois
+  - name: Lifeaz
+    provider: manual
+    careers_url: https://www.lifeaz.com/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Mallow
+    provider: manual
+    careers_url: https://mallow.fr/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Moon Surgical
+    provider: manual
+    careers_url: https://moonsurgical.notion.site/Moon-Surgical-Jobs-Board-7a646bb4294a417d96d93875bddb4998
+    reason: Offres sur une page Notion en JavaScript ; robots.txt interdit l'ancien portail
+    alert: Regarder la page une fois par mois
+  - name: Ganymed Robotics
+    provider: manual
+    careers_url: https://www.welcometothejungle.com/fr/companies/ganymed-robotics
+    reason: Offres publiées seulement sur Welcome to the Jungle, sans flux public
+    alert: Regarder la page une fois par mois
+  - name: SafeHeal
+    provider: manual
+    careers_url: https://www.safeheal.com/company/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Echosens
+    provider: manual
+    careers_url: https://www.welcometothejungle.com/fr/companies/echosens/jobs
+    reason: Offres publiées seulement sur Welcome to the Jungle, sans flux public
+    alert: Regarder la page une fois par mois
+  - name: Hummink
+    provider: manual
+    careers_url: https://www.hummink.com/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Skynopy
+    provider: manual
+    careers_url: https://skynopy.notion.site/Careers-at-Skynopy-5ef425abc1844855a31efee29604e4b3
+    reason: Offres sur une page Notion en JavaScript
+    alert: Regarder la page une fois par mois
+  - name: ArcSpace
+    provider: manual
+    careers_url: https://amjobs.arts-et-metiers.asso.fr/company/2087/arcspace/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Sirius Space Services
+    provider: manual
+    careers_url: https://www.sirius-space.com/careers
+    reason: Les annonces sont hébergées par L'Industrie recrute, qui ne répond pas au bot
+    alert: Regarder la page une fois par mois
+  - name: Koolboks
+    provider: manual
+    careers_url: https://www.koolboks.com/
+    reason: Pas de liste d'offres sur le site
+    alert: Regarder la page une fois par mois
+  - name: Jimmy
+    provider: manual
+    careers_url: https://www.jimmy-energy.eu/carrieres
+    reason: La liste d'offres est chargée en JavaScript, pas de flux public (Jarvi)
+    alert: Regarder la page une fois par mois
+
+  # ==== Y Combinator, « Top 100 Companies » 2026 (28 décembre 2026) ========
+  # Déjà suivies plus haut : OpenAI, Stripe, Supabase, Replit, Gusto, Flexport.
+  - name: Kalshi
+    provider: ashby
+    board: kalshi
+  - name: Whatnot
+    provider: liste_html
+    url: https://www.whatnot.com/careers/discover
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/careers/roles/(?P<id>[0-9a-f-]+))"[^>]*><p\b[^>]*>(?P<title>[^<]+)</p></a>
+      (?:(?:(?!/careers/roles/).)*?<strong\b[^>]*>(?P<location>[^<]+)</strong>)?
+  - name: Rippling
+    provider: rippling
+    board: rippling
+  - name: Deel
+    provider: liste_html
+    url: https://jobs.deel.com/deel/llms.txt   # liste publiée par Deel pour les robots
+    motif: |-
+      -\s\[(?P<title>[^\n]+?)\]\((?P<url>https://jobs\.deel\.com/deel/job-details/(?P<id>[0-9a-f-]+)/overview)\)
+      (?::\s(?P<location>[^·\n]*))?
+  - name: Helion Energy
+    provider: ashby
+    board: helion
+  - name: Stoke Space
+    provider: greenhouse
+    board: stokespacetechnologies
+  - name: Legora
+    provider: ashby
+    board: legora
+  - name: Flock Safety
+    provider: ashby
+    board: Flock Safety
+  - name: Benchling
+    provider: ashby
+    board: benchling
+  - name: Faire
+    provider: greenhouse
+    board: faire
+  - name: Corgi
+    provider: liste_html
+    url: https://corgi.com/careers
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/careers/(?P<id>[^"\#]+))"[^>]*><div><h3>(?P<title>[^<]+)</h3>
+      <p>[^·<]*(?:·\s(?P<location>[^£$€<]*?)(?:\s·\s(?:[£$€]|\d|Any\s)[^<]*)?)?</p>
+  - name: Zepto
+    provider: manual
+    careers_url: https://www.zepto.com/careers
+    reason: Le site renvoie une page vide aux robots (HTTP 202). Postes surtout en Inde
+    alert: Regarder la page une fois par mois
+  - name: Exa
+    provider: ashby
+    board: exa
+  - name: Vanta
+    provider: ashby
+    board: vanta
+  - name: AfterQuery
+    provider: ashby
+    board: AfterQuery
+  - name: Checkr
+    provider: greenhouse
+    board: checkr
+  - name: Astranis
+    provider: greenhouse
+    board: astranis
+  - name: Hightouch
+    provider: liste_html
+    url: https://hightouch.com/careers
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/careers/(?P<id>[0-9a-f-]{36}))"[^>]*><p\b[^>]*>(?P<title>[^<]+)</p>
+      (?:<div\b[^>]*><p\b[^>]*>(?P<location>[^<]+)</p>)?
+  - name: Angle Health
+    provider: ashby
+    board: anglehealth
+  - name: Podium
+    provider: greenhouse
+    board: podium81
+  - name: Starcloud
+    provider: liste_html
+    url: https://starcloud.octbr.ai/feeds/starcloud/jobs/indeed.xml
+    motif: |-
+      <job>\s*<title><!\[CDATA\[(?P<title>.*?)\]\]></title>
+      (?:(?!</job>).)*?<referencenumber>(?P<id>[^<]+)</referencenumber>
+      \s*<url>(?P<url>[^<?]+)[^<]*</url>
+      (?:(?!</job>).)*?<city><!\[CDATA\[(?P<location>.*?)\]\]></city>
+  - name: Zip
+    provider: ashby
+    board: zip
+  - name: Solugen
+    provider: custom_json
+    url: https://solugen.breezy.hr/json
+    items_path: .
+    fields:
+      id: id
+      title: name
+      url: url
+      location: location.name
+      date: published_date
+  - name: Onebrief
+    provider: ashby
+    board: onebrief
+  - name: TRM Labs
+    provider: ashby
+    board: trm-labs
+  - name: Nourish
+    provider: greenhouse
+    board: usenourish
+  - name: Hubble Network
+    provider: greenhouse
+    board: hubblenetwork
+  - name: Boom
+    provider: rippling
+    board: boom-supersonic
+  - name: Valkai
+    provider: ashby
+    board: valkai
+  - name: Eight Sleep
+    provider: ashby
+    board: eightsleep
+  - name: Emergent
+    provider: greenhouse
+    board: emergentlabsinc
+  - name: Model ML
+    provider: manual
+    careers_url: https://app.nodi.global/company/Model%20ML
+    reason: La liste d'offres est chargée en JavaScript (Nodi), pas de flux public
+    alert: Regarder la page une fois par mois
+  - name: May Mobility
+    provider: greenhouse
+    board: maymobility
+  - name: Slash
+    provider: ashby
+    board: slash-financial
+  - name: PostHog
+    provider: ashby
+    board: posthog
+  - name: Tractian
+    provider: manual
+    careers_url: https://careers.tractian.com/jobs
+    reason: Le site carrières est en erreur (HTTP 500), même dans un navigateur, le 28 décembre 2026
+    alert: Regarder la page une fois par mois
+  - name: ARQ
+    provider: ashby
+    board: arq
+  - name: Kapital Bank
+    provider: manual
+    careers_url: https://kapital.com/
+    reason: Pas de liste d'offres sur le site. Banque mexicaine
+    alert: Regarder la page une fois par mois
+  - name: Deepgram
+    provider: ashby
+    board: Deepgram
+  - name: HappyRobot
+    provider: ashby
+    board: happyrobot.ai
+  - name: Alpaca
+    provider: greenhouse
+    board: alpaca
+  - name: Substack
+    provider: ashby
+    board: substack
+  - name: Reducto
+    provider: ashby
+    board: reducto
+  - name: OneChronos
+    provider: liste_html
+    url: https://www.onechronos.com/careers/
+    motif: |-
+      <a\b[^>]*\bhref="(?P<url>/pdfs/(?P<id>[^"]+)\.pdf)"[^>]*><li\b[^>]*><div><h3\b[^>]*>(?P<title>[^<]+)</h3>
+      (?:<h4\b[^>]*>(?P<location>[^<]+)</h4>)?
+  - name: RADAR
+    provider: greenhouse
+    board: radar
+  - name: Speak
+    provider: ashby
+    board: speak
+  - name: Blacksmith
+    provider: ashby
+    board: Blacksmith
+  - name: Avoca
+    provider: ashby
+    board: avoca
+  - name: Firecrawl
+    provider: ashby
+    board: firecrawl
+  - name: BioRender
+    provider: ashby
+    board: biorender-inc
+  - name: Juicebox
+    provider: ashby
+    board: juicebox
+  - name: Candid Health
+    provider: ashby
+    board: candidhealth
+  - name: Outset
+    provider: ashby
+    board: outset
+  - name: Taktile
+    provider: ashby
+    board: taktile
+  - name: Rescale
+    provider: ashby
+    board: rescale
+  - name: Numeral
+    provider: ashby
+    board: numeral
+  - name: Tennr
+    provider: ashby
+    board: tennr
+  - name: Latent
+    provider: ashby
+    board: latent
+  - name: AssemblyAI
+    provider: greenhouse
+    board: assemblyai
+  - name: Infisical
+    provider: ashby
+    board: infisical
+  - name: AtoB
+    provider: ashby
+    board: atob
+  - name: Canary Technologies
+    provider: lever
+    company: canarytechnologies
+  - name: CoLab
+    provider: greenhouse
+    board: colabsoftware
+  - name: Encord
+    provider: ashby
+    board: encord
+  - name: Bretton AI
+    provider: ashby
+    board: brettonai
+  - name: Greptile
+    provider: ashby
+    board: greptile
+  - name: PermitFlow
+    provider: ashby
+    board: permitflow
+  - name: Astro Mechanica
+    provider: ashby
+    board: Astro-Mechanica
+  - name: Ollama
+    provider: ashby
+    board: ollama
+  - name: Aspora
+    provider: manual
+    careers_url: https://aspora.notion.site/Careers-at-Aspora-2c41ab62faf580d782c9db3e06ccb605
+    reason: Offres sur une page Notion en JavaScript
+    alert: Regarder la page une fois par mois
+  - name: David AI
+    provider: ashby
+    board: david-ai
+  - name: RevenueCat
+    provider: ashby
+    board: revenuecat
+  - name: Intelligence
+    provider: ashby
+    board: intelligence
+  - name: Novig
+    provider: ashby
+    board: novig
+  - name: Nabla Bio
+    provider: manual
+    careers_url: https://jobs.gem.com/nabla-bio
+    reason: Portail Gem en panne (HTTP 503) le 28 décembre 2026, plateforme pas encore gérée par le bot
+    alert: Regarder la page une fois par mois
+  - name: Curri
+    provider: ashby
+    board: curri
+  - name: Stepful
+    provider: ashby
+    board: Stepful
+  - name: Remora
+    provider: greenhouse
+    board: remoracarbon
+  - name: Vapi
+    provider: ashby
+    board: vapi
+  - name: Bland AI
+    provider: ashby
+    board: bland
+  - name: Heart Aerospace
+    provider: greenhouse
+    board: heartaerospace
+  - name: Breadfast
+    provider: manual
+    careers_url: https://www.breadfast.com/careers/
+    reason: Pas de liste d'offres lisible sur le site. Entreprise égyptienne
+    alert: Regarder la page une fois par mois
+  - name: Mintlify
+    provider: ashby
+    board: mintlify
+  - name: Atlas
+    provider: ashby
+    board: atlas
+  - name: Sygaldry Technologies
+    provider: ashby
+    board: sygaldry-technologies
+  - name: Singularity
+    provider: rippling
+    board: singularity-defense
+  - name: Diode Computers
+    provider: ashby
+    board: Diode
+  - name: Campfire
+    provider: ashby
+    board: campfire
+  - name: OpenCode
+    provider: manual
+    careers_url: https://anoma.ly/
+    reason: Pas de page carrières sur le site d'OpenCode ni sur celui d'Anomaly, son éditeur
+    alert: Regarder la page une fois par mois
+  - name: Solve Intelligence
+    provider: ashby
+    board: solveintelligence
+  - name: Pylon
+    provider: ashby
+    board: pylon-labs
+  - name: Giga
+    provider: ashby
+    board: gigaml
+  - name: Salient
+    provider: ashby
+    board: salient
+  - name: Atum Works
+    provider: ashby
+    board: atumworks

@@ -20,7 +20,7 @@ et 26 suivies à la main ; `notation/notes.json` : 126 offres illisibles).
 | [5. Déjà couvertes ailleurs](#5-déjà-couvertes-ailleurs) | pas bloquées : leurs offres arrivent par une autre entreprise | 2 entreprises |
 | [6. Liste lue, texte des offres bloqué](#6-liste-lue-texte-des-offres-bloqué) | le bot voit l'offre mais ne peut pas lire l'annonce | 126 offres (IBM, RTX) |
 | [7. Accès partiel, passage par le sitemap](#7-accès-partiel-passage-par-le-sitemap) | une partie du site est interdite, le bot lit le sitemap autorisé | 4 entreprises |
-| [8. Pas encore trouvées](#8-pas-encore-trouvées) | aucune source trouvée pour l'instant, pas dans `config.yaml` | 16 entreprises |
+| [8. Pas encore trouvées](#8-pas-encore-trouvées) | aucune source trouvée pour l'instant, pas dans `config.yaml` | 15 entreprises |
 
 Les types 1 à 5 sont les entreprises `provider: manual` de `config.yaml` : aucune requête, elles
 apparaissent dans `--status` et `/status` avec leur raison.
@@ -118,7 +118,6 @@ plateforme non supportée). Pour en ajouter une, trouvez l'URL « Apply » d'une
 | Millennium | Workday `mlp` / wd5 existe, mais le site `mlpcareers` est vide ; vrai site inconnu |
 | Bloomberg | tenant Workday `bloomberg` (wd1) existant, aucun site trouvé |
 | Electronic Arts | jobs.ea.com / ea.gr8people.com (Avature / gr8people, non supporté) |
-| Rippling | ATS maison (Rippling ATS) |
 | American Express, Citadel, Citadel Securities, Two Sigma, D. E. Shaw, Susquehanna (SIG), Goldman Sachs, UBS | site carrières maison |
 
 ## Employeurs franciliens suivis à la main (16 décembre 2026)
@@ -127,11 +126,10 @@ Ces portails figurent dans `config.yaml` et dans `--status`. Une source automati
 
 | Entreprise | Résultat de la vérification |
 |---|---|
-| [Parrot](https://www.jobteaser.com/fr/companies/parrot/job-offers) | La page publique des stages sur JobTeaser renvoie un HTTP 403 au bot. |
 | [SNCF Connect & Tech](https://www.sncf-connect-tech.fr/fr/offres-emploi/) | Le portail carrières renvoie un HTTP 403 avec protection anti-bot. |
 | [BNP Paribas](https://group.bnpparibas/emploi-carriere/toutes-offres-emploi/informatique) | Le portail carrières renvoie un HTTP 403 au bot. |
 | [Viveris](https://www.viveris.fr/nous-rejoindre/) | Le sitemap ne fournit que des identifiants, sans les titres ni les lieux. |
-| [Enchanted Tools](https://enchanted.tools/jobs/) | Le portail d'offres est rendu en JavaScript et son sitemap ne contient pas les annonces. |
+| [Enchanted Tools](https://enchanted.tools/jobs/) | En liquidation judiciaire depuis le 1er décembre 2026, repreneur recherché. Portail d'offres en JavaScript. |
 | [Leboncoin](https://leboncoincorporate.com/rejoignez-nous/) | Le portail HiBob est rendu en JavaScript. Le site institutionnel affiche une sélection d'offres. |
 | [Groupe BPCE](https://recrutement.bpce.fr/) | Le portail Groupe repose sur une application JavaScript. Pas de flux vérifié. |
 | [RTE](https://www.rte-france.com/carrieres/recrutement) | Le portail qui liste les offres est inaccessible au client du bot. |
@@ -204,6 +202,56 @@ Deloitte, PwC, EY, KPMG, Wavestone, Sia, Artefact, Ekimetrics.
 | [L.E.K. Consulting](https://www.lek.com/careers) | Le portail tal.net limite fortement les robots (`robots.txt`) |
 | [Simon-Kucher](https://www.simon-kucher.com/en/careers) | Liste chargée en JavaScript par Cornerstone, sans source publique |
 | [Mars & Co](https://www.marsandco.com/careers/) | Pas de liste d'offres, candidature par formulaire |
+
+## Robotique et deeptech suivies à la main (27 décembre 2026)
+
+| Entreprise | Raison |
+|---|---|
+| [UMA](https://app.dover.com/jobs/uma) | Portail Dover en JavaScript ; `robots.txt` interdit son API |
+| [Korben](https://www.welcometothejungle.com/fr/companies-v1/korben-for-people) | Offres publiées seulement sur Welcome to the Jungle, sans flux public |
+| [Movu Robotics (ex-ifollow)](https://ifollow.fr/) | Pas de liste d'offres sur le site français ; ifollow fait partie de Movu Robotics |
+| [Fuzzy Logic Robotics](https://flr.io/spontaneous-application) | Candidature spontanée uniquement |
+| [Cook-e](https://www.cook-e.com/) | Pas de liste d'offres sur le site |
+| [Geoflex](https://www.geoflex.xyz/join-us-at-geoflex/) | Les offres sont hébergées chez un cabinet de recrutement externe |
+| [Afléa](https://aflea.fr/) | Pas de liste d'offres sur le site, candidature par e-mail |
+| [Exwayz](https://exwayz.fr/jobs/) | Aucune offre ouverte le 27 décembre 2026, candidature spontanée possible |
+| [Actronika](https://www.actronika.com/) | Le site refuse les robots (HTTP 403) |
+| [Adaxis](https://adaxis.eu/) | Le site refuse les robots (HTTP 403) |
+| [SpiraTec](https://jobs.spiratec.com/fr/) | Portail surtout allemand, page française sans offre lisible |
+| [Watertracks](https://watertracks.fr/) | Pas de liste d'offres sur le site |
+| [Turgis Gaillard](https://www.turgisgaillard.com/) | Pas de liste d'offres sur le site |
+| [Physikal AI](https://physikal.ai/) | Pas de liste d'offres sur le site |
+| [Devialet](https://www.devialet.com/en-ch/about-us/careers/) | Le site refuse les robots (HTTP 403) |
+| [Actility (Netmore)](https://netmoregroup.careers.haileyhr.app/) | Rachetée par Netmore, portail HaileyHR sans flux vérifié |
+| [Lifeaz](https://www.lifeaz.com/) | Pas de liste d'offres sur le site |
+| [Mallow](https://mallow.fr/) | Pas de liste d'offres sur le site |
+| [Moon Surgical](https://moonsurgical.notion.site/Moon-Surgical-Jobs-Board-7a646bb4294a417d96d93875bddb4998) | Offres sur une page Notion en JavaScript ; `robots.txt` interdit l'ancien portail |
+| [Ganymed Robotics](https://www.welcometothejungle.com/fr/companies/ganymed-robotics) | Offres publiées seulement sur Welcome to the Jungle, sans flux public |
+| [SafeHeal](https://www.safeheal.com/company/) | Pas de liste d'offres sur le site |
+| [Echosens](https://www.welcometothejungle.com/fr/companies/echosens/jobs) | Offres publiées seulement sur Welcome to the Jungle, sans flux public |
+| [Hummink](https://www.hummink.com/) | Pas de liste d'offres sur le site |
+| [Skynopy](https://skynopy.notion.site/Careers-at-Skynopy-5ef425abc1844855a31efee29604e4b3) | Offres sur une page Notion en JavaScript |
+| [ArcSpace](https://amjobs.arts-et-metiers.asso.fr/company/2087/arcspace/) | Pas de liste d'offres sur le site |
+| [Sirius Space Services](https://www.sirius-space.com/careers) | Les annonces sont hébergées par L'Industrie recrute, qui ne répond pas au bot |
+| [Koolboks](https://www.koolboks.com/) | Pas de liste d'offres sur le site |
+| [Jimmy](https://www.jimmy-energy.eu/carrieres) | La liste d'offres est chargée en JavaScript, pas de flux public (Jarvi) |
+
+Pas ajoutées : MIP Robotics (liquidée en 2022), Interhaptics et BOXY (sites injoignables), Intento Design (son
+site affiche désormais de la publicité pour un jeu d'argent), Eliport (son site n'est plus celui de l'entreprise),
+Rift (site officiel et page d'offres introuvables).
+
+## Y Combinator Top 100 suivies à la main (28 décembre 2026)
+
+| Entreprise | Raison |
+|---|---|
+| [Zepto](https://www.zepto.com/careers) | Le site renvoie une page vide aux robots (HTTP 202). Postes surtout en Inde |
+| [Model ML](https://app.nodi.global/company/Model%20ML) | La liste d'offres est chargée en JavaScript (Nodi), pas de flux public |
+| [Tractian](https://careers.tractian.com/jobs) | Le site carrières est en erreur (HTTP 500), même dans un navigateur, le 28 décembre 2026 |
+| [Kapital Bank](https://kapital.com/) | Pas de liste d'offres sur le site. Banque mexicaine |
+| [Aspora](https://aspora.notion.site/Careers-at-Aspora-2c41ab62faf580d782c9db3e06ccb605) | Offres sur une page Notion en JavaScript |
+| [Nabla Bio](https://jobs.gem.com/nabla-bio) | Portail Gem en panne (HTTP 503) le 28 décembre 2026, plateforme pas encore gérée par le bot |
+| [Breadfast](https://www.breadfast.com/careers/) | Pas de liste d'offres lisible sur le site. Entreprise égyptienne |
+| [OpenCode](https://anoma.ly/) | Pas de page carrières sur le site d'OpenCode ni sur celui d'Anomaly, son éditeur |
 
 ## Mettre ce document à jour
 
