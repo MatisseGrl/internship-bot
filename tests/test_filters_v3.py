@@ -12,6 +12,7 @@ from internbot.filters_v3 import (
     classify_title,
     matches_query,
     norm,
+    tech_a_paris,
 )
 
 
@@ -299,3 +300,41 @@ def test_codes_pays_ne_sont_pas_des_etats(lieu: str) -> None:
 )
 def test_titres_tech_francais(titre: str) -> None:
     assert classify_title(titre, FilterConfig()).status == NOTIFY
+
+
+@pytest.mark.parametrize(
+    "titre",
+    [
+        "Account Executive, Early Stage - UK&I",
+        "Software Engineer, Early-Stage Startups",
+        "Senior Manager, Global Late-Stage Partnering (Business Development)",
+        "Stage Responsible Engineer (RE)",
+        "Stage Responsible Engineer, Sr. - New Glenn Second Stage (Gen 1.1)",
+        "Sr Vehicle Systems Engineer - New Glenn Stage 2",
+        "Propulsion Engineer, Stage Systems (Starship)",
+        "Sr Manager, Vehicle Test, Transfer Stage",
+        "Sr. Mechanical Design Engineer - Wafer Positioning/Motion Stages",
+    ],
+)
+def test_stage_anglais_n_est_pas_un_stage(titre: str) -> None:
+    assert classify_title(titre, FilterConfig()).reason == "pas un stage"
+
+
+@pytest.mark.parametrize(
+    "titre",
+    [
+        "Software Engineer Intern, Early Stage",
+        "Software Engineering Intern (Starship)",
+        "Stage - Software Engineer, early-stage startup",
+        "Software Engineer Growth - Stage",
+        "Développeur Python Paris Stage 1",
+        "Stage Systems Engineer Python",
+    ],
+)
+def test_vrais_stages_gardes_malgre_un_mot_anglais(titre: str) -> None:
+    assert classify_title(titre, FilterConfig()).status == NOTIFY
+
+
+def test_stage_anglais_sans_lieu_reste_soumis_au_tri() -> None:
+    assert not tech_a_paris("Software Engineer Intern, Early Stage", "", ZONES_MATISSE)
+    assert tech_a_paris("Stage Software Engineer", "", ZONES_MATISSE)

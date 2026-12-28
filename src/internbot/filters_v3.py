@@ -46,6 +46,15 @@ INTERN = ["intern", "interns", "internship", "internships", "stage", "stagiaire"
           "summer analyst", "placement", "industrial placement", "apprenti",
           "alternance", "alternant"]
 
+# « stage » anglais : maturité d'une start-up, étage de fusée, platine mécanique. Seules les
+# tournures sans ambiguïté y sont : « Growth - Stage » ou « Stage 1 » sont aussi français.
+_FAUX_STAGE = re.compile(
+    r" (?:(?:early|late|multi|upper|lower|first|second|transfer|wafer|motion|positioning) stages?"
+    r"|stage responsible engineer)(?= )"
+)
+# Chez les fabricants de fusées, tout « stage » du titre est un étage (« New Glenn Stage 2 »).
+FUSEES = ["starship", "new glenn"]
+
 # IA : priorité n°1 (alerte + ⭐), gagne contre le hardware si software présent
 AI = ["ai", "artificial intelligence", "machine learning", "ml", "deep learning",
       "genai", "generative", "llm", "llms", "nlp", "computer vision",
@@ -308,6 +317,13 @@ class Verdict:
 
 # ---------------------------------------------------------- classement ----
 
+def sans_faux_stage(t: str) -> str:
+    """Titre normalisé sans les « stage » anglais, qui ne veulent pas dire internship."""
+    if has(t, FUSEES):
+        return re.sub(r" stages?(?= )", "", t)
+    return _FAUX_STAGE.sub("", t)
+
+
 def is_phd_only(t: str) -> bool:
     return bool(has(t, PHD)) and not has(t, NON_PHD_LEVEL)
 
@@ -325,7 +341,7 @@ def hors_saison(t: str) -> str | None:
 
 def classify_title(title: str, cfg: FilterConfig) -> Verdict:
     t = norm(title)
-    if not has(t, INTERN):
+    if not has(sans_faux_stage(t), INTERN):
         return Verdict(DROP, "pas un stage")
     if is_phd_only(t):
         return Verdict(DROP, "PhD uniquement")
@@ -401,7 +417,7 @@ def tech_a_paris(title: str, location: str, cfg: FilterConfig) -> bool:
     if has(t, FIN_ETUDES):
         return False
     if not location.strip():
-        return bool(has(t, ["stage", "stagiaire"]))
+        return bool(has(sans_faux_stage(t), ["stage", "stagiaire"]))
     villes = ["london", "londres", "newcastle"]
     return est_ile_de_france(location) or bool(has(norm(location), villes))
 
