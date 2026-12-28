@@ -1,83 +1,85 @@
-# internbot
+# Internship Bot
 
 [![Tests](https://github.com/MatisseGrl/internship-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/MatisseGrl/internship-bot/actions/workflows/tests.yml)
 
-Un bot qui surveille les sites carrières de plus de 540 entreprises et envoie sur Telegram
-chaque nouvelle offre de stage qui correspond à mes critères. Il tourne seul sur GitHub Actions.
-Les offres sont ensuite notées et classées dans une base Supabase.
+**A bot that watches the career sites of 700+ companies and sends me every new internship that matches my criteria on Telegram.**
+It runs unattended on GitHub Actions. Postings are then scored and ranked in a Postgres database.
 
 ```
 🆕 Salesforce
 Summer 2027 Intern - Software Engineer
 📍 California - San Francisco · California - Palo Alto · New York - New York · …
 📅 2026-08-31
-🔗 Voir l'offre
+🔗 View posting
 ```
 
-## Fonctionnement
+*Example alert, translated: the bot writes to me in French.*
+
+## Why I built it
+
+Internships open at different times on hundreds of separate sites, and the good ones close fast.
+Job boards are late or noisy, so I went straight to the source: each company's own career site.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Sites carrières] --> B[Bot Python<br>GitHub Actions]
-    B --> C[Filtre 1<br>métier, lieu, année]
-    C --> D[Alertes Telegram]
-    C --> E[(Supabase)]
-    E --> F[Notation<br>intérêt, compétences, réalisme]
-    F --> G[Filtre 2<br>dates, durée, lieu]
-    G --> H[Offres classées<br>et suivi]
+    A[Career sites] --> B[Python bot<br>GitHub Actions]
+    B --> C[Filter 1<br>role, location, year]
+    C --> D[Telegram alerts]
+    C --> E[(Supabase<br>Postgres)]
+    E --> F[Scoring<br>interest, skills, realism]
+    F --> G[Filter 2<br>dates, duration, location]
+    G --> H[Ranked postings<br>and tracking]
 ```
 
-1. **Collecte.** Un module par plateforme : Workday, Greenhouse, Lever, Ashby, SmartRecruiters,
-   Eightfold, Oracle HCM et d'autres. Les sites qui refusent les robots sont suivis à la main.
-2. **Filtre 1.** Des règles sur le titre et le lieu écartent ce qui est hors sujet.
-3. **Alertes.** Telegram pour les nouvelles offres. Un relais Cloudflare répond aux commandes
-   `/offres`, `/refresh` et `/statut`.
-4. **Notation.** Trois notes de 1 à 5, chacune justifiée par une citation exacte de l'annonce.
-   Les règles sont dans [GRILLE_V2.md](notation/GRILLE_V2.md).
-5. **Classement.** Des vues SQL donnent les offres encore ouvertes auxquelles postuler.
+1. **Collect.** One module per hiring platform: Workday, Greenhouse, Lever, Ashby, SmartRecruiters, Eightfold, Oracle HCM and more. Sites that refuse bots are followed by hand.
+2. **Filter.** Rules on the title and location remove irrelevant postings.
+3. **Alert.** New matches go to Telegram. A Cloudflare Worker answers the `/offres` (postings), `/refresh` and `/statut` (status) commands.
+4. **Score.** Each posting gets three grades from 1 to 5, each backed by an exact quote from the posting.
+5. **Rank.** SQL views list the open postings worth applying to.
 
-## Garanties
+## Design guarantees
 
-- **Pas d'avalanche** : au premier passage d'une entreprise, ses offres sont enregistrées sans alerte.
-- **Pas de doublon** : une offre est identifiée par son entreprise et son numéro.
-- **Pas d'offre perdue** : elle n'est marquée vue qu'après un envoi réussi.
-- **Pannes isolées** : un site qui échoue ne bloque pas les autres.
-- **Respect des sites** : une requête à la fois, délai par domaine, aucun contournement d'anti-bot.
-
-## Technique
-
-Python 3.11+ (`requests`, `pydantic`), Supabase (Postgres), Cloudflare Workers (JavaScript).
-Tests sans réseau avec `pytest`, contrôle avec `ruff` et `mypy` strict.
-
-| Dossier | Contenu |
+| Guarantee | How |
 |---|---|
-| [`src/internbot/`](src/internbot) | le bot : collecte, filtres, notifications, état |
-| [`tests/`](tests) | tests et réponses de sites enregistrées |
-| [`worker/`](worker) | relais Cloudflare pour les commandes Telegram |
-| [`supabase/migrations/`](supabase/migrations) | schéma de la base |
-| [`notation/`](notation) | règles de notation et notes utilisées par `/offres` |
-| [`agent_local/`](agent_local) | outils locaux : suivi des candidatures, synchro |
-| [`docs/`](docs) | guide, avancement, sites bloqués, archives |
-| [`config.yaml`](config.yaml) | entreprises surveillées et filtres |
+| No flood of alerts | The first time a company is checked, its postings are saved silently |
+| No duplicates | A posting is identified by its company and its ID |
+| No lost posting | It is marked as seen only after the message was sent |
+| Isolated failures | One broken site never blocks the others |
+| Polite scraping | One request at a time, a delay per domain, no anti-bot workaround |
 
-La branche `state` est la mémoire du bot : il y écrit seul les offres déjà vues.
+## Tech stack
 
-## Essayer
+- **Bot:** Python 3.11+, `requests`, `pydantic`
+- **Infrastructure:** GitHub Actions, Supabase (Postgres), Cloudflare Workers (JavaScript)
+- **Quality:** `pytest` with no network access, `ruff`, `mypy` in strict mode, CI on every push
+
+| Folder | Content |
+|---|---|
+| [`src/internbot/`](src/internbot) | The bot: collection, filters, notifications, state |
+| [`tests/`](tests) | Tests and recorded site responses |
+| [`worker/`](worker) | Cloudflare relay for the Telegram commands |
+| [`supabase/migrations/`](supabase/migrations) | Database schema |
+| [`notation/`](notation) | Scoring rules |
+| [`agent_local/`](agent_local) | Local tools: application tracking, sync |
+| [`config.yaml`](config.yaml) | Companies and filters |
+
+The `state` branch is the bot's memory: it stores the postings already seen.
+
+## Try it
 
 ```bash
 git clone https://github.com/MatisseGrl/internship-bot.git
 cd internship-bot
 python -m venv .venv
-source .venv/bin/activate              # Windows : .venv\Scripts\activate
+source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-python -m internbot run --dry-run --company Salesforce   # n'envoie et n'écrit rien
+python -m internbot run --dry-run --company Salesforce   # sends and writes nothing
 pytest
 ```
 
 ## Documentation
 
-- [Guide complet](docs/GUIDE.md) : installation, configuration, déploiement, dépannage
-- [Règles de notation](notation/GRILLE_V2.md)
-- [Sites bloqués](docs/SITES_BLOQUES.md) : ce que le bot ne lit pas, et pourquoi
-- [Recherche sur les faux positifs](docs/RECHERCHE_FAUX_POSITIFS.md) : mesures du tri automatique
-- [Avancement](docs/STATUS.md)
+Code comments and detailed docs are in French:
+[full guide](docs/GUIDE.md) · [scoring rules](notation/GRILLE_V2.md) · [blocked sites](docs/SITES_BLOQUES.md) · [false-positive study](docs/RECHERCHE_FAUX_POSITIFS.md)
