@@ -7,7 +7,7 @@ Règle du projet : le bot ne contourne aucun CAPTCHA ni aucune protection anti-b
 bloquée donne une erreur, et l'offre ou l'entreprise est suivie à la main.
 
 Dernière vérification : 15 octobre 2026 (`config.yaml` : 216 entreprises, dont 190 automatiques
-et 26 suivies à la main ; `notation/notes.json` : 126 offres illisibles).
+et 26 suivies à la main ; 126 offres illisibles à cette date).
 
 ## Résumé
 
@@ -87,8 +87,8 @@ anti-bot.
 ## 6. Liste lue, texte des offres bloqué
 
 Le bot trouve ces offres (elles sont dans `/offres`), mais la page de l'annonce ne se lit pas.
-Elles ont le statut `illisible` dans `notation/notes.json` et restent visibles, à trier à la main.
-Le même cas donne une ligne `erreur` dans `--a-noter` et `--exporter-textes`.
+Elles restent visibles, à trier à la main.
+Le même cas donne une ligne `erreur` dans `--exporter-textes`.
 
 | Entreprise | Offres | Blocage | Que faire |
 |---|---|---|---|
@@ -259,4 +259,4 @@ Rift (site officiel et page d'offres introuvables).
   `careers_url`, `reason`, `alert`) **et** dans la bonne section ici. Un test
   (`tests/test_docs.py`) échoue si une entreprise `manual` de `config.yaml` manque ici.
 - Entreprise de la section 8 ajoutée à `config.yaml` : la retirer d'ici.
-- Offres illisibles : recompter avec le statut `illisible` de `notation/notes.json`.
+- Offres illisibles : recompter avec les lignes `erreur` de `--exporter-textes`.

@@ -9,7 +9,6 @@ import pytest
 
 from internbot.errors import ProviderError
 from internbot.releve import VALABLE, Releve, relever
-from internbot.tri import ModeleTri
 from tests.conftest import FakeProvider, make_http
 from tests.test_runner import NOW, RecordingNotifier, config, job, run
 
@@ -75,24 +74,10 @@ def test_echec_garde_le_releve_precedent_et_sa_date(tmp_path: Path) -> None:
     assert data["B"]["updated_at"] == (NOW + timedelta(days=1)).isoformat()
 
 
-def test_scores_repris_sans_relire_ni_publier_le_texte(tmp_path: Path) -> None:
-    cfg = config()
-    FakeProvider.jobs["Acme"] = [
-        job("1", title="Software Engineering Intern 2027", location="Austin, TX")
-    ]
-    tri = ModeleTri.load(Path(__file__).parents[1] / "notation" / "tri_tfidf.json.gz")
-    lus: list[str] = []
-
-    def texte(j) -> str:  # type: ignore[no-untyped-def]
-        lus.append(j.job_id)
-        return "texte confidentiel python"
-
-    path = ecrire(tmp_path, cfg, tri=tri, texte=texte)
-    ecrire(tmp_path, cfg, NOW + timedelta(days=1), tri=tri, texte=texte)
-    assert lus == ["1"]
-    assert "confidentiel" not in path.read_text(encoding="utf-8")
-    assert Releve.load(path).score("Acme", "1", tri.version) is not None
-    assert Releve.load(path).score("Acme", "1", "autre") is None
+def test_releve_sans_texte_ni_score(tmp_path: Path) -> None:
+    FakeProvider.jobs["Acme"] = [job("1", title="Software Engineering Intern 2027")]
+    entree = Releve.load(ecrire(tmp_path, config())).companies["Acme"]
+    assert set(entree) == {"updated_at", "jobs"}
 
 
 def test_releve_interrompu_reprend_ou_il_s_est_arrete(tmp_path: Path) -> None:

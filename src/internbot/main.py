@@ -30,14 +30,12 @@ from internbot.discover import render_report, run_discovery
 from internbot.errors import ConfigError
 from internbot.http import HttpClient
 from internbot.models import Job
-from internbot.notation import Notation, importer, load_entreprises
 from internbot.notifiers import ConsoleNotifier, Notifier, TelegramNotifier
 from internbot.providers import get_provider_class
 from internbot.releve import Releve, relever
 from internbot.runner import Runner
 from internbot.snapshot import build_health, load_snapshot, snapshot_jobs
 from internbot.storage import StateStore
-from internbot.tri import ModeleTri
 
 log = logging.getLogger("internbot")
 
@@ -89,31 +87,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--discover-file", metavar="PATH", help="liste d'entreprises, une par ligne")
     p.add_argument("--discover-out", metavar="PATH", help="écrit le YAML découvert dans ce fichier")
     p.add_argument(
-        "--a-noter",
-        metavar="DOSSIER",
-        help="exporte le texte des offres ouvertes pas encore notées (DOSSIER/offres.jsonl)",
-    )
-    p.add_argument(
         "--exporter-textes",
         metavar="SELECTION",
-        help="exporte le texte des offres listées dans SELECTION (JSONL company/job_id), "
-        "notées ou non, dans le fichier --sortie",
+        help="exporte le texte des offres listées dans SELECTION (JSONL company/job_id) "
+        "dans le fichier --sortie",
     )
     p.add_argument("--sortie", metavar="FICHIER", help="avec --exporter-textes : JSONL produit")
     p.add_argument(
         "--relancer-erreurs",
         action="store_true",
         help="avec --exporter-textes : relit aussi les offres en erreur dans --sortie",
-    )
-    p.add_argument(
-        "--importer-notes",
-        metavar="DOSSIER",
-        help="applique les notes DOSSIER/notes*.jsonl à notation/notes.json",
-    )
-    p.add_argument(
-        "--simulation",
-        action="store_true",
-        help="avec --importer-notes : vérifie les notes et affiche les verdicts sans rien écrire",
     )
     p.add_argument("--company", metavar="NAME", help="ne traiter qu'une entreprise (debug)")
     p.add_argument(
@@ -300,39 +283,6 @@ def cmd_test_notify(cfg: AppConfig) -> int:
     return EXIT_FAILURE
 
 
-def notation_dir(args: argparse.Namespace) -> Path:
-    """`notation/` vit à côté de config.yaml (versionné sur main, lu par le bot en CI)."""
-    return Path(args.config).resolve().parent / "notation"
-
-
-def cmd_a_noter(cfg: AppConfig, args: argparse.Namespace) -> int:
-    """Exporte le texte des offres ouvertes (current.json) pas encore notées.
-
-    Reprend là où il s'était arrêté : les offres déjà présentes dans offres.jsonl sont sautées.
-    """
-    out_dir = Path(args.a_noter)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "offres.jsonl"
-    done = {(o["company"], o["job_id"]) for o in read_jsonl(out)}
-    notation = Notation.load(notation_dir(args) / "notes.json")
-    snapshot = load_snapshot(Path(args.state).with_name("current.json"))
-    queue = _alterner(
-        [
-            job
-            for job in snapshot_jobs(snapshot)
-            if (not args.company or job.company.casefold() == args.company.casefold())
-            and not notation.est_notee(*job.key)
-            and job.key not in done
-        ]
-    )
-    log.info("%d offre(s) à exporter (%d déjà dans %s).", len(queue), len(done), out)
-    fetcher = DescriptionFetcher(make_http(cfg), {c.name: c for c in cfg.companies})
-    with out.open("a", encoding="utf-8", newline="\n") as fh:
-        failures = _ecrire_textes(fh, queue, fetcher)
-    log.info("Export terminé : %d offre(s), dont %d illisible(s).", len(queue), failures)
-    return EXIT_OK
-
-
 def _alterner(jobs: list[Job]) -> list[Job]:
     """Offres prises entreprise par entreprise en alternance : le délai par domaine ne bloque
     pas tout l'export sur un seul site."""
@@ -386,9 +336,8 @@ def read_selection(path: Path) -> list[tuple[str, str]]:
 def cmd_exporter_textes(cfg: AppConfig, args: argparse.Namespace) -> int:
     """Exporte le texte complet d'offres choisies (pour l'agent de candidatures).
 
-    Contrairement à --a-noter, les offres déjà notées sont exportées aussi : seule compte la
-    sélection. Une offre absente de current.json donne une ligne `erreur` sans lien, sans
-    requête. Reprise : une offre déjà lue dans --sortie (texte, ou erreur de lecture sauf
+    Seule compte la sélection. Une offre absente de current.json donne une ligne `erreur` sans
+    lien, sans requête. Reprise : une offre déjà lue dans --sortie (texte, ou erreur de lecture sauf
     avec --relancer-erreurs) n'est pas retéléchargée ; une offre absente est recherchée de
     nouveau (ça ne coûte rien). En fin d'export, le fichier est compacté : une ligne par
     offre, la plus récente.
@@ -452,34 +401,6 @@ def _compacter(path: Path) -> None:
     os.replace(tmp, path)
 
 
-def cmd_importer_notes(cfg: AppConfig, args: argparse.Namespace) -> int:
-    """Valide les notes (citations comprises) et met à jour notation/notes.json."""
-    src = Path(args.importer_notes)
-    folder = notation_dir(args)
-    notation = Notation.load(folder / "notes.json")
-    entreprises = load_entreprises(folder / "entreprises.yaml")
-    notes = [n for path in sorted(src.glob("notes*.jsonl")) for n in read_jsonl(path)]
-    report = importer(notation, read_jsonl(src / "offres.jsonl"), notes, entreprises)
-    for error in report.erreurs:
-        log.error("Note refusée : %s", error)
-    if args.simulation:
-        for company, title, statut, score in report.verdicts:
-            print(f"{statut:<11} {'' if score is None else score:>3}  {company} — {title}")
-    else:
-        notation.save()
-    log.info(
-        "%d note(s) lue(s) ; verdicts %s : %s ; %d refusée(s).%s",
-        len(notes),
-        "calculés" if args.simulation else "appliqués",
-        ", ".join(f"{k} {v}" for k, v in sorted(report.statuts.items())) or "aucun",
-        len(report.erreurs),
-        " Simulation : rien n'a été écrit."
-        if args.simulation
-        else f" {len(notation)} offre(s) dans {notation.path}.",
-    )
-    return EXIT_FAILURE if report.erreurs else EXIT_OK
-
-
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         return []
@@ -493,24 +414,15 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def load_tri(args: argparse.Namespace) -> ModeleTri | None:
-    """Tri automatique des offres non notées (modèle figé, absent = désactivé)."""
-    modele = notation_dir(args) / "tri_tfidf.json.gz"
-    return ModeleTri.load(modele) if modele.is_file() else None
-
-
 def cmd_relever(cfg: AppConfig, args: argparse.Namespace) -> int:
     companies = select_companies(cfg, args.company, args.provider)
     http = make_http(cfg)
-    fetcher = DescriptionFetcher(http, {c.name: c for c in cfg.companies})
     lues, echecs = relever(
         cfg,
         companies,
         http,
         Path(args.relever),
         _now(),
-        tri=load_tri(args),
-        texte=lambda job: fetcher.fetch(job).text,
     )
     log.info("Relevé : %d entreprise(s) lue(s), %d échec(s).", lues, echecs)
     return EXIT_OK if lues else EXIT_FAILURE
@@ -526,7 +438,6 @@ def cmd_run(cfg: AppConfig, args: argparse.Namespace) -> int:
     if args.dry_run:
         state.path = None  # garde-fou : impossible d'écrire l'état en dry-run
     http = make_http(cfg)
-    fetcher = DescriptionFetcher(http, {c.name: c for c in cfg.companies})
     runner = Runner(
         cfg,
         state,
@@ -537,9 +448,6 @@ def cmd_run(cfg: AppConfig, args: argparse.Namespace) -> int:
         send_all=args.send_all,
         # current.json vit à côté de state.json (branche `state` en CI).
         snapshot_path=Path(args.state).with_name("current.json"),
-        notation=Notation.load(notation_dir(args) / "notes.json"),
-        tri=load_tri(args),
-        texte=lambda job: fetcher.fetch(job).text,
         releve=Releve.load(Path(args.releve)) if args.releve else None,
     )
     report = runner.run(companies)
@@ -565,12 +473,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_status(cfg, args)
         if args.test_notify:
             return cmd_test_notify(cfg)
-        if args.a_noter:
-            return cmd_a_noter(cfg, args)
         if args.exporter_textes:
             return cmd_exporter_textes(cfg, args)
-        if args.importer_notes:
-            return cmd_importer_notes(cfg, args)
         if args.relever:
             return cmd_relever(cfg, args)
         return cmd_run(cfg, args)

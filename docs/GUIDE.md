@@ -127,50 +127,20 @@ Filtres spécifiques à une entreprise (surcharge champ par champ) :
 > seul récap (« 🔁 Nouveau filtre : … »). Les anciennes clés `title_include`, `keywords_any`,
 > `locations_include`, `locations_exclude` sont ignorées (avertissement au chargement).
 
-### Notation des offres (grille de Matisse)
+### Notation des offres
 
-Après le filtre v3, chaque offre ouverte est notée avec la grille de `notation/GRILLE.md`
-(Fit rôle ×45, Écosystème SF ×20, Pont vers SF ×20, Apprentissage ×15, score /100, seuil 65).
-Le bot n'appelle aucun modèle d'IA : la notation se fait en session Claude Code, en lisant le
-texte complet de chaque annonce, et le bot applique les verdicts enregistrés dans
-`notation/notes.json` (versionné sur `main`) :
+Le bot ne note rien : toute offre qui passe le filtre v3 est gardée dans `current.json` et
+signalée. La notation se fait en session, en lisant l'annonce entière, avec les règles de
+`notation/GRILLE_V2.md` : Intérêt, Compétences et Réalisme, trois notes sur 5 jamais moyennées.
+Le résultat vit dans Supabase et `/offres` affiche la vue `gold_a_postuler`.
 
-| Verdict | Dans `/offres` |
-|---|---|
-| retenue (score ≥ 65) | gardée |
-| limite (passe avec un seul jeu de poids), à trancher (alternance, VIE…), illisible (page protégée) | gardée, à trier à la main |
-| écartée (non éligible, ou sous le seuil) | **supprimée** de `/offres`, de `--send-all` et du résumé « à vérifier » |
-| écartée par le tri automatique (`motif: tri_auto`, voir ci-dessous) | supprimée |
-| pas encore notée (nouvelle offre) | passée au tri automatique, gardée si le tri la garde |
-
-**Tri automatique** (`src/internbot/tri.py`, modèle `notation/tri_tfidf.json.gz`) : une offre
-pas encore notée avec la grille est lue (texte complet), puis notée par un modèle TF-IDF
-(mots et caractères + régression logistique) appris sur les offres déjà notées. Sous le seuil,
-elle n'est ni notifiée ni affichée dans `/offres`. Texte illisible = offre gardée. Le bot
-calcule le score sans scikit-learn (mêmes calculs, vérifiés sur 400 offres) et le met en cache
-dans `state.json` ; les anciennes offres sont triées au fil des passages (60 par passage).
-Mesures (test du 2 nov. 2026, `docs/RECHERCHE_FAUX_POSITIFS.md`) : environ 3 à 6 % des offres
-pertinentes perdues, affichage divisé par 2,5 à 3. Les offres que le tri garde sont ensuite
-notées avec la grille en session : le verdict de la grille prime toujours sur le tri.
-
-- `notation/entreprises.yaml` : Écosystème SF et Pont vers SF hors US, une note et sa preuve
-  par entreprise ;
-- `notation/CONSIGNES.md` : comment noter en série (format des notes, verdicts) ;
-- l'import refuse toute note dont une citation n'est pas mot pour mot dans le texte de l'offre ;
-- décision de Matisse : **aucun poste de recherche** (Research Intern, Researcher, Research
-  Scientist, thèse) ; les Research Engineer, Applied Scientist et Data Scientist restent notés.
-
-```bash
-python -m internbot --a-noter travail/ --state .state/state.json   # texte des offres non notées
-# … notes écrites dans travail/notes*.jsonl (voir notation/CONSIGNES.md) …
-python -m internbot --importer-notes travail/ --simulation         # vérifie, n'écrit rien
-python -m internbot --importer-notes travail/                      # met à jour notes.json
-```
+L'ancienne note sur 100 et le tri automatique (TF-IDF) ont été retirés en décembre 2026. Leurs
+règles sont dans `docs/archives/GRILLE_V1.md`, leurs mesures dans
+`docs/RECHERCHE_FAUX_POSITIFS.md`.
 
 ### Texte d'offres choisies (agent de candidatures)
 
-`--exporter-textes` lit le texte complet d'une liste précise d'offres, **notées ou non**
-(`--a-noter` saute les offres déjà notées). Le bot ne fait que lire : il n'envoie rien.
+`--exporter-textes` lit le texte complet d'une liste précise d'offres. Le bot ne fait que lire : il n'envoie rien.
 
 ```bash
 python -m internbot --exporter-textes selection.jsonl --sortie textes.jsonl --state .state/state.json
@@ -355,7 +325,7 @@ Sous Windows, une tâche planifiée (« InternshipBot-Workday ») le lance à 8 
 
 À chaque passage, le bot interroge d'abord le site ; si la lecture échoue, il prend le relevé s'il a
 moins de 7 jours. Lui seul notifie, avec les garanties habituelles (pas de doublon, premier passage
-silencieux). Le relevé contient les offres publiques et le score du tri, jamais le texte des annonces.
+silencieux). Le relevé contient les offres publiques, jamais le texte des annonces.
 
 ### Ajouter une nouvelle plateforme (développeurs)
 
@@ -425,10 +395,10 @@ ouvertes qui passent vos filtres :
 
 | Commande | Effet | Délai |
 |---|---|---|
-| `/offres` | toutes les offres ouvertes (`notify` et `review`), offres IA ⭐ d'abord, groupées par entreprise | quelques secondes |
+| `/offres` | les offres à postuler, notées avec `notation/GRILLE_V2.md` (Intérêt, Compétences, Réalisme), les plus accessibles d'abord ; sans Supabase, la liste brute du bot | quelques secondes |
 | `/offres cisco` | les offres d'une entreprise connue | quelques secondes |
 | `/offres paris` | mot ou expression entière dans l'entreprise, le titre ou le lieu | quelques secondes |
-| `/refresh` | relance une vraie recherche sur tous les sites, puis envoie la liste | ~5 min |
+| `/refresh` | relance une vraie recherche sur tous les sites, puis envoie la liste brute du bot (15 messages au plus) | ~5 min |
 | `/statut` | nombre d'offres et date de la dernière mise à jour | quelques secondes |
 | `/status` | santé de chaque entreprise : dernier succès, offres, NOTIFY/REVIEW et erreurs | quelques secondes |
 
@@ -436,7 +406,8 @@ ouvertes qui passent vos filtres :
 il ne peut pas écouter Telegram. À chaque passage (toutes les heures), il écrit donc la liste des offres ouvertes
 (`current.json`, branche `state`). Un petit **relais gratuit sur Cloudflare Workers**
 (`worker/`, ~200 lignes, sans dépendance) reçoit vos commandes en temps réel : `/offres` lit
-cette liste (vieille d'1 h 30 au plus) et répond aussitôt ; `/refresh` déclenche le workflow
+la vue Supabase `gold_a_postuler` (secrets `SUPABASE_URL` et `SUPABASE_KEY`), ou cette liste si la base
+n'est pas configurée ou ne répond pas ; `/refresh` déclenche le workflow
 avec `--send-all`. Le relais ignore tout message qui ne vient pas de `TELEGRAM_CHAT_ID`, et
 Telegram doit présenter un secret partagé à chaque appel.
 
@@ -483,12 +454,8 @@ python -m internbot [run] [options]
   --discover X [Y…]   trouve la plateforme (nom, URL « Apply » ou Nom=URL)
   --discover-file F   idem, une entreprise par ligne (# = commentaire)
   --discover-out F    écrit le YAML trouvé dans F
-  --a-noter DOSSIER   exporte le texte des offres ouvertes pas encore notées
-                      (DOSSIER/offres.jsonl, reprend là où il s'est arrêté)
-  --exporter-textes S texte des offres listées dans S (JSONL company/job_id), notées ou
-                      non ; avec --sortie F (JSONL) et --relancer-erreurs (optionnel)
-  --importer-notes D  applique les notes D/notes*.jsonl à notation/notes.json
-  --simulation        avec --importer-notes : vérifie et affiche les verdicts sans écrire
+  --exporter-textes S texte des offres listées dans S (JSONL company/job_id) ;
+                      avec --sortie F (JSONL) et --relancer-erreurs (optionnel)
   --company NAME      ne traite qu'une entreprise (même désactivée) — debug
   -v, --verbose       logs détaillés (requêtes, raisons de rejet de chaque offre)
   -c, --config PATH   défaut : config.yaml (ou $INTERNBOT_CONFIG)

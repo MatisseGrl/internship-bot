@@ -5,8 +5,8 @@ Matisse lit donc ces portails au même rythme poli que le bot et dépose le rés
 `releves` (voir `agent_local/releve_workday.py`). En ligne, le bot interroge toujours le site
 d'abord ; il n'utilise le relevé que si la lecture directe échoue.
 
-Le relevé ne contient que des données publiques : les offres, et le score du tri automatique pour
-celles qui passent les filtres. Le texte des annonces n'y figure pas (le dépôt est public).
+Le relevé ne contient que des données publiques : les offres, sans le texte des annonces (le dépôt
+est public).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -26,7 +26,6 @@ from internbot.filters_v3 import DROP
 from internbot.http import HttpClient
 from internbot.models import Job
 from internbot.providers import get_provider_class
-from internbot.tri import ModeleTri
 
 log = logging.getLogger(__name__)
 
@@ -72,15 +71,6 @@ class Releve:
             log.warning("Relevé de %s mal formé, ignoré (%s)", company, exc)
             return None
 
-    def score(self, company: str, job_id: str, version: str) -> float | None:
-        """Score du tri calculé sur le PC, si le modèle est resté le même."""
-        entree = self.companies.get(company)
-        scores = entree.get("scores") if isinstance(entree, dict) else None
-        trouve = scores.get(job_id) if isinstance(scores, dict) else None
-        if isinstance(trouve, list) and len(trouve) == 2 and trouve[0] == version:
-            return float(trouve[1])
-        return None
-
 
 def relever(
     cfg: AppConfig,
@@ -88,14 +78,11 @@ def relever(
     http: HttpClient,
     path: Path,
     now: datetime,
-    *,
-    tri: ModeleTri | None = None,
-    texte: Callable[[Job], str] | None = None,
 ) -> tuple[int, int]:
     """Lit les entreprises et écrit le relevé. Renvoie (entreprises lues, échecs).
 
-    Une entreprise en échec garde son relevé précédent, avec sa date d'origine. Les lieux et les
-    scores déjà connus sont repris : seules les nouvelles offres coûtent une requête de plus."""
+    Une entreprise en échec garde son relevé précédent, avec sa date d'origine. Les lieux déjà
+    connus sont repris : seules les nouvelles offres coûtent une requête de plus."""
     ancien = Releve.load(path)
     noms = {c.name for c in cfg.companies}
     sortie = {nom: e for nom, e in ancien.companies.items() if nom in noms}
@@ -108,7 +95,6 @@ def relever(
         classifier = JobClassifier(cfg.filters_for(company))
         connus = {j.job_id: j for j in ancien.jobs(company.name, now) or []}
         jobs: list[Job] = []
-        scores: dict[str, list[str | float]] = {}
         try:
             lues = provider.fetch_jobs(company)
         except InternbotError as exc:
@@ -123,22 +109,9 @@ def relever(
                 else:
                     job = provider.enrich(company, job)
             jobs.append(job)
-            if tri is None or texte is None or classifier.classify(job).status == DROP:
-                continue
-            if classifier.tech_a_paris(job):
-                continue  # jamais masquée par le tri : score inutile
-            score = ancien.score(company.name, job.job_id, tri.version)
-            if score is None:
-                try:
-                    score = tri.score(job.title, texte(job))
-                except InternbotError as exc:
-                    log.info("%s : texte illisible « %s » (%s)", company.name, job.title, exc)
-                    continue
-            scores[job.job_id] = [tri.version, score]
         sortie[company.name] = {
             "updated_at": now.isoformat(),
             "jobs": [{k: getattr(j, k) for k in CHAMPS} for j in jobs],
-            "scores": scores,
         }
         _ecrire(path, sortie, now)
         log.info("%s : %d offre(s) relevée(s)", company.name, len(jobs))

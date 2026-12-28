@@ -14,6 +14,7 @@ from internbot.notifiers.formatting import (
     format_job_html,
     split_message,
 )
+from internbot.notifiers.telegram import LISTING_MAX_MESSAGES
 from tests.conftest import job, make_http
 
 TOKEN = "123456:ABC-def_ghi"
@@ -226,6 +227,15 @@ def test_telegram_send_listing() -> None:
     assert telegram().send_listing([job("1"), job("2", company_name="Beta")], subtitle="maj")
     text = json.loads(responses.calls[0].request.body)["text"]
     assert "<b>Acme</b> (1)" in text and "<b>Beta</b> (1)" in text
+
+
+@responses.activate
+def test_liste_trop_longue_tronquee_et_signalee() -> None:
+    responses.post(URL, json={"ok": True})
+    jobs = [job(str(i), title="Software Intern " + "x" * 130) for i in range(400)]
+    assert not telegram().send_listing(jobs)  # faux : le runner notifie alors les nouvelles à part
+    assert len(responses.calls) == LISTING_MAX_MESSAGES + 1
+    assert "liste tronquée (400 offres)" in json.loads(responses.calls[-1].request.body)["text"]
 
 
 # -- filtre v3 : ⭐ IA, résumé « à vérifier » ------------------------------------------------------

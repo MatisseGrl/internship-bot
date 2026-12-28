@@ -1,5 +1,8 @@
 # Faux positifs dans /offres : ce que font les agrégateurs, ce qu'on a déjà, quoi faire
 
+> Étude gardée pour mémoire : l'ancienne grille et le tri automatique qu'elle mesure ont été retirés
+> du bot en décembre 2026.
+
 Recherche du 2 novembre 2026, puis test des pistes sur des offres déjà notées (section « Test des pistes »). Rien n'est branché au bot : les essais ont tourné à part, hors du dépôt (scripts et résultats gardés en local, dans le dossier d'archives de notation de Matisse).
 
 ## En bref

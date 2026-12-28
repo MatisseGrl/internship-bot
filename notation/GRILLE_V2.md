@@ -1,6 +1,6 @@
 # Notation v2 des offres de stage
 
-**Règles officielles en vigueur au 22 décembre 2026.** Ce fichier fait foi pour toute personne ou tout agent qui note une offre (Claude, Codex, Grok). Il remplace `GRILLE.md` et `CONSIGNES.md`, qui ne servent plus qu'à la notation de `/offres` sur Telegram (`notes.json`).
+**Règles officielles en vigueur au 22 décembre 2026.** Ce fichier fait foi pour toute personne ou tout agent qui note une offre (Claude, Codex, Grok). Il remplace l'ancienne grille, archivée dans `docs/archives/GRILLE_V1.md` et plus utilisée nulle part.
 
 Où vivent les choses :
 - Notes brutes, textes des annonces et filtre 2 (`travail/v3.py`) : en local, hors git, car ils contiennent des éléments du profil.

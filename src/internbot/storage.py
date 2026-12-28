@@ -35,7 +35,7 @@ import logging
 import os
 import tempfile
 from collections.abc import Callable, Iterable
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -197,41 +197,6 @@ class StateStore:
             rec["location"] = location
             self.dirty = True
 
-    def cached_tri(self, company: str, job_id: str, version: str) -> tuple[bool, float | None]:
-        """Score du tri automatique déjà calculé avec ce modèle : (trouvé, score).
-        Score None = texte illisible (l'offre reste visible, on ne réessaie pas)."""
-        entry = self.data["companies"].get(company)
-        rec = entry["jobs"].get(job_id) if entry else None
-        tri = rec.get("tri") if rec else None
-        if not isinstance(tri, dict) or tri.get("v") != version:
-            return False, None
-        score = tri.get("s")
-        return True, float(score) if score is not None else None
-
-    def cache_tri(self, company: str, job_id: str, version: str, score: float | None) -> None:
-        rec = self._jobs(company).get(job_id)
-        if rec is not None:
-            rec["tri"] = {"v": version, "s": None if score is None else round(score, 4)}
-            self.dirty = True
-
-    def cached_refus(self, company: str, job_id: str) -> tuple[date | None, bool]:
-        """Dernière relecture du motif de refus : (date, motif toujours dans l'annonce)."""
-        entry = self.data["companies"].get(company)
-        rec = entry["jobs"].get(job_id) if entry else None
-        refus = rec.get("refus") if rec else None
-        if not isinstance(refus, dict):
-            return None, True
-        try:
-            return date.fromisoformat(str(refus.get("d"))), bool(refus.get("ok", True))
-        except ValueError:
-            return None, True
-
-    def cache_refus(self, company: str, job_id: str, jour: date, valable: bool) -> None:
-        rec = self._jobs(company).get(job_id)
-        if rec is not None:
-            rec["refus"] = {"d": jour.isoformat(), "ok": valable}
-            self.dirty = True
-
     def title_of(self, company: str, job_id: str) -> str:
         rec = self._jobs(company).get(job_id, {})
         return str(rec.get("title", job_id))
@@ -254,6 +219,10 @@ class StateStore:
         cutoff = self._now() - timedelta(days=older_than_days)
         pruned = 0
         for entry in self.data["companies"].values():
+            for rec in entry["jobs"].values():  # restes de l'ancienne notation, retirée
+                for cle in ("tri", "refus"):
+                    if rec.pop(cle, None) is not None:
+                        self.dirty = True
             for job_id in list(entry["jobs"]):
                 removed_at = entry["jobs"][job_id].get("removed_at")
                 if removed_at and datetime.fromisoformat(removed_at) < cutoff:

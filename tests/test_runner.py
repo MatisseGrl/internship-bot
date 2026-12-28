@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -8,7 +9,6 @@ from typing import Any
 from internbot.config import parse_config
 from internbot.errors import ProviderError
 from internbot.models import Job
-from internbot.notation import Notation
 from internbot.notifiers.base import Notifier
 from internbot.runner import Runner
 from internbot.storage import StateStore
@@ -239,8 +239,6 @@ def run_snap(tmp_path: Path, cfg: Any, notifier: Notifier, **kw: Any) -> Any:
 
 
 def snapshot(tmp_path: Path) -> dict[str, Any]:
-    import json
-
     data: dict[str, Any] = json.loads((tmp_path / "current.json").read_text(encoding="utf-8"))
     return data
 
@@ -537,43 +535,18 @@ def test_v3_migration_dry_run_previews_without_writing(tmp_path: Path) -> None:
     assert (tmp_path / "state.json").read_text(encoding="utf-8") == before
 
 
-def test_offres_ecartees_par_la_grille_absentes_de_la_liste(tmp_path: Path) -> None:
+def test_seul_le_filtre_v3_cache_une_offre(tmp_path: Path) -> None:
+    """Un ancien score enregistré dans l'état ne cache plus rien, et il est effacé."""
     cfg = config()
-    FakeProvider.jobs["Acme"] = [job("garde"), job("ecartee"), job("pas-notee")]
-    notation = Notation(None)
-    notation.ecartee("Acme", "ecartee")
-    notation.gardee("Acme", "garde", {"statut": "retenue", "score": 88})
-    run_snap(tmp_path, cfg, RecordingNotifier(), notation=notation)
-    ids = [j["job_id"] for j in snapshot(tmp_path)["companies"]["Acme"]["jobs"]]
-    assert ids == ["garde", "pas-notee"]
-
+    FakeProvider.jobs["Acme"] = [job("1")]
+    run_snap(tmp_path, cfg, RecordingNotifier())
+    path = tmp_path / "state.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["companies"]["Acme"]["jobs"]["1"] |= {"tri": {"v": "x", "s": -9}, "refus": {"ok": True}}
+    path.write_text(json.dumps(data), encoding="utf-8")
     n = RecordingNotifier()
-    run_snap(tmp_path, cfg, n, notation=notation, send_all=True)
-    (listed, _), *_ = n.listings
-    assert {j.job_id for j in listed} == {"garde", "pas-notee"}
-
-
-def test_offre_ecartee_retiree_du_resume_a_verifier(tmp_path: Path) -> None:
-    cfg = config()
-    seeded(tmp_path, cfg, now=MORNING)
-    FakeProvider.jobs["Acme"] = [
-        job("r1", title="AI Solution Architect Intern"),
-        job("r2", title="AI Solution Architect Intern II"),
-    ]
-    _, state = run(tmp_path, cfg, RecordingNotifier(), now=MORNING)
-    assert {j.job_id for j in state.review_queue()} == {"r1", "r2"}
-
-    notation = Notation(None)
-    notation.ecartee("Acme", "r1")
-    n = RecordingNotifier()
-    _, state = run(tmp_path, cfg, n, now=MORNING + timedelta(hours=1), notation=notation)
-    assert [j.job_id for j in n.digests[0][1]] == ["r2"]
-    assert state.review_queue() == []
-
-    seeded(tmp_path, cfg)
-    FakeProvider.jobs["Acme"] = [job("r3", title="AI Solution Architect Intern III")]
-    run(tmp_path, cfg, RecordingNotifier(), now=MORNING + timedelta(days=1))
-    notation.ecartee("Acme", "r3")
-    n = RecordingNotifier()
-    _, state = run(tmp_path, cfg, n, now=MORNING + timedelta(days=1, hours=1), notation=notation)
-    assert n.digests == [] and state.review_queue() == []  # rien à envoyer : file vidée
+    run_snap(tmp_path, cfg, n)
+    assert [j["job_id"] for j in snapshot(tmp_path)["companies"]["Acme"]["jobs"]] == ["1"]
+    assert n.sent == []  # déjà vue : réapparaît dans la liste, jamais notifiée
+    rec = json.loads(path.read_text(encoding="utf-8"))["companies"]["Acme"]["jobs"]["1"]
+    assert "tri" not in rec and "refus" not in rec

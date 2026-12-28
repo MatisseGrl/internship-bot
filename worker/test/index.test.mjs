@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
 import worker, {
+  buildGradedMessages,
   buildHealthMessages,
   buildListingMessages,
   filterJobs,
@@ -10,7 +11,6 @@ import worker, {
   formatAge,
   handleCommand,
   matchesQuery,
-  withoutApplied,
 } from "../src/index.js";
 
 const ENV = {
@@ -108,34 +108,76 @@ test("/offres paris filtre sans tenir compte des accents ni de la casse", async 
 
 const SUPA_ENV = { ...ENV, SUPABASE_URL: "https://proj.supabase.co/", SUPABASE_KEY: "sb_secret_test" };
 
-test("/offres masque les offres déjà postulées (base Supabase)", async () => {
-  routes.push(["current.json", () => Response.json(SNAPSHOT)]);
-  routes.push([
-    "supabase.co/rest/v1/suivi_candidatures",
-    () => Response.json([{ offre: { entreprise: "Datadog", identifiant: "1", titre: "x" } }]),
-  ]);
+const GOLD = [
+  { liste: "accessible", entreprise: "Planisware", titre: "Stage IA", lieu: "Paris, France", interet: 4, competences: 3, realisme: 5, url: "https://p/1?a=1&b=2" },
+  { liste: "tentable", entreprise: "Waymo", titre: "ML <Intern>", lieu: "San Francisco", interet: 5, competences: 4, realisme: 2, url: "https://w/1" },
+];
+
+async function dispatchSupa(text) {
   const pending = [];
-  await worker.fetch(update("/offres"), SUPA_ENV, { waitUntil: (p) => pending.push(p) });
+  await worker.fetch(update(text), SUPA_ENV, { waitUntil: (p) => pending.push(p) });
   await Promise.all(pending);
-  const supa = calls.find((c) => c.url.includes("supabase.co"));
-  assert.equal(supa.url, "https://proj.supabase.co/rest/v1/suivi_candidatures?select=offre:silver_offres_filtre1(entreprise,identifiant,titre)");
-  assert.equal(supa.init.headers.apikey, "sb_secret_test");
-  assert.equal(supa.init.headers.Authorization, undefined); // clé sb_secret_ : apikey seul
+}
+
+test("/offres : liste notée de Supabase, trois notes séparées, sans current.json", async () => {
+  routes.push(["supabase.co/rest/v1/gold_a_postuler", () => Response.json(GOLD)]);
+  await dispatchSupa("/offres");
+  const supa = calls.filter((c) => c.url.includes("supabase.co"));
+  assert.equal(supa.length, 1);
+  assert.match(supa[0].url, /^https:\/\/proj\.supabase\.co\/rest\/v1\/gold_a_postuler\?.*order=position&limit=1000&offset=0$/);
+  assert.equal(supa[0].init.headers.apikey, "sb_secret_test");
+  assert.equal(supa[0].init.headers.Authorization, undefined); // clé sb_secret_ : apikey seul
+  assert.ok(!calls.some((c) => c.url.includes("current.json")));
   const [text] = telegramTexts();
-  assert.match(text, /2 offre\(s\) ouverte\(s\)/);
-  assert.match(text, /1 déjà postulée\(s\) masquée\(s\)/);
-  assert.doesNotMatch(text, /Paris, France/);
+  assert.match(text, /2 offre\(s\) à postuler/);
+  assert.ok(text.includes('<a href="https://p/1?a=1&amp;b=2">Stage IA</a> — Paris, France (I4 · C3 · R5)'));
+  assert.ok(text.includes("ML &lt;Intern&gt;</a> — San Francisco (I5 · C4 · R2)"));
+  assert.ok(text.indexOf("Accessibles") < text.indexOf("Planisware"));
+  assert.ok(text.indexOf("Planisware") < text.indexOf("À tenter"));
+  assert.ok(text.indexOf("À tenter") < text.indexOf("Waymo"));
 });
 
-test("/offres : base injoignable -> liste complète avec avertissement", async () => {
+test("/offres paris filtre la liste notée", async () => {
+  routes.push(["gold_a_postuler", () => Response.json(GOLD)]);
+  await dispatchSupa("/offres paris");
+  const [text] = telegramTexts();
+  assert.match(text, /filtre « paris » : 1\/2/);
+  assert.doesNotMatch(text, /Waymo/);
+});
+
+test("/offres : liste notée vide -> message clair, pas de retour à la liste brute", async () => {
+  routes.push(["gold_a_postuler", () => Response.json([])]);
+  await dispatchSupa("/offres");
+  assert.match(telegramTexts()[0], /0 offre\(s\) à postuler[\s\S]*Aucune offre ne correspond/);
+  assert.ok(!calls.some((c) => c.url.includes("current.json")));
+});
+
+test("/offres lit toutes les pages au-delà de 1000 offres", async () => {
+  const page = Array.from({ length: 1000 }, () => GOLD[0]);
+  routes.push(["offset=0", () => Response.json(page)]);
+  routes.push(["offset=1000", () => Response.json([GOLD[1]])]);
+  await dispatchSupa("/offres waymo");
+  assert.match(telegramTexts()[0], /1\/1001/);
+});
+
+test("/offres : base injoignable -> liste brute avec avertissement", async () => {
   routes.push(["current.json", () => Response.json(SNAPSHOT)]);
   routes.push(["supabase.co", () => new Response("paused", { status: 540 })]);
-  const pending = [];
-  await worker.fetch(update("/offres"), SUPA_ENV, { waitUntil: (p) => pending.push(p) });
-  await Promise.all(pending);
+  await dispatchSupa("/offres");
   const [text] = telegramTexts();
   assert.match(text, /3 offre\(s\) ouverte\(s\)/);
-  assert.match(text, /base des candidatures injoignable/);
+  assert.match(text, /base des notes injoignable/);
+});
+
+test("liste notée : découpage à 4096 caractères sans perdre d'offre", () => {
+  const jobs = Array.from({ length: 300 }, (_, i) => ({
+    company: `C${i}`, title: "x".repeat(100), location: "Paris", url: `https://x/${i}`,
+    list: i < 150 ? "accessible" : "tentable", grades: [3, 3, 3],
+  }));
+  const messages = buildGradedMessages(jobs, "");
+  assert.ok(messages.length > 1);
+  for (const m of messages) assert.ok(m.length <= 4096);
+  assert.equal(messages.join("\n").match(/• <b>C/g).length, 300);
 });
 
 test("/offres sans base configurée : aucun appel Supabase", async () => {
@@ -143,29 +185,6 @@ test("/offres sans base configurée : aucun appel Supabase", async () => {
   await dispatch(update("/offres"));
   assert.ok(!calls.some((c) => c.url.includes("supabase")));
   assert.doesNotMatch(telegramTexts()[0], /masquée|injoignable/);
-});
-
-test("withoutApplied : identifiant exact, sinon intitulé pour les identifiants du suivi", () => {
-  const jobs = [
-    { company: "Microsoft", job_id: "200060780", title: "Software Engineering Intern" },
-    { company: "Microsoft", job_id: "200055967", title: "Software Engineering Intern" },
-    { company: "Epic Games", job_id: "61", title: "Web Engineer Intern" },
-    { company: "Epic Games", job_id: "62", title: "Web Engineer Intern" },
-    { company: "Epic Games", job_id: "63", title: "Engine Programmer Intern" },
-    { company: "Thales", job_id: "R1", title: "STAGE - Application des LLMs à l'Automatisation" },
-  ];
-  const applied = [
-    // vrai identifiant : seule cette offre-là, pas l'autre « Software Engineering Intern »
-    { entreprise: "Microsoft", identifiant: "200060780", titre: "Software Engineering Intern" },
-    // identifiant du suivi : on compare l'intitulé (tous les lieux)
-    { entreprise: "epic games", identifiant: "mail-1a144e531c4f398c", titre: "Web Engineer Intern" },
-    { entreprise: "Thales", identifiant: "mail-x", titre: "Stage – application des LLMs a l'automatisation" },
-    { entreprise: "Google", identifiant: "tracker-1", titre: null },
-  ];
-  assert.deepEqual(
-    withoutApplied(jobs, applied).map((j) => j.job_id),
-    ["200055967", "63"],
-  );
 });
 
 test("/offres sans liste encore créée", async () => {

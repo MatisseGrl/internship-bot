@@ -57,6 +57,10 @@ def check_secrets(token: str, chat_id: str) -> list[str]:
     return problems
 
 
+# Au-delà, la liste complète (--send-all, /refresh) est coupée : même plafond que le relais.
+LISTING_MAX_MESSAGES = 15
+
+
 class TelegramNotifier(Notifier):
     def __init__(
         self,
@@ -134,9 +138,15 @@ class TelegramNotifier(Notifier):
         return delivered
 
     def send_listing(self, jobs: Sequence[Job], *, subtitle: str = "") -> bool:
+        """Vrai si la liste ENTIÈRE est partie. Tronquée, elle renvoie faux : le runner notifie
+        alors les nouvelles offres à part, aucune n'est marquée vue sans avoir été envoyée."""
+        messages = build_listing_messages(jobs, subtitle=subtitle)
         ok = True
-        for message in build_listing_messages(jobs, subtitle=subtitle):
+        for message in messages[:LISTING_MAX_MESSAGES]:
             ok = self._send(message) and ok
+        if len(messages) > LISTING_MAX_MESSAGES:
+            self._send(f"… liste tronquée ({len(jobs)} offres). Offres notées : /offres")
+            return False
         return ok
 
     def send_digest(self, title: str, jobs: Sequence[Job]) -> bool:

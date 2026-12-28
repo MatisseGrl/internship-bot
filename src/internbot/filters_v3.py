@@ -403,11 +403,10 @@ def est_ile_de_france(location: str) -> bool:
 
 
 def tech_a_paris(title: str, location: str, cfg: FilterConfig) -> bool:
-    """Stage clairement tech à Paris, Londres ou Newcastle, jamais caché par le tri automatique.
+    """Stage clairement tech à Paris, Londres ou Newcastle, repéré au titre et au lieu.
 
-    Le modèle de tri a surtout appris sur des annonces en anglais : il cachait la moitié des bons
-    stages parisiens. Sans lieu connu (sites lus par sitemap), un titre français (« Stage … »)
-    suffit. Les stages de fin d'études, hors de portée de Matisse, restent soumis au tri."""
+    Sans lieu connu (sites lus par sitemap), un titre français (« Stage … »)
+    suffit. Les stages de fin d'études, hors de portée de Matisse, n'en font pas partie."""
     verdict = classify_title(title, cfg)
     t = norm(title)
     # « Consultant stagiaire Data & IA » : le mot consultant fait douter le filtre, pas l'intitulé.

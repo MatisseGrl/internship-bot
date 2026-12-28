@@ -14,17 +14,12 @@ Garanties :
   une avalanche d'anciennes offres ;
 - passage au filtre v3 : les offres déjà vues ne sont jamais renotifiées une à une ; celles que
   l'ancien filtre cachait et que le v3 retient sont signalées UNE fois, dans un seul récap.
-
-Tri automatique (tri.py) : une offre « notify » ou « review » PAS ENCORE notée avec la grille
-est lue (texte complet) et notée par le modèle TF-IDF figé. Sous le seuil, elle est traitée
-comme « drop » : ni notification, ni /offres. Texte illisible = offre gardée (comme avant).
-Score mis en cache dans l'état ; les offres anciennes sont notées au fil des runs (plafond).
 """
 
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -37,7 +32,6 @@ from internbot.filters import JobClassifier
 from internbot.filters_v3 import DROP, NOTIFY, REVIEW, Verdict
 from internbot.http import HttpClient
 from internbot.models import Job
-from internbot.notation import Notation, citation_modifiee
 from internbot.notifiers.base import Notifier
 from internbot.providers import get_provider_class
 from internbot.providers.base import Provider
@@ -50,20 +44,12 @@ from internbot.snapshot import (
     snapshot_jobs,
 )
 from internbot.storage import StateStore
-from internbot.tri import ModeleTri
 
 log = logging.getLogger(__name__)
 
 FILTER_VERSION = 3
 PARIS = ZoneInfo("Europe/Paris")
 REVIEW_DIGEST_HOUR = 9  # résumé « à vérifier » : premier passage après 9 h (heure de Paris)
-# Offres déjà ouvertes à faire passer au tri automatique, par run (une requête chacune). Les
-# NOUVELLES offres sont toujours triées avant d'être notifiées (plafond à part, plus large).
-TRI_ANCIENNES_PAR_RUN = 60
-TRI_NOUVELLES_PAR_RUN = 200
-# Anciens refus à relire par run, et délai avant de relire le même.
-REFUS_RELUS_PAR_RUN = 20
-REFUS_VALABLE_JOURS = 14
 
 
 @dataclass
@@ -130,9 +116,6 @@ class Runner:
         force_seed: bool = False,
         send_all: bool = False,
         snapshot_path: Path | None = None,
-        notation: Notation | None = None,
-        tri: ModeleTri | None = None,
-        texte: Callable[[Job], str] | None = None,
         releve: Releve | None = None,
         now: datetime | None = None,
     ) -> None:
@@ -145,18 +128,8 @@ class Runner:
         self.now = now or datetime.now(UTC)
         self.send_all = send_all
         self.snapshot_path = snapshot_path
-        # Verdicts de la grille de notation (notation/notes.json) : les offres écartées sont
-        # retirées de current.json (/offres, --send-all) et du résumé « à vérifier ».
-        self.notation = notation or Notation(None)
-        # Tri automatique : modèle + lecture du texte d'une offre (lève InternbotError si
-        # illisible). Sans l'un des deux, aucune offre n'est masquée par le tri.
-        self.tri = tri if texte is not None else None
-        self.texte = texte
         # Offres lues par le PC, pour les sites qui refusent les machines de GitHub.
         self.releve = releve or Releve()
-        self._tri_budget = {"anciennes": TRI_ANCIENNES_PAR_RUN, "nouvelles": TRI_NOUVELLES_PAR_RUN}
-        self._refus_budget = REFUS_RELUS_PAR_RUN
-        self._tri_a_ecrire: dict[tuple[str, str], float | None] = {}
         self._providers: dict[str, Provider] = {}
         # Offres ouvertes qui passent les filtres, par entreprise traitée avec succès.
         self._current: dict[str, list[Job]] = {}
@@ -203,7 +176,6 @@ class Runner:
             if not self.dry_run:
                 for job in delivered:
                     self.state.mark_seen(job, notified=True)
-                    self._flush_tri(job)
             if report.pending:
                 log.warning(
                     "%d notification(s) non envoyée(s) : elles seront retentées au prochain run",
@@ -235,7 +207,8 @@ class Runner:
                 r.name for r in report.failures
             )
         ok = self.notifier.send_listing(jobs, subtitle=subtitle)
-        log.info("Liste complète (%d offres) %s.", len(jobs), "envoyée" if ok else "NON envoyée")
+        etat = "envoyée" if ok else "tronquée ou non envoyée"
+        log.info("Liste complète (%d offres) %s.", len(jobs), etat)
         return ok
 
     # -- par entreprise -------------------------------------------------------------------------
@@ -315,9 +288,6 @@ class Runner:
                 job = provider.enrich(company, job)
                 verdict = classifier.classify(job)
             job = _with_verdict(job, verdict)
-            if verdict.status != DROP and self._masquee_par_tri(job, classifier, nouvelle=True):
-                verdict = Verdict(DROP, "tri automatique")
-                job = _with_verdict(job, verdict)
             if verdict.status == NOTIFY:
                 to_notify.append(job)
                 log.info(
@@ -340,13 +310,11 @@ class Runner:
                 if not self.dry_run:
                     self.state.queue_review(job)
                     self.state.mark_seen(job, notified=False)
-                    self._flush_tri(job)
             else:
                 log.debug("%s : ignorée « %s » — %s", company.name, job.title, verdict.reason)
                 rejected.add(job.job_id)
                 if not self.dry_run:
                     self.state.mark_seen(job, notified=False)
-                    self._flush_tri(job)
 
         result.new_matches = len(to_notify)
         result.new_reviews = len(reviews)
@@ -381,93 +349,16 @@ class Runner:
         jobs: list[Job],
         classifier: JobClassifier,
     ) -> list[Job]:
-        """Offres ouvertes « notify » ou « review » (pour current.json / --send-all / /offres),
-        sauf celles que la grille de notation a écartées."""
+        """Offres ouvertes « notify » ou « review » (pour current.json / --send-all / /offres)."""
         out = []
         for job in jobs:
             if classifier.title_verdict(job.title).status == DROP:
                 continue
-            if self._refusee(job, classifier):
-                continue
             job = self._resolve_location(provider, company, job)
             verdict = classifier.classify(job)
-            if verdict.status != DROP and not self._masquee_par_tri(
-                job, classifier, nouvelle=False
-            ):
+            if verdict.status != DROP:
                 out.append(_with_verdict(job, verdict))
         return out
-
-    def _refusee(self, job: Job, classifier: JobClassifier) -> bool:
-        """Vrai si la notation a écarté l'offre et que ce refus tient toujours. Un stage tech
-        parisien que seul le modèle de tri avait écarté redevient visible."""
-        if not self.notation.est_ecartee(*job.key):
-            return False
-        if self.notation.masquee_par_tri(*job.key):
-            return not classifier.tech_a_paris(job)
-        return not self._refus_perime(job)
-
-    def _refus_perime(self, job: Job) -> bool:
-        """L'annonce a-t-elle changé la phrase qui a motivé le refus ? Relu au plus une fois
-        toutes les deux semaines par offre, avec un plafond par run. Texte illisible : le refus
-        est maintenu."""
-        citation = self.notation.citation_a_revoir(*job.key)
-        if citation is None or self.texte is None:
-            return False
-        relu, valable = self.state.cached_refus(job.company, job.job_id)
-        jour = self.now.date()
-        if relu is not None and (jour - relu).days < REFUS_VALABLE_JOURS:
-            return not valable
-        if self._refus_budget <= 0 or not self.state.is_known(job.company, job.job_id):
-            return not valable
-        self._refus_budget -= 1
-        try:
-            valable = not citation_modifiee(citation, f"{job.title}\n{self.texte(job)}")
-        except InternbotError as exc:
-            log.info("%s : refus non relu pour « %s » (%s)", job.company, job.title, exc)
-        if not valable:
-            log.info("%s : refus périmé, offre de nouveau visible « %s »", job.company, job.title)
-        if not self.dry_run:
-            self.state.cache_refus(job.company, job.job_id, jour, valable)
-        return not valable
-
-    def _masquee_par_tri(self, job: Job, classifier: JobClassifier, *, nouvelle: bool) -> bool:
-        """Vrai si le tri automatique écarte l'offre. Jamais pour un stage clairement tech à
-        Paris ou à Londres, ni pour une offre notée avec la grille (son verdict prime), ni sans
-        texte lisible, ni quand le plafond du run est atteint (l'offre reste visible et sera
-        triée à un prochain run)."""
-        if self.tri is None or self.texte is None or self.notation.est_notee(*job.key):
-            return False
-        if classifier.tech_a_paris(job):
-            return False
-        if job.key in self._tri_a_ecrire:  # déjà triée pendant ce run, pas encore dans l'état
-            trouve, score = True, self._tri_a_ecrire[job.key]
-        else:
-            trouve, score = self.state.cached_tri(job.company, job.job_id, self.tri.version)
-        if not trouve:
-            cle = "nouvelles" if nouvelle else "anciennes"
-            if self._tri_budget[cle] <= 0:
-                return False
-            self._tri_budget[cle] -= 1
-            try:
-                score = self.releve.score(job.company, job.job_id, self.tri.version)
-                if score is None:
-                    score = self.tri.score(job.title, self.texte(job))
-            except InternbotError as exc:
-                log.info("%s : tri impossible pour « %s » (%s)", job.company, job.title, exc)
-                score = None
-            self._tri_a_ecrire[job.key] = score
-            if not self.dry_run and self.state.is_known(job.company, job.job_id):
-                self._flush_tri(job)
-        if score is None or self.tri.garder(score):
-            return False
-        log.info("%s : masquée par le tri « %s » (score %.2f)", job.company, job.title, score)
-        return True
-
-    def _flush_tri(self, job: Job) -> None:
-        """Écrit dans l'état le score d'une offre triée avant d'y être enregistrée."""
-        if self.tri is not None and job.key in self._tri_a_ecrire:
-            score = self._tri_a_ecrire.pop(job.key)
-            self.state.cache_tri(job.company, job.job_id, self.tri.version, score)
 
     def _migration_candidates(
         self, company: str, current: list[Job], new_ids: set[str]
@@ -569,7 +460,7 @@ class Runner:
 
     def _maybe_review_digest(self) -> None:
         """Résumé quotidien des offres « à vérifier » : au premier passage après 9 h (Paris)."""
-        queue = [j for j in self.state.review_queue() if not self.notation.est_ecartee(*j.key)]
+        queue = self.state.review_queue()
         if not queue:
             self.state.clear_queue("review_queue")
             return

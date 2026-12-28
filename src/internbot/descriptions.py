@@ -1,4 +1,4 @@
-"""Texte complet d'une offre, pour la notation (grille de `notation/GRILLE.md`).
+"""Texte complet d'une offre, pour la notation (grille de `notation/GRILLE_V2.md`).
 
 La grille juge les MISSIONS décrites dans l'offre, pas le titre : il faut donc le texte de
 l'annonce. Une source par plateforme, la plus fiable possible :

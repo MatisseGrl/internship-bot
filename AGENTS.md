@@ -58,7 +58,7 @@ worker/              relais Cloudflare (src/index.js, test/, wrangler.toml)
 tests/               pytest, fixtures JSON dans tests/fixtures/ (aucun accès réseau)
 config.yaml          entreprises + filtres de Matisse (committé, public)
 .github/workflows/   check.yml (le bot), tests.yml (CI)
-notation/            règles officielles (GRILLE_V2.md) et notes utilisées par /offres
+notation/            règles officielles (GRILLE_V2.md)
 agent_local/         outils locaux : suivi des candidatures, synchro Supabase, relevé Workday
 supabase/migrations/ schéma de la base (bronze, silver, gold, suivi)
 docs/STATUS.md       avancement : source de vérité
