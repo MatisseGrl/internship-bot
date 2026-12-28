@@ -36,7 +36,7 @@ from internbot.filters_v3 import (
         ("Software Engineer Intern", "Paris ; Toulouse", NOTIFY, False),
         ("Software Engineer Intern", "La Défense, Île-de-France, France", NOTIFY, False),
         ("Software Engineer Intern", "France", NOTIFY, False),
-        ("Software Engineer Intern", "New Orleans, LA", DROP, False),
+        ("Software Engineer Intern", "New Orleans, LA", NOTIFY, False),
         ("Silicon Hardware Engineering - Intern", "US, Oregon, Hillsboro", DROP, False),
         ("Software Engineer Intern, Backend", "Mexico City, Mexico", DROP, False),
         ("Machine Learning Intern", "BLANK,BLANK,Multiple Locations", REVIEW, True),
@@ -230,10 +230,61 @@ ZONES_MATISSE = FilterConfig(enabled_regions={"us", "ile_de_france", "london", "
         ("Newcastle, NSW, Australia", DROP),
         ("Singapore", DROP),
         ("Toulouse, France", DROP),
+        ("Maine-et-Loire", DROP),
     ],
 )
 def test_zones_paris_us_londres(lieu: str, statut: str) -> None:
     assert classify_location(lieu, ZONES_MATISSE).status == statut
+
+
+@pytest.mark.parametrize(
+    "lieu",
+    [
+        "Farmington Hills, MI",
+        "Marietta, GA",
+        "Jersey City, NJ",
+        "Cincinnati, OH",
+        "Boise, ID - Main Site",
+        "Tampa FL 4050 Call Center",
+        "Wilmington, DE",
+        "Greensburg, IN",
+        "Riverwoods, IL",
+        "Longmont, CO",
+        "Waltham, MA",
+        "Dublin, OH",  # ville américaine qui porte un nom européen
+        "Milan, IL",
+        "Vancouver, WA",
+        "Ann Arbor, Michigan",
+        "New Orleans, LA",  # pas Orléans
+        "USA - Seattle, WA · USA - New Orleans, LA",
+        "Toronto, ON, Canada · Madison, WI",
+        "Bangalore, IN · Omaha, NE",
+    ],
+)
+def test_tous_les_etats_americains_sont_gardes(lieu: str) -> None:
+    """Le 28 décembre 2026, 1 016 annonces américaines étaient jetées faute d'État reconnu."""
+    assert classify_location(lieu, ZONES_MATISSE).status == NOTIFY
+
+
+@pytest.mark.parametrize(
+    "lieu",
+    [
+        "Berlin, DE",
+        "Bengaluru, KA, IN",
+        "Hyderabad, IN",
+        "Tel Aviv, IL",
+        "Bogota, CO",
+        "Casablanca, MA",
+        "Buenos Aires, AR",
+        "Jakarta, ID",
+        "San Antonio de Belen",
+        "Mississauga, ON, Canada",
+        "Orleans, France",
+        "IN OR ME",  # des mots, pas des États
+    ],
+)
+def test_codes_pays_ne_sont_pas_des_etats(lieu: str) -> None:
+    assert classify_location(lieu, ZONES_MATISSE).status == DROP
 
 
 @pytest.mark.parametrize(

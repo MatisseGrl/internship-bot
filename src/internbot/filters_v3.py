@@ -150,7 +150,17 @@ LOCATIONS = {
            "salt lake city", "washington dc", "arlington", "new jersey",
            "california", "ca", "oregon", "texas", "tx", "illinois",
            "massachusetts", "washington", "wa", "arizona", "north carolina",
-           "colorado", "pennsylvania", "virginia", "georgia", "florida", "utah"],
+           "colorado", "pennsylvania", "virginia", "georgia", "florida", "utah",
+           "alabama", "alaska", "arkansas", "connecticut", "delaware", "hawaii", "idaho",
+           "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine", "maryland",
+           "michigan", "minnesota", "mississippi", "missouri", "montana", "nebraska",
+           "nevada", "new hampshire", "new mexico", "north dakota", "ohio", "oklahoma",
+           "rhode island", "south carolina", "south dakota", "tennessee", "vermont",
+           "west virginia", "wisconsin", "wyoming", "district of columbia",
+           # Grandes villes parfois écrites sans leur État
+           "philadelphia", "detroit", "minneapolis", "nashville", "baltimore", "cleveland",
+           "cincinnati", "indianapolis", "milwaukee", "kansas city", "st louis", "orlando",
+           "tampa", "las vegas", "sacramento", "new orleans"],
     "canada": ["canada", "toronto", "montreal", "vancouver", "waterloo",
                "ottawa", "longueuil", "quebec", "calgary"],
     "uk": ["united kingdom", "uk", "england", "scotland", "london", "bristol",
@@ -181,6 +191,32 @@ LOCATIONS = {
     "israel": ["israel", "tel aviv", "haifa", "herzliya", "jerusalem"],
     "japan": ["japan", "tokyo"],
     "uae": ["dubai", "abu dhabi", "united arab emirates", "uae"],
+}
+
+# « Cincinnati, OH », « Alpharetta GA 3 » : l'abréviation d'un État, en majuscules et placée après
+# une ville. Cherchée dans le texte d'origine, car « in », « or » ou « me » sont aussi des mots.
+_ETAT_US = re.compile(
+    r"(?:,\s*|(?<=[a-z]) )"
+    r"(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]"
+    r"|T[NX]|UT|V[AT]|W[AIVY])"
+    r"(?=\s*(?:$|[-–(/,;·|]|\d|USA?\b|United States))"
+)
+# Ces abréviations sont aussi des codes pays : « Berlin, DE », « Pune, IN », « Tel Aviv, IL ».
+PAYS_HOMONYMES = {
+    "AR": ["argentina", "buenos aires", "cordoba", "rosario"],
+    "CA": [*LOCATIONS["canada"], "on", "qc", "bc", "ab", "mississauga", "edmonton", "markham"],
+    "CO": ["colombia", "bogota", "medellin", "cali", "barranquilla"],
+    "DE": ["germany", "deutschland", "berlin", "munich", "munchen", "hamburg", "frankfurt",
+           "stuttgart", "cologne", "koln", "dusseldorf", "leipzig", "dresden", "nuremberg",
+           "karlsruhe", "walldorf", "bonn", "hannover", "bremen", "aachen", "darmstadt"],
+    "ID": ["indonesia", "jakarta", "bandung", "surabaya", "yogyakarta"],
+    "IL": [*LOCATIONS["israel"], "petah tikva", "yokneam", "raanana", "ra anana", "netanya",
+           "beer sheva", "rehovot", "hod hasharon"],
+    "IN": ["india", "bangalore", "bengaluru", "hyderabad", "pune", "mumbai", "delhi", "new delhi",
+           "chennai", "noida", "gurgaon", "gurugram", "kolkata", "ahmedabad", "karnataka", "ka",
+           "maharashtra", "mh", "telangana", "tamil nadu", "haryana", "kochi", "coimbatore"],
+    "MA": ["morocco", "maroc", "casablanca", "rabat", "tanger", "tangier", "marrakech"],
+    "PA": ["panama", "brazil", "brasil", "belem"],
 }
 
 # France : seule l'Île-de-France est gardée (règle de Matisse). Une offre dont le lieu cite une
@@ -370,16 +406,30 @@ def tech_a_paris(title: str, location: str, cfg: FilterConfig) -> bool:
     return est_ile_de_france(location) or bool(has(norm(location), villes))
 
 
+def etats_us(location: str) -> set[str]:
+    """Abréviations d'États américains citées dans un lieu, hors codes pays homonymes."""
+    etats = set()
+    for lieu in re.split(r"[·;|\n]", location):
+        for etat in _ETAT_US.findall(lieu):
+            if not has(norm(lieu), PAYS_HOMONYMES.get(etat, [])):
+                etats.add(etat)
+    return etats
+
+
 def classify_location(location: str, cfg: FilterConfig) -> Verdict:
-    loc = norm(location)
+    # « New Orleans » n'est pas Orléans, « Maine-et-Loire » n'est pas l'État du Maine.
+    loc = norm(location).replace(" maine et loire ", " angers ")
     if not loc.strip():
         return Verdict(REVIEW, "lieu vide")
     idf = est_ile_de_france(location)
-    if has(loc, FRANCE_HORS_IDF) and not idf:
+    etats = etats_us(location)
+    hors_idf = has(loc.replace(" new orleans ", " "), FRANCE_HORS_IDF)
+    if hors_idf and not idf and not ("us" in cfg.enabled_regions and etats):
         return Verdict(DROP, "France hors Île-de-France")
     if idf and cfg.enabled_regions & {"europe", "ile_de_france"}:
         return Verdict(NOTIFY, "zone europe (Île-de-France)")
     citees = {r: set(has(loc, villes)) for r, villes in LOCATIONS.items()}
+    citees["us"] |= {f", {etat}" for etat in etats}
     if citees["canada"] and citees["us"] <= {"ca", "georgia"}:
         citees["us"] = set()  # « Toronto, ON, CA » : CA = Canada, pas Californie
     if citees["australia"]:
