@@ -184,7 +184,7 @@
       "seeded_at": "2026-12-24T12:22:17+00:00"
     },
     "AMD": {
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "jobs": {
         "102333": {
           "first_seen": "2026-11-26T22:31:57+00:00",
@@ -9288,7 +9288,6 @@
         },
         "8370587": {
           "first_seen": "2026-11-11T11:17:59+00:00",
-          "removed_at": "2026-12-17T07:39:18+00:00",
           "title": "Implementation Engineer"
         },
         "8371001": {
@@ -26702,6 +26701,7 @@
         },
         "6288672004": {
           "first_seen": "2026-12-19T01:41:14+00:00",
+          "removed_at": "2027-01-02T03:42:58+00:00",
           "title": "Customer Success Manager, East"
         },
         "6288718004": {
@@ -32489,7 +32489,7 @@
       "seeded_at": "2026-10-09T18:42:17+00:00"
     },
     "Amundi": {
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "jobs": {},
       "last_error": "[rss] Amundi : canal RSS absent",
       "seeded_at": null
@@ -62982,7 +62982,6 @@
         },
         "5505693008": {
           "first_seen": "2026-12-09T16:39:38+00:00",
-          "removed_at": "2026-12-17T19:50:29+00:00",
           "title": "Finance & Strategy, GTM AMER Sales"
         },
         "5505736008": {
@@ -90145,6 +90144,10 @@
         "5521727008": {
           "first_seen": "2026-12-30T16:07:32+00:00",
           "title": "Territory Account Executive, Charleston, SC"
+        },
+        "5522132008": {
+          "first_seen": "2027-01-02T03:30:32+00:00",
+          "title": "Creative Director, Block"
         }
       },
       "last_error": null,
@@ -106720,7 +106723,7 @@
       "seeded_at": "2026-10-09T18:56:23+00:00"
     },
     "Booking.com": {
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "jobs": {
         "30330": {
           "first_seen": "2026-10-15T11:57:23+00:00",
@@ -122753,7 +122756,7 @@
       "seeded_at": "2026-10-08T19:00:47+00:00"
     },
     "Carrefour": {
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "jobs": {},
       "last_error": "[sitemap] Carrefour : GET https://recrute.carrefour.fr/wp-content/themes/crf-2.01-menuV1/offers-sitemap.xml : HTTP 403 — <!DOCTYPE html> <html lang=\"fr\"> <head> <title>Carrefour</title> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <style>@font-face{font-display:swap;font-family:Open Sans;font-stretch:normal;font-style:normal;font-weight:400;src:url(data:font/woff2;base64,",
       "seeded_at": null
@@ -137499,7 +137502,7 @@
       "seeded_at": "2026-12-28T19:29:39+00:00"
     },
     "Cocoparks": {
-      "consecutive_failures": 46,
+      "consecutive_failures": 47,
       "jobs": {
         "bras-droit-du-fondateur-stage-de-fin-d-etudes_paris_COCOP_0aZ7bqQ": {
           "first_seen": "2026-12-21T00:43:53+00:00",
@@ -138764,6 +138767,7 @@
         },
         "7611263": {
           "first_seen": "2026-10-08T19:02:46+00:00",
+          "removed_at": "2027-01-02T03:29:42+00:00",
           "title": "Senior Compliance Associate"
         },
         "7629141": {
@@ -145622,7 +145626,7 @@
       "seeded_at": "2026-10-08T19:00:58+00:00"
     },
     "Crédit Agricole CIB": {
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "jobs": {},
       "last_error": "[rss] Crédit Agricole CIB : canal RSS absent",
       "seeded_at": null
@@ -180493,6 +180497,7 @@
         },
         "304009": {
           "first_seen": "2026-12-22T11:42:53+00:00",
+          "removed_at": "2027-01-02T03:33:10+00:00",
           "title": "Software Senior Principal Engineer"
         },
         "304011": {
@@ -180515,14 +180520,17 @@
         },
         "304055": {
           "first_seen": "2026-12-22T11:42:53+00:00",
+          "removed_at": "2027-01-02T03:33:10+00:00",
           "title": "Software Principal Engineer"
         },
         "304056": {
           "first_seen": "2026-12-22T11:42:53+00:00",
+          "removed_at": "2027-01-02T03:33:10+00:00",
           "title": "Software Principal Engineer"
         },
         "304057": {
           "first_seen": "2026-12-22T11:42:53+00:00",
+          "removed_at": "2027-01-02T03:33:10+00:00",
           "title": "Software Senior Principal Engineer"
         },
         "304079": {
@@ -199884,10 +199892,12 @@
         },
         "1454880133": {
           "first_seen": "2026-12-24T12:24:43+00:00",
+          "removed_at": "2027-01-02T03:53:45+00:00",
           "title": "Manager Lead Advisory & Restructuring, Financial Services Ey Parthenon, London E14 5EY"
         },
         "1454885433": {
           "first_seen": "2026-12-24T12:24:43+00:00",
+          "removed_at": "2027-01-02T03:53:45+00:00",
           "title": "Director Lead Advisory & Restructuring, Financial Services Ey Parthenon, London SE1 2AF"
         },
         "1455200933": {
@@ -200285,10 +200295,12 @@
         },
         "1467736633": {
           "first_seen": "2026-12-24T12:24:43+00:00",
+          "removed_at": "2027-01-02T03:53:45+00:00",
           "title": "Assurance Transaction Forensics Director London SE1 2AF"
         },
         "1467736733": {
           "first_seen": "2026-12-24T12:24:43+00:00",
+          "removed_at": "2027-01-02T03:53:45+00:00",
           "title": "Assurance Transaction Forensics Director London SE1 2AF"
         },
         "1467743333": {
@@ -208767,6 +208779,7 @@
         },
         "1332573955": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "London Mechanical Technical Director (data Centres) London WC1A 1HB"
         },
         "1332733955": {
@@ -209430,10 +209443,12 @@
         },
         "1347164955": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "London Senior Mechanical Design Engineer (data Centres) London Or Bicester WC1A 1HB"
         },
         "1347169855": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "London Mechanical Design Engineer (data Centres) London Or Bicester WC1A 1HB"
         },
         "1347192055": {
@@ -209640,6 +209655,7 @@
         },
         "1348500255": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "Newcastle Associate Design Manager (data Centres) Newcastle NE6 2HL"
         },
         "1348576355": {
@@ -210451,6 +210467,7 @@
         },
         "1354042555": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "Frankfurt Associate Mechanical Design Engineer Frankfurt, Germany 60314"
         },
         "1354044655": {
@@ -213507,6 +213524,7 @@
         },
         "1366072555": {
           "first_seen": "2026-10-09T18:58:51+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "Lisboa Engenheiro Avac (mfx) Lisboa 1000"
         },
         "1366073155": {
@@ -217985,6 +218003,7 @@
         },
         "1373780955": {
           "first_seen": "2026-10-21T14:19:54+00:00",
+          "removed_at": "2027-01-02T03:46:48+00:00",
           "title": "London Senior Cdm Principal Designer London Or Bicester WC1A 1HB"
         },
         "1373781455": {
@@ -228743,6 +228762,7 @@
         },
         "489f5539-4e1c-44e7-bc73-624003f85757": {
           "first_seen": "2026-12-28T19:28:32+00:00",
+          "removed_at": "2027-01-02T03:54:17+00:00",
           "title": "Product Manager, Data"
         },
         "4f76ad03-138b-48d3-a5f4-a3aae104da79": {
@@ -244263,6 +244283,7 @@
         },
         "8877426002": {
           "first_seen": "2026-10-16T22:12:50+00:00",
+          "removed_at": "2027-01-02T03:29:56+00:00",
           "title": "Customer Success Manager"
         },
         "8877428002": {
@@ -244795,6 +244816,7 @@
         },
         "8929514002": {
           "first_seen": "2026-11-04T21:25:25+00:00",
+          "removed_at": "2027-01-02T03:29:56+00:00",
           "title": "Senior Renewals Manager, Public Sector"
         },
         "8929723002": {
@@ -252187,6 +252209,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=128509": {
           "first_seen": "2026-10-09T19:29:37+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Product Manager Intern 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=128510": {
@@ -252591,6 +252614,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129790": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Procurement Intern: 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=129894": {
@@ -252889,6 +252913,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=130880": {
           "first_seen": "2026-10-09T18:42:21+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Spécialiste technique en ventes d’ingénierie – Stagiaire Programme de vente pour les talents en début de carrière 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=130884": {
@@ -254467,6 +254492,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141196": {
           "first_seen": "2026-11-28T07:54:04+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Package Consultant-SAP HANA FIN FI Intern"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=141405": {
@@ -254828,6 +254854,7 @@
         "https://careers.ibm.com/careers/JobDetail?jobId=146962": {
           "first_seen": "2026-12-19T06:58:27+00:00",
           "notified_at": "2026-12-19T06:58:27+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Intern SAP AI and Process Automation Specialist – 2027"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=147021": {
@@ -255248,6 +255275,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149719": {
           "first_seen": "2026-12-18T22:09:26+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Organizational Change Management Consultant Intern (May 2027 - 4 Months)"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=149769": {
@@ -255277,6 +255305,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150404": {
           "first_seen": "2026-12-31T18:48:59+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Practicante: Application Developer Cloud FullStack"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150407": {
@@ -255372,6 +255401,7 @@
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150810": {
           "first_seen": "2026-12-23T13:54:08+00:00",
+          "removed_at": "2027-01-02T03:33:46+00:00",
           "title": "Data Scientist-Advanced Analytics Intern"
         },
         "https://careers.ibm.com/careers/JobDetail?jobId=150843": {
@@ -300828,6 +300858,7 @@
         },
         "46399874432": {
           "first_seen": "2026-12-21T00:44:38+00:00",
+          "removed_at": "2027-01-02T03:47:53+00:00",
           "title": "Manager Product Development La Roche Posay"
         },
         "46399876288": {
@@ -302699,6 +302730,7 @@
         },
         "47441549824": {
           "first_seen": "2026-12-21T00:44:38+00:00",
+          "removed_at": "2027-01-02T03:47:53+00:00",
           "title": "Validation Engineer Quality L Oreal Operations"
         },
         "47441551744": {
@@ -304705,7 +304737,6 @@
         },
         "47998774656": {
           "first_seen": "2026-12-22T19:52:20+00:00",
-          "removed_at": "2027-01-01T23:03:53+00:00",
           "title": "Medical Communications Winter Internship"
         },
         "47998774912": {
@@ -318292,6 +318323,7 @@
         },
         "200072051": {
           "first_seen": "2026-12-21T22:47:07+00:00",
+          "removed_at": "2027-01-02T03:31:52+00:00",
           "title": "Research Intern - MSR AI Interaction and Learning"
         },
         "200072233": {
@@ -318301,6 +318333,7 @@
         "200072309": {
           "first_seen": "2026-12-28T19:30:20+00:00",
           "notified_at": "2026-12-28T19:30:20+00:00",
+          "removed_at": "2027-01-02T03:31:52+00:00",
           "title": "Research Intern - AI Frameworks"
         },
         "200072371": {
@@ -335084,7 +335117,7 @@
       "seeded_at": "2026-12-24T12:22:35+00:00"
     },
     "NXP": {
-      "consecutive_failures": 171,
+      "consecutive_failures": 172,
       "jobs": {
         "R-10005472": {
           "first_seen": "2026-10-09T18:39:35+00:00",
@@ -339441,6 +339474,7 @@
         },
         "1367908357": {
           "first_seen": "2026-12-24T12:23:29+00:00",
+          "removed_at": "2027-01-02T03:52:28+00:00",
           "title": "La Défense Global Hris Europe & Core Hr Lead 92800"
         },
         "1369211457": {
@@ -360446,6 +360480,7 @@
         },
         "CTS-2026-54322": {
           "first_seen": "2026-12-03T05:20:53+00:00",
+          "removed_at": "2027-01-02T03:44:38+00:00",
           "title": "Stage Bi Data Automation Specialist F H"
         },
         "CTS-2026-54327": {
@@ -360905,7 +360940,6 @@
         },
         "CTS-2026-54707": {
           "first_seen": "2026-10-28T19:20:05+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stagiaire En Test Et Développement D Orchestration De Services Télécom F H"
         },
         "CTS-2026-54708": {
@@ -360993,6 +361027,7 @@
         },
         "CTS-2026-54743": {
           "first_seen": "2026-10-28T19:20:05+00:00",
+          "removed_at": "2027-01-02T03:44:38+00:00",
           "title": "Stage Chef De Produit Junior Wifi Guest F H"
         },
         "CTS-2026-54747": {
@@ -361349,7 +361384,6 @@
         },
         "CTS-2026-54971": {
           "first_seen": "2026-10-27T14:59:30+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stage Développeur Euse Devops Pour L Automatisation Des Tests De Réseaux De Transmission Optique F H"
         },
         "CTS-2026-54972": {
@@ -361758,7 +361792,6 @@
         },
         "CTS-2026-55191": {
           "first_seen": "2026-11-03T18:20:26+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stage De Chargé E De Projet Dans Le Domaine De La Sécurité Sûreté"
         },
         "CTS-2026-55192": {
@@ -362000,7 +362033,6 @@
         },
         "CTS-2026-55317": {
           "first_seen": "2026-11-09T19:15:21+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Chargé De Projet Upskilling Reskilling F H"
         },
         "CTS-2026-55323": {
@@ -362321,7 +362353,6 @@
         },
         "CTS-2026-55452": {
           "first_seen": "2026-11-26T03:14:23+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stage Chargé De Communication F H"
         },
         "CTS-2026-55454": {
@@ -362496,7 +362527,6 @@
         },
         "CTS-2026-55538": {
           "first_seen": "2026-11-05T18:31:39+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stage En Analyse De Données Et Automatisation Avec Excel F H"
         },
         "CTS-2026-55539": {
@@ -362793,6 +362823,7 @@
         },
         "CTS-2026-55714": {
           "first_seen": "2026-12-03T05:20:49+00:00",
+          "removed_at": "2027-01-02T03:44:38+00:00",
           "title": "Stage Chargé De Projets Risques Fraude Automatisation F H"
         },
         "CTS-2026-55727": {
@@ -363138,7 +363169,6 @@
         },
         "CTS-2026-56043": {
           "first_seen": "2026-11-27T15:24:49+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Contrôleur Interne Sénior F H"
         },
         "CTS-2026-56052": {
@@ -363323,6 +363353,7 @@
         },
         "CTS-2026-56151": {
           "first_seen": "2026-12-03T05:20:46+00:00",
+          "removed_at": "2027-01-02T03:44:38+00:00",
           "title": "Architecte Techlead Réseau Sécurité F H"
         },
         "CTS-2026-56153": {
@@ -363545,7 +363576,6 @@
         },
         "CTS-2026-56492": {
           "first_seen": "2026-12-25T06:14:00+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Consultant Chef De Projet Technique Sondes Et Collecte F H"
         },
         "CTS-2026-56494": {
@@ -363579,7 +363609,6 @@
         },
         "CTS-2026-56549": {
           "first_seen": "2026-12-28T19:17:57+00:00",
-          "removed_at": "2027-01-01T23:00:30+00:00",
           "title": "Stagiaire Business Analyse It F H"
         },
         "CTS-2026-56554": {
@@ -369261,7 +369290,6 @@
         },
         "MNT-Y6R46379": {
           "first_seen": "2026-10-09T18:55:14+00:00",
-          "removed_at": "2027-01-01T16:57:01+00:00",
           "title": "Retail Agent Sharm El Sheikh"
         },
         "TMT-3911340": {
@@ -396124,7 +396152,7 @@
       "seeded_at": "2026-12-22T04:33:05+00:00"
     },
     "RTX": {
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "jobs": {
         "01462154": {
           "first_seen": "2026-10-09T18:54:58+00:00",
@@ -454064,7 +454092,7 @@
       "seeded_at": "2026-12-28T19:28:22+00:00"
     },
     "Rivian": {
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "jobs": {
         "33603": {
           "first_seen": "2026-10-09T18:58:44+00:00",
@@ -461109,7 +461137,7 @@
       "seeded_at": "2026-12-24T12:23:32+00:00"
     },
     "STMicroelectronics": {
-      "consecutive_failures": 76,
+      "consecutive_failures": 77,
       "jobs": {
         "10001": {
           "first_seen": "2026-10-09T18:41:29+00:00",
@@ -474356,6 +474384,7 @@
         },
         "8364980": {
           "first_seen": "2026-11-19T03:28:39+00:00",
+          "removed_at": "2027-01-02T03:30:24+00:00",
           "title": "Senior Software Engineer I"
         },
         "8366056": {
@@ -474537,7 +474566,6 @@
         },
         "8397804": {
           "first_seen": "2026-11-18T04:22:09+00:00",
-          "removed_at": "2027-01-01T00:32:27+00:00",
           "title": "Account Validation Specialist (CDMX)"
         },
         "8397901": {
@@ -474669,7 +474697,6 @@
         },
         "8433321": {
           "first_seen": "2026-12-03T05:03:12+00:00",
-          "removed_at": "2027-01-01T00:32:27+00:00",
           "title": "Regional Sales Director, Enterprise Select"
         },
         "8433469": {
@@ -474780,7 +474807,6 @@
         },
         "8498922": {
           "first_seen": "2026-12-18T05:22:52+00:00",
-          "removed_at": "2027-01-01T08:15:46+00:00",
           "title": "Scaled Implementation Consultant, Canada"
         },
         "8506429": {
@@ -477903,7 +477929,7 @@
       "seeded_at": "2026-12-24T12:19:33+00:00"
     },
     "Schneider Electric": {
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "jobs": {
         "112233": {
           "first_seen": "2026-10-22T08:03:52+00:00",
@@ -505421,6 +505447,7 @@
         },
         "1942": {
           "first_seen": "2026-12-29T19:10:11+00:00",
+          "removed_at": "2027-01-02T03:46:59+00:00",
           "title": "Stage - Data Quality Manager"
         },
         "1946": {
@@ -506386,7 +506413,6 @@
         },
         "55180": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-30T16:31:09+00:00",
           "title": "EMPLOYE(E) DE RESTAURATION H/F"
         },
         "55183": {
@@ -506411,12 +506437,10 @@
         },
         "55228": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Cuisinier H/F"
         },
         "55241": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Chef de Cuisine Tournant H/F"
         },
         "55258": {
@@ -506441,7 +506465,6 @@
         },
         "55285": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Chef Gérant H/F"
         },
         "55288": {
@@ -506451,12 +506474,10 @@
         },
         "55294": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "EMPLOYE(E) DE RESTAURATION H/F"
         },
         "55298": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55300": {
@@ -506476,7 +506497,6 @@
         },
         "55316": {
           "first_seen": "2026-12-28T01:28:37+00:00",
-          "removed_at": "2026-12-29T02:49:43+00:00",
           "title": "BARISTA - CDD H/F"
         },
         "55324": {
@@ -506531,7 +506551,6 @@
         },
         "55370": {
           "first_seen": "2026-12-25T00:42:14+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Cuisinier H/F"
         },
         "55372": {
@@ -506546,12 +506565,10 @@
         },
         "55379": {
           "first_seen": "2026-12-26T00:23:03+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "CHEF(FE) GERANT(E) H/F"
         },
         "55380": {
           "first_seen": "2026-12-30T01:02:15+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Gouvernant(e) Restauration et services Hôteliers H/F"
         },
         "55385": {
@@ -506571,7 +506588,6 @@
         },
         "55391": {
           "first_seen": "2026-12-24T12:23:14+00:00",
-          "removed_at": "2027-01-01T00:54:41+00:00",
           "title": "EMPLOYE DE RESTAURATION / CAISSE H/F H/F"
         },
         "55394": {
@@ -506646,17 +506662,14 @@
         },
         "55418": {
           "first_seen": "2026-12-25T00:42:14+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Employé de restauration - CDD H/F"
         },
         "55420": {
           "first_seen": "2026-12-25T00:42:14+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Stage - Chargé d'étude gaspillage alimentaire et comportement des convives H/F"
         },
         "55423": {
           "first_seen": "2026-12-25T00:42:14+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "Cuisinier(e) H/F"
         },
         "55426": {
@@ -506676,7 +506689,6 @@
         },
         "55431": {
           "first_seen": "2026-12-27T01:55:16+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "CHAUFFEUR(SE)-LIVREUR(SE) H/F"
         },
         "55432": {
@@ -506701,7 +506713,6 @@
         },
         "55437": {
           "first_seen": "2026-12-27T01:55:16+00:00",
-          "removed_at": "2026-12-31T03:04:39+00:00",
           "title": "PLONGEUR(SE) H/F"
         },
         "55439": {
@@ -506711,7 +506722,6 @@
         },
         "55440": {
           "first_seen": "2026-12-27T01:55:16+00:00",
-          "removed_at": "2026-12-30T01:02:15+00:00",
           "title": "EMPLOYE(E) DE RESTAURATION H/F"
         },
         "55441": {
@@ -506721,30 +506731,37 @@
         },
         "55443": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "SECOND DE CUISINE H/F"
         },
         "55444": {
           "first_seen": "2026-12-26T00:23:03+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "SERVEUR ROOM SERVICE H/F H/F"
         },
         "55446": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CHEF DE CUISINE - CDD H/F"
         },
         "55447": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CHEF GERANT - CDD H/F"
         },
         "55450": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55453": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55454": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55456": {
@@ -506754,6 +506771,7 @@
         },
         "55457": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "RESPONSABLE DE SITE - CDD H/F"
         },
         "55460": {
@@ -506763,48 +506781,55 @@
         },
         "55464": {
           "first_seen": "2026-12-24T12:23:14+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "Cuisinier(e) H/F"
         },
         "55465": {
           "first_seen": "2026-12-24T12:56:13+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CHEF(FE) DE PARTIE CDD"
         },
         "55466": {
           "first_seen": "2026-12-24T12:56:13+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "PATISSIER - CDD H/F"
         },
         "55467": {
           "first_seen": "2026-12-24T12:56:13+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CHEF(FE) DE PARTIE - CDD H/F"
         },
         "55469": {
           "first_seen": "2026-12-24T14:22:05+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55471": {
           "first_seen": "2026-12-24T14:22:05+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55473": {
           "first_seen": "2026-12-24T14:22:05+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "CUISINIER(E) H/F"
         },
         "55476": {
           "first_seen": "2026-12-24T14:22:05+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "Commis de cuisine H/F"
         },
         "55477": {
           "first_seen": "2026-12-24T14:22:05+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "Cuisinier H/F"
         },
         "55478": {
           "first_seen": "2026-12-28T08:31:57+00:00",
-          "removed_at": "2027-01-01T00:54:41+00:00",
           "title": "CHEF PATISSIER H/F H/F"
         },
         "55479": {
           "first_seen": "2026-12-28T08:31:57+00:00",
-          "removed_at": "2027-01-01T00:54:41+00:00",
           "title": "CHEF PATISSIER H/F H/F H/F"
         },
         "55480": {
@@ -506814,19 +506839,21 @@
         },
         "55481": {
           "first_seen": "2026-12-28T19:26:01+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "Chef de cuisine H/F"
         },
         "55483": {
           "first_seen": "2026-12-29T11:21:24+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "EMPLOYE DE SERVICE H/F"
         },
         "55486": {
           "first_seen": "2026-12-29T19:16:09+00:00",
+          "removed_at": "2027-01-02T03:52:18+00:00",
           "title": "Cuisinier H/F"
         },
         "55487": {
           "first_seen": "2026-12-29T19:16:09+00:00",
-          "removed_at": "2026-12-30T01:02:15+00:00",
           "title": "RESPONSABLE RESTAURATION CUISINANT(E) H/F"
         },
         "55488": {
@@ -533975,6 +534002,7 @@
         },
         "8610224002": {
           "first_seen": "2026-10-08T19:03:07+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Sr. Global Supply Manager, Semiconductor Intellectual Property"
         },
         "8610397002": {
@@ -536760,6 +536788,7 @@
         },
         "8682682002": {
           "first_seen": "2026-10-08T19:03:07+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Global Supply Manager, Capital Equipment & Construction (Starlink)"
         },
         "8682883002": {
@@ -537214,6 +537243,7 @@
         },
         "8694750002": {
           "first_seen": "2026-10-08T19:03:07+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Sourcing Specialist - CapEx (Starlink)"
         },
         "8694846002": {
@@ -539382,6 +539412,7 @@
         },
         "8767245002": {
           "first_seen": "2026-10-08T19:03:07+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Sourcing Manager, CapEx (Starlink)"
         },
         "8767266002": {
@@ -540290,6 +540321,7 @@
         },
         "8804276002": {
           "first_seen": "2026-10-08T19:03:07+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Sourcing Specialist - CapEx (Starlink)"
         },
         "8805284002": {
@@ -552286,6 +552318,7 @@
         },
         "8980874002": {
           "first_seen": "2026-12-11T00:13:04+00:00",
+          "removed_at": "2027-01-02T03:30:14+00:00",
           "title": "Sourcing Manager, CapEx (Starlink)"
         },
         "8981253002": {
@@ -553518,6 +553551,10 @@
         "8990111002": {
           "first_seen": "2026-12-17T07:21:46+00:00",
           "title": "Supervisor, Field Sales (Starlink) - East"
+        },
+        "8990335002": {
+          "first_seen": "2027-01-02T03:30:14+00:00",
+          "title": "Sourcing Specialist, Indirect (Starlink)"
         },
         "8990454002": {
           "first_seen": "2026-12-18T17:48:58+00:00",
@@ -569825,7 +569862,6 @@
         },
         "R0294987": {
           "first_seen": "2026-10-09T18:55:09+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Zenith It Stream Transverse Entreprise Architect End To End F H"
         },
         "R0294990": {
@@ -570900,7 +570936,6 @@
         },
         "R0315876": {
           "first_seen": "2026-12-06T04:19:30+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Program Manager Si Industriel F H"
         },
         "R0315887": {
@@ -573563,7 +573598,6 @@
         },
         "R0329251": {
           "first_seen": "2026-10-15T17:28:04+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "S3NS Cloud Technical Account Manager H F"
         },
         "R0329259": {
@@ -574749,7 +574783,6 @@
         },
         "R0331895": {
           "first_seen": "2026-10-09T18:55:09+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Machine Réseau Ivv F H"
         },
         "R0331898": {
@@ -576471,7 +576504,6 @@
         },
         "R0334595": {
           "first_seen": "2026-10-23T18:48:45+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Responsable Ingénierie Financière F H"
         },
         "R0334596": {
@@ -577517,7 +577549,6 @@
         },
         "R0335964": {
           "first_seen": "2026-10-09T18:55:09+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Client Executive Government Cyber Workforce Solutions"
         },
         "R0335965": {
@@ -581779,7 +581810,6 @@
         },
         "R0340355": {
           "first_seen": "2026-10-09T18:55:09+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Senior Ai Security Automation Engineer"
         },
         "R0340358": {
@@ -582772,12 +582802,10 @@
         },
         "R0341117": {
           "first_seen": "2026-10-23T18:48:45+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Développeur Automatisation Robotique Des Processus H F"
         },
         "R0341118": {
           "first_seen": "2026-11-03T02:01:49+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Assurance Qualité Composants 3E F H"
         },
         "R0341122": {
@@ -583482,7 +583510,6 @@
         },
         "R0341532": {
           "first_seen": "2026-10-19T13:38:09+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Oracle Ebs Domain Leader Supply Chain Manufacturing"
         },
         "R0341538": {
@@ -583650,7 +583677,6 @@
         },
         "R0341668": {
           "first_seen": "2026-10-11T13:12:28+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Mise En Place D Une Gmao F H"
         },
         "R0341669": {
@@ -583820,7 +583846,6 @@
         },
         "R0341758": {
           "first_seen": "2026-10-15T17:28:04+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Space Systems Payloads Project Manager"
         },
         "R0341764": {
@@ -584147,7 +584172,6 @@
         },
         "R0341944": {
           "first_seen": "2026-10-20T15:32:50+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Production Engineer"
         },
         "R0341945": {
@@ -587509,7 +587533,6 @@
         },
         "R0343657": {
           "first_seen": "2026-11-13T00:09:15+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Codecs Audio Neuronaux Imposer Une Structure Dans Les Jetons Pour L’interprétabilité Et Le Contrôle H F"
         },
         "R0343660": {
@@ -587518,7 +587541,6 @@
         },
         "R0343661": {
           "first_seen": "2026-11-13T00:09:11+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Self Supervised Pre Training And Domain Adaptation For Longitudinal Eeg Biometric Authentication H F"
         },
         "R0343663": {
@@ -588056,7 +588078,6 @@
         },
         "R0343902": {
           "first_seen": "2026-10-29T22:19:14+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Conception Et Ivvq Hyperfréquences F H"
         },
         "R0343903": {
@@ -588433,7 +588454,6 @@
         },
         "R0344101": {
           "first_seen": "2026-11-13T00:09:14+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Etude Et Conception D’une Capacité D’observabilité Boîte Noire Pour Des Applications Ia Compilées En Wasm H F"
         },
         "R0344107": {
@@ -589084,7 +589104,6 @@
         },
         "R0344376": {
           "first_seen": "2026-10-20T10:30:15+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Ingénieur En Sécurité H F"
         },
         "R0344378": {
@@ -589889,7 +589908,6 @@
         },
         "R0344690": {
           "first_seen": "2026-10-22T19:03:00+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Support Des Solutions De Cybersécurité F H"
         },
         "R0344692": {
@@ -590251,7 +590269,6 @@
         },
         "R0344821": {
           "first_seen": "2026-10-22T19:03:00+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Data Ia Confirmé Expérimenté H F"
         },
         "R0344823": {
@@ -590404,7 +590421,6 @@
         },
         "R0344887": {
           "first_seen": "2026-10-28T23:42:53+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage S3NS Ingénieur Data H F"
         },
         "R0344888": {
@@ -590445,7 +590461,6 @@
         },
         "R0344903": {
           "first_seen": "2026-10-29T22:19:14+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Technical Specialist I Contract"
         },
         "R0344904": {
@@ -590731,7 +590746,6 @@
         },
         "R0345038": {
           "first_seen": "2026-10-20T10:30:15+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Gestion De La Performance Fournisseurs Risques Et Développement Durable F H"
         },
         "R0345039": {
@@ -591044,12 +591058,10 @@
         },
         "R0345154": {
           "first_seen": "2026-10-27T20:33:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Développement Full Stack D Outils D Ingénierie F H"
         },
         "R0345155": {
           "first_seen": "2026-10-22T14:17:43+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Senior Solution System Architect C4I Ew Technical Directorate"
         },
         "R0345156": {
@@ -591498,7 +591510,6 @@
         },
         "R0345380": {
           "first_seen": "2026-11-03T02:01:49+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Designer Industriel F H"
         },
         "R0345381": {
@@ -591720,7 +591731,6 @@
         },
         "R0345542": {
           "first_seen": "2026-10-22T14:17:43+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Internship Graduation Assignment Vsm Portal"
         },
         "R0345543": {
@@ -592191,12 +592201,10 @@
         },
         "R0345823": {
           "first_seen": "2026-10-22T14:17:43+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Braseur Expérimenté H F Nuit"
         },
         "R0345824": {
           "first_seen": "2026-11-25T01:05:01+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Responsable Assurance Qualité Projet Produit Secteur Sem F H"
         },
         "R0345825": {
@@ -592275,7 +592283,6 @@
         },
         "R0345863": {
           "first_seen": "2026-10-22T14:17:43+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Responsable Des Offres Développement Hardware F H"
         },
         "R0345869": {
@@ -592377,7 +592384,6 @@
         },
         "R0345923": {
           "first_seen": "2026-10-29T10:23:26+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Digital Communication Manager"
         },
         "R0345924": {
@@ -592752,7 +592758,6 @@
         },
         "R0346199": {
           "first_seen": "2026-10-27T20:33:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Assistant Chef De Projets Systèmes De Communications Militaires F H"
         },
         "R0346202": {
@@ -592799,7 +592804,6 @@
         },
         "R0346234": {
           "first_seen": "2026-10-28T06:05:41+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Technicien Bureau D Études Mécanique F H"
         },
         "R0346235": {
@@ -593360,7 +593364,6 @@
         },
         "R0346551": {
           "first_seen": "2026-12-09T02:58:28+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Information Assurance Technical Security Specialist"
         },
         "R0346554": {
@@ -593898,7 +593901,6 @@
         },
         "R0346924": {
           "first_seen": "2026-11-26T22:43:46+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Is Business Analyst Plm"
         },
         "R0346931": {
@@ -593907,7 +593909,6 @@
         },
         "R0346932": {
           "first_seen": "2026-11-26T03:14:16+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Payable Team Member"
         },
         "R0346938": {
@@ -594722,7 +594723,6 @@
         },
         "R0347480": {
           "first_seen": "2026-11-21T01:53:42+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Regional Manager"
         },
         "R0347481": {
@@ -594846,7 +594846,6 @@
         },
         "R0347553": {
           "first_seen": "2026-11-21T01:53:42+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Architecte Expérimenté Développement Logiciel Embarqué F H"
         },
         "R0347556": {
@@ -595931,7 +595930,6 @@
         },
         "R0348245": {
           "first_seen": "2026-12-04T06:15:21+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Business Development Manager Digital Cyber And Cloud M W D"
         },
         "R0348251": {
@@ -596346,7 +596344,6 @@
         },
         "R0348535": {
           "first_seen": "2026-11-20T20:35:36+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Responsable De Lot Industriel De Consolidation F H"
         },
         "R0348537": {
@@ -596700,7 +596697,6 @@
         },
         "R0348807": {
           "first_seen": "2026-11-25T01:05:01+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Méthodes Transferts Industriels H F"
         },
         "R0348810": {
@@ -596755,7 +596751,6 @@
         },
         "R0348846": {
           "first_seen": "2026-12-04T06:15:23+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Système Traitement Radar F H"
         },
         "R0348847": {
@@ -596927,7 +596922,6 @@
         },
         "R0348991": {
           "first_seen": "2026-12-04T15:10:45+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Product Owner Infrastructure Et Sécurité Is It H F"
         },
         "R0349000": {
@@ -596986,7 +596980,6 @@
         },
         "R0349041": {
           "first_seen": "2026-11-23T20:34:31+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Développement Logiciel Automatisation Soutien Banc F H"
         },
         "R0349043": {
@@ -597079,7 +597072,6 @@
         },
         "R0349124": {
           "first_seen": "2026-12-24T14:12:51+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Stage Développeur Ia H F"
         },
         "R0349126": {
@@ -597335,7 +597327,6 @@
         },
         "R0349316": {
           "first_seen": "2026-11-25T01:05:02+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Juriste Contract Manager F H"
         },
         "R0349332": {
@@ -597388,7 +597379,6 @@
         },
         "R0349378": {
           "first_seen": "2026-11-25T10:15:41+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Production Supervisor Night Shift"
         },
         "R0349383": {
@@ -597397,7 +597387,6 @@
         },
         "R0349385": {
           "first_seen": "2026-12-25T06:13:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Project Manager Senior Conseil Interne En Management De Projets Et Programmes Complexes H F"
         },
         "R0349387": {
@@ -598441,7 +598430,6 @@
         },
         "R0350332": {
           "first_seen": "2026-12-11T00:30:31+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Principal Fpga Engineer"
         },
         "R0350334": {
@@ -598520,7 +598508,6 @@
         },
         "R0350401": {
           "first_seen": "2026-12-04T06:15:23+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Bid Manager Responsable Offres H F"
         },
         "R0350402": {
@@ -599291,7 +599278,6 @@
         },
         "R0351196": {
           "first_seen": "2026-12-25T06:13:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Systems Architect"
         },
         "R0351211": {
@@ -599995,7 +599981,6 @@
         },
         "R0352170": {
           "first_seen": "2026-12-25T06:13:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ingénieur Système Mbse Et Ia F H"
         },
         "R0352172": {
@@ -600339,7 +600324,6 @@
         },
         "R0352942": {
           "first_seen": "2026-12-25T06:13:54+00:00",
-          "removed_at": "2027-01-01T23:00:25+00:00",
           "title": "Ivvq Manager Iris² F H"
         },
         "R0352958": {
@@ -609562,6 +609546,7 @@
         },
         "304537": {
           "first_seen": "2026-11-05T23:55:14+00:00",
+          "removed_at": "2027-01-02T03:39:13+00:00",
           "title": "Sales Manager, Eats"
         },
         "304549": {
@@ -674844,7 +674829,7 @@
       "seeded_at": "2026-12-24T12:22:02+00:00"
     },
     "xAI": {
-      "consecutive_failures": 96,
+      "consecutive_failures": 97,
       "jobs": {
         "4533894007": {
           "first_seen": "2026-10-08T23:01:45+00:00",
